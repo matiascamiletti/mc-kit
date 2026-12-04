@@ -1,17 +1,19 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { MC_AUTH_CONFIG } from '../entities/mc-auth-config';
+import { Router } from '@angular/router';
+import { MC_AUTH_CONFIG, MC_AUTH_SKIP_INTERCEPTOR } from '../entities/mc-auth-config';
 import { MCAuthenticationService } from '../services/authentication.service';
 import { catchError, switchMap, tap } from 'rxjs';
 
-export const MC_AUTH_SKIP_INTERCEPTOR = 'skip-interceptor';
+export { MC_AUTH_SKIP_INTERCEPTOR };
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const config = inject(MC_AUTH_CONFIG);
   const authService = inject(MCAuthenticationService);
+  const router = inject(Router, { optional: true });
 
-  if(req.url.indexOf(config.baseUrl) == -1){
+  if (req.url.indexOf(config.baseUrl) == -1) {
     return next(req);
   }
 
@@ -20,40 +22,40 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(clonedReq);
   }
 
-  return authService.getUser()
-  .pipe(
+  const handleUnauthorized = () => {
+    authService.removeUser().subscribe(() => {
+      if (config.unauthorizedRedirectUrl && router) {
+        router.navigateByUrl(config.unauthorizedRedirectUrl);
+      } else if (typeof window !== 'undefined') {
+        window.location.reload();
+      }
+    });
+  };
 
+  return authService.getUser().pipe(
     switchMap(user => {
-
-      if(user == undefined){
+      if (user == undefined) {
         return next(req);
       }
 
-      return next(req.clone({
+      const authReq = req.clone({
         headers: req.headers.set('Authorization', `Bearer ${user.access_token}`)
-      }));
+      });
 
-    }),
-    tap(event => {
+      return next(authReq).pipe(
+        tap(event => {
+          if (event instanceof HttpResponse && event.status == 401) {
+            handleUnauthorized();
+          }
+        }),
+        catchError(err => {
+          if (err instanceof HttpErrorResponse && err.status == 401) {
+            handleUnauthorized();
+          }
 
-      if(event instanceof HttpResponse && event.status == 401){
-        authService.removeUser().subscribe(() => {
-          window.location.reload();
-        });
-      }
-
-    }),
-    catchError(err => {
-
-      if(err instanceof HttpErrorResponse && err.status == 401){
-        authService.removeUser().subscribe(() => {
-          window.location.reload();
-        });
-      }
-
-      throw err;
-    }),
-
-
+          throw err;
+        })
+      );
+    })
   );
 };

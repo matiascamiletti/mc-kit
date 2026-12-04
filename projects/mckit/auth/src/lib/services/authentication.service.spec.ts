@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { of } from 'rxjs';
 import { MCAuthenticationService, MC_AUTH_KEY_STORAGE_TOKEN } from './authentication.service';
-import { MC_AUTH_CONFIG } from '../entities/mc-auth-config';
+import { MC_AUTH_CONFIG, MC_AUTH_SKIP_INTERCEPTOR } from '../entities/mc-auth-config';
 import { MCUser } from '../entities/mc-user';
 
 describe('MCAuthenticationService', () => {
@@ -84,48 +84,55 @@ describe('MCAuthenticationService', () => {
     });
   });
 
-  it('should remove user from storage', (done) => {
+  it('should remove user from storage and set isLogged to false', (done) => {
+    service.isLogged.set(true);
+
     service.removeUser().subscribe(() => {
       expect(storageSpy.delete).toHaveBeenCalledWith(MC_AUTH_KEY_STORAGE_TOKEN);
+      expect(service.isLogged()).toBeFalse();
       done();
     });
   });
 
-  it('should signIn via POST oauth/token and save user', (done) => {
+  it('should signIn via POST oauth/token with skip-interceptor header and save user', (done) => {
     const mockUser = new MCUser();
     mockUser.id = 42;
     mockUser.access_token = 'tok-123';
 
     service.signIn({ username: 'admin', password: 'pw' }).subscribe((user) => {
       expect(user).toEqual(mockUser);
-      expect(storageSpy.set).toHaveBeenCalled();
+      expect(storageSpy.set).toHaveBeenCalledTimes(1);
       expect(service.isLogged()).toBeTrue();
       done();
     });
 
     const req = httpMock.expectOne('https://api.example.com/oauth/token');
     expect(req.request.method).toBe('POST');
+    expect(req.request.headers.get(MC_AUTH_SKIP_INTERCEPTOR)).toBe('true');
     expect(req.request.body).toEqual({ username: 'admin', password: 'pw', grant_type: 'password' });
     req.flush(mockUser);
   });
 
-  it('should register via POST users, then signIn and save user', (done) => {
+  it('should register via POST users with skip-interceptor header, then signIn and save user once', (done) => {
     const mockUser = new MCUser();
     mockUser.id = 99;
     mockUser.access_token = 'tok-999';
 
     service.register({ email: 'new@example.com', password: 'pw' }).subscribe((user) => {
       expect(user).toEqual(mockUser);
+      expect(storageSpy.set).toHaveBeenCalledTimes(1);
       expect(service.isLogged()).toBeTrue();
       done();
     });
 
     const regReq = httpMock.expectOne('https://api.example.com/users');
     expect(regReq.request.method).toBe('POST');
+    expect(regReq.request.headers.get(MC_AUTH_SKIP_INTERCEPTOR)).toBe('true');
     regReq.flush(mockUser);
 
     const signReq = httpMock.expectOne('https://api.example.com/oauth/token');
     expect(signReq.request.method).toBe('POST');
+    expect(signReq.request.headers.get(MC_AUTH_SKIP_INTERCEPTOR)).toBe('true');
     signReq.flush(mockUser);
   });
 });

@@ -3,7 +3,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
 import { MCUser } from '../entities/mc-user';
 import { map, Observable, switchMap, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { MC_AUTH_CONFIG } from '../entities/mc-auth-config';
+import { MC_AUTH_CONFIG, MC_AUTH_SKIP_INTERCEPTOR } from '../entities/mc-auth-config';
 
 export const MC_AUTH_KEY_STORAGE_TOKEN = 'mc.auth.storage';
 
@@ -40,7 +40,8 @@ export class MCAuthenticationService {
   }
 
   removeUser(): Observable<any> {
-    return this.storage.delete(MC_AUTH_KEY_STORAGE_TOKEN);
+    return this.storage.delete(MC_AUTH_KEY_STORAGE_TOKEN)
+      .pipe(tap(() => this.isLogged.set(false)));
   }
 
   initialize() {
@@ -55,17 +56,22 @@ export class MCAuthenticationService {
   }
 
   signIn(data: any): Observable<MCUser> {
-    return this.http.post<MCUser>(`${this.config.baseUrl}oauth/token`, { ...data, grant_type: 'password' })
-      .pipe(
-        switchMap(user => this.saveUser(user).pipe(map(res => user)))
-      );
+    return this.http.post<MCUser>(
+      `${this.config.baseUrl}oauth/token`,
+      { ...data, grant_type: 'password' },
+      { headers: { [MC_AUTH_SKIP_INTERCEPTOR]: 'true' } }
+    ).pipe(
+      switchMap(user => this.saveUser(user).pipe(map(() => user)))
+    );
   }
 
   register(data: any): Observable<MCUser> {
-    return this.http.post<MCUser>(`${this.config.baseUrl}users`, data)
-      .pipe(
-        switchMap(() => this.signIn(data)),
-        switchMap(user => this.saveUser(user).pipe(map(res => user)))
-      );
+    return this.http.post<MCUser>(
+      `${this.config.baseUrl}users`,
+      data,
+      { headers: { [MC_AUTH_SKIP_INTERCEPTOR]: 'true' } }
+    ).pipe(
+      switchMap(() => this.signIn(data))
+    );
   }
 }
