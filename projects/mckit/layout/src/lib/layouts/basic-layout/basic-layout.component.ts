@@ -1,4 +1,4 @@
-import { afterNextRender, Component, HostListener, OnInit, WritableSignal } from '@angular/core';
+import { afterNextRender, Component, HostListener, OnInit, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrintServiceComponent } from '@mckit/core';
 import { ToolbarModule } from 'primeng/toolbar';
@@ -10,6 +10,7 @@ declare const window: any;
     selector: 'mc-basic-layout',
     imports: [RouterModule, PrintServiceComponent, ToolbarModule],
     templateUrl: './basic-layout.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './basic-layout.component.scss'
 })
 export class BasicLayout implements OnInit {

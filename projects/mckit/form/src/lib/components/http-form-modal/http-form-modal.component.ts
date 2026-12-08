@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCForm } from '../form/form.component';
 import { MCFormModal } from '../form-modal/form-modal.component';
 import { MCConfigHttpModalForm } from '../../entities/mc-config-http-modal-form';
@@ -12,6 +12,7 @@ import { MessageService } from 'primeng/api';
   imports: [MCForm, ToastModule],
   providers: [MessageService],
   templateUrl: './http-form-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './http-form-modal.component.css'
 })
 export class MCHttpFormModal extends MCFormModal implements OnInit, AfterViewInit, OnDestroy {

@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MCAuthBasicComponent, MCAuthBasicConfig, MCAuthModel } from '../../../../../mckit/auth/src/public-api';
 
 @Component({
     selector: 'app-auth-basic',
     imports: [MCAuthBasicComponent],
     templateUrl: './auth-basic.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './auth-basic.component.scss'
 })
 export class AuthBasicComponent implements OnInit {

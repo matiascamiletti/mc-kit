@@ -1,5 +1,5 @@
 
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { MCResultFilter } from '../../entities/result';
@@ -8,6 +8,7 @@ import { MCResultFilter } from '../../entities/result';
   selector: 'mc-type-filter-text',
   imports: [FormsModule, InputTextModule],
   templateUrl: './type-filter-text.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './type-filter-text.component.css'
 })
 export class TypeFilterTextComponent {

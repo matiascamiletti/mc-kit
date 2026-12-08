@@ -1,10 +1,11 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MCTdTemplateDirective } from './td-template.directive';
 
 @Component({
   standalone: true,
   imports: [MCTdTemplateDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<ng-template [mcTdTemplate]="'status'">Status cell</ng-template>`
 })
 class TestTdHostComponent {

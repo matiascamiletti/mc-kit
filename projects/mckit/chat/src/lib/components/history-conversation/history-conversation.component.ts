@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, contentChild, inject, input, output, signal, TemplateRef } from '@angular/core';
+import { Component, computed, contentChild, inject, input, output, signal, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { MCConversation } from '../../entities/conversation';
@@ -16,6 +16,7 @@ import { MCHistoryEmptyDirective } from '../../directives/history-empty.directiv
     ButtonModule
   ],
   templateUrl: './history-conversation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './history-conversation.component.css'
 })
 export class MCHistoryConversationComponent {

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCAuthModel, MCAuthSakaiComponent, MCAuthSakaiConfig } from '../../../../../mckit/auth/src/public-api';
 
 @Component({
     selector: 'app-auth-sakai',
     imports: [MCAuthSakaiComponent],
     templateUrl: './auth-sakai.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './auth-sakai.component.scss'
 })
 export class AuthSakaiComponent {

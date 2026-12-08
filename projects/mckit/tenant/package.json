@@ -1,11 +1,11 @@
 {
   "name": "@mckit/tenant",
-  "version": "21.0.0",
+  "version": "22.0.0",
   "peerDependencies": {
-    "@angular/common": "^21.0.0",
-    "@angular/core": "^21.0.0",
-    "@mckit/core": "^21.0.0",
-    "@mckit/auth": "^21.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@mckit/core": "^22.0.0",
+    "@mckit/auth": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

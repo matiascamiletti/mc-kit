@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ButtonModule } from 'primeng/button';
@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
   selector: 'mc-step-buttons-field',
   imports: [ButtonModule],
   templateUrl: './step-buttons-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './step-buttons-field.component.css'
 })
 export class StepButtonsFieldComponent extends MCFieldComponent implements OnInit, OnDestroy {

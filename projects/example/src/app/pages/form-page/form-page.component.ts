@@ -1,5 +1,5 @@
 
-import { Component, OnInit, signal, viewChild } from '@angular/core';
+import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ArrayField, ArrayIftaTextField, ConditionalField, DividerField, IftaDateField, IftaSelectField, IftaSelectObsField, MCConfigForm, MCEventForm, MCField, MCForm, RowField, IftaPasswordField, ColorField, CheckboxField, ConditionalFuncField, HtmlField } from '../../../../../mckit/form/src/public-api';
 import { IftaTextField } from '../../../../../mckit/form/src/lib/fields/ifta-text-field/ifta-text-field.component';
 import { SubmitButtonField } from '../../../../../mckit/form/src/lib/fields/submit-button-field/submit-button-field.component';
@@ -16,6 +16,7 @@ import { IftaMultiSelectAvatarField } from '../../../../../mckit/form/src/lib/fi
   selector: 'app-form-page',
   imports: [MCForm],
   templateUrl: './form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-page.component.scss'
 })
 export class FormPageComponent implements OnInit {

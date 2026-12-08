@@ -1,4 +1,4 @@
-import { Component, computed, input, output, OnInit, signal, inject, DestroyRef } from '@angular/core';
+import { Component, computed, input, output, OnInit, signal, inject, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCConditionResult, MCResultFilter } from '../../entities/result';
 
@@ -38,6 +38,7 @@ interface OptionGroup {
     SelectModule
 ],
   templateUrl: './item-advanced-filter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './item-advanced-filter.component.scss',
 })
 export class ItemAdvancedFilterComponent implements OnInit {

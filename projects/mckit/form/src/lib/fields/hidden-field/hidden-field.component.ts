@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 
@@ -7,6 +7,7 @@ import { MCField } from '../../entities/mc-field';
   selector: 'mc-hidden-field',
   imports: [],
   templateUrl: './hidden-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hidden-field.component.css'
 })
 export class HiddenFieldComponent extends MCFieldComponent {

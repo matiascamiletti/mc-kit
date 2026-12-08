@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { MCCoreComponent } from '../mc-core-component';
 import { MCComponent } from '../../entities/mc-component';
 
@@ -6,6 +6,7 @@ import { MCComponent } from '../../entities/mc-component';
     selector: 'mc-subtitle',
     imports: [],
     templateUrl: './subtitle.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './subtitle.component.css'
 })
 export class SubtitleComponent extends MCCoreComponent {

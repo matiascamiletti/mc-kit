@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { MCHasRoleDirective } from './mc-has-role.directive';
@@ -8,6 +8,7 @@ import { MCAuthenticationService } from '../services/authentication.service';
 @Component({
   standalone: true,
   imports: [MCHasRoleDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div *mcHasRole="'admin'" id="admin-box">Admin content</div>
     <div *mcHasRole="['manager', 'editor']; else fallback" id="multi-box">Multi role content</div>

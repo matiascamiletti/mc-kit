@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCCoreComponent } from '../mc-core-component';
 import { MCComponent } from '../../entities/mc-component';
 
@@ -6,6 +6,7 @@ import { MCComponent } from '../../entities/mc-component';
     selector: 'mc-image',
     imports: [],
     templateUrl: './image.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './image.component.scss'
 })
 export class ImageComponent extends MCCoreComponent {

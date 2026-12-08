@@ -1,5 +1,5 @@
 
-import { Component, inject, OnInit, signal, viewChild } from '@angular/core';
+import { Component, inject, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MCForm } from '../form/form.component';
 import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { MCConfigForm } from '../../entities/mc-config-form';
@@ -11,6 +11,7 @@ import { MCEventModalForm } from '../../entities/mc-event-modal-form';
   selector: 'mc-form-modal',
   imports: [MCForm],
   templateUrl: './form-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-modal.component.css'
 })
 export class MCFormModal implements OnInit {

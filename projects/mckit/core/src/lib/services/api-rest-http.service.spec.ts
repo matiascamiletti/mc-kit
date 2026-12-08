@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Injectable } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Observable, of } from 'rxjs';
 import { MCApiRestHttpService } from './api-rest-http.service';
@@ -78,7 +78,7 @@ describe('Core HTTP Services', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         TestApiRestService,
         TestApiRestParentService,

@@ -1,5 +1,5 @@
 
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { QuillField } from '@mckit/quill-field';
 import { ArrayField, IftaMultiSelectObsField, IftaSelectField, IftaSelectObsField, IftaSubSelectObsField, ColumnField, DividerField, FieldsetField, HiddenField, IftaTextareaField, IftaTextField, MCConfigForm, MCEventForm, MCForm, RowField, SubmitButtonField, TagsField, ConditionalFuncField, IftaCurrencyField, GalleryField } from '../../../../../mckit/form/src/public-api';
@@ -12,6 +12,7 @@ import { MCGCloudStorageService } from '../../../../../mckit/file/src/public-api
   imports: [MCForm],
   providers: [MCGCloudStorageService],
   templateUrl: './product-edit-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-edit-page.component.scss'
 })
 export class ProductEditPageComponent {

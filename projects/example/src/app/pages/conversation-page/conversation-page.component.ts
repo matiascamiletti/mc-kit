@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, inject, Injectable, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { ApplicationRef, Component, inject, Injectable, OnInit, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCChatService, MCConversation, MCConversationComponent, MCHistoryConversationComponent, MCHistoryFooterDirective, MCMessageChatSide, MCMessageChatType } from '../../../../../mckit/chat/src/public-api';
 import { MCEventChat, MCEventChatType } from '../../../../../mckit/chat/src/lib/entities/event';
 import { Socket, SocketIoModule } from 'ngx-socket-io';
@@ -9,6 +9,7 @@ import { isPlatformBrowser } from '@angular/common';
   selector: 'app-conversation-page',
   imports: [MCConversationComponent, MCHistoryConversationComponent, MCHistoryFooterDirective],
   templateUrl: './conversation-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './conversation-page.component.scss'
 })
 export class ConversationPage implements OnInit {

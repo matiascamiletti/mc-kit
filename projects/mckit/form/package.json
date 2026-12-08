@@ -1,11 +1,11 @@
 {
   "name": "@mckit/form",
-  "version": "21.0.9",
+  "version": "22.0.0",
   "peerDependencies": {
-    "@angular/common": "^21.0.0",
-    "@angular/core": "^21.0.0",
-    "@primeuix/themes": "^2.0.3 || ^3.1.1",
-    "@mckit/core": "^21.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@primeuix/themes": "^3.1.1",
+    "@mckit/core": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.6.2"

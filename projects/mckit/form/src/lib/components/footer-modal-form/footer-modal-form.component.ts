@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { MCFormModal } from '../form-modal/form-modal.component';
 
@@ -11,6 +11,7 @@ import { MCEventModalForm } from '../../entities/mc-event-modal-form';
   selector: 'mc-footer-modal-form',
   imports: [ButtonModule],
   templateUrl: './footer-modal-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer-modal-form.component.css'
 })
 export class MCFooterModalForm implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { MCHistoryConversationComponent } from './history-conversation.component';
 import { MCHistoryFooterDirective } from '../../directives/history-footer.directive';
@@ -12,6 +12,7 @@ import { MCEventChatType } from '../../entities/event';
 @Component({
   selector: 'test-host-projected-footer',
   imports: [MCHistoryConversationComponent, MCHistoryFooterDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <mc-history-conversation [conversations]="conversations">
       <div footer class="test-custom-footer">Custom Projected Footer Content</div>
@@ -44,6 +45,7 @@ class TestHostProjectedFooterComponent {
 @Component({
   selector: 'test-host-directive-footer',
   imports: [MCHistoryConversationComponent, MCHistoryFooterDirective, MCHistoryEmptyDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <mc-history-conversation [conversations]="conversations">
       <div mcHistoryFooter class="test-directive-footer">Directive Footer Content</div>

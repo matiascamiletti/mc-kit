@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, input, Type } from '@angular/core';
+import { Component, inject, input, Type, ChangeDetectionStrategy } from '@angular/core';
 import { MCMessageChat, MCMessageChatSide, MCMessageChatType } from '../../entities/message';
 import { MCChatService } from '../../services/chat.service';
 import { MCBaseMessageComponent } from '../../messages/base-message.component';
@@ -11,6 +11,7 @@ import { MCUserHeaderChatComponent } from '../user-header/user-header.component'
   selector: 'mc-conversation',
   imports: [CommonModule, MCUserHeaderChatComponent, MCWritingComponent],
   templateUrl: './conversation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './conversation.component.css'
 })
 export class MCConversationComponent {

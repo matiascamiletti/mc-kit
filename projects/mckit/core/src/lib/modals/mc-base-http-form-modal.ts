@@ -1,5 +1,5 @@
 import { DialogService, DynamicDialogRef } from "primeng/dynamicdialog";
-import { Component, inject, OnInit } from "@angular/core";
+import { Component, inject, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { MCApiRestHttpService } from "../services/api-rest-http.service";
 import { Observable, tap } from "rxjs";
 import { MCBaseForm } from "../components/mc-base-form";
@@ -7,6 +7,7 @@ import { MCBaseForm } from "../components/mc-base-form";
 @Component({
   selector: 'mc-base-http-form-modal',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class MCBaseHttpFormModal<T extends { id?: any }> extends MCBaseForm implements OnInit {

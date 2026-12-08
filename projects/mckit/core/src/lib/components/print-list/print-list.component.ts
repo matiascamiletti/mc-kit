@@ -1,4 +1,4 @@
-import { Component, input, Input } from '@angular/core';
+import { Component, input, Input, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent } from '../../entities/mc-component';
 import { PrintComponent } from '../print/print.component';
 
@@ -6,6 +6,7 @@ import { PrintComponent } from '../print/print.component';
     selector: 'mc-print-list',
     imports: [PrintComponent],
     templateUrl: './print-list.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './print-list.component.css'
 })
 export class PrintListComponent {

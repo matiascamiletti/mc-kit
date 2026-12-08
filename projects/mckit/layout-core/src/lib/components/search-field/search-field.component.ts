@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, input, OnDestroy, OnInit, output, signal } from '@angular/core';
+import { Component, inject, input, OnDestroy, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -11,6 +11,7 @@ import { debounceTime, Subscription } from 'rxjs';
   selector: 'mc-search-field',
   imports: [CommonModule, FormsModule, ReactiveFormsModule, IconFieldModule, InputIconModule, InputTextModule],
   templateUrl: './search-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search-field.component.scss'
 })
 export class MCSearchField implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 
@@ -7,6 +7,7 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
   selector: 'mc-page-heading',
   imports: [BreadcrumbModule],
   templateUrl: './page-heading.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './page-heading.component.scss'
 })
 export class MCPageHeadingComponent {

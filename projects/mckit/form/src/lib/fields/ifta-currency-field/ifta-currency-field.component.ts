@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -14,6 +14,7 @@ import { MCIftaField } from '../../entities/mc-ifta-field';
   selector: 'mc-ifta-currency-field',
   imports: [ReactiveFormsModule, IftaLabelModule, InputTextModule, InputNumberModule, InputGroupModule, InputGroupAddonModule],
   templateUrl: './ifta-currency-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-currency-field.component.css'
 })
 export class IftaCurrencyFieldComponent extends MCFieldComponent {

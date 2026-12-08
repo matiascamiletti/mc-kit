@@ -1,9 +1,10 @@
-import { Component, Input, OnInit, ViewContainerRef } from '@angular/core';
+import { Component, Input, OnInit, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent } from '../../entities/mc-component';
 
 @Component({
     selector: 'mc-print',
     imports: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: '<div #contentColumn></div>'
 })
 export class PrintComponent implements OnInit {

@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { MCFieldComponent } from '../mc-field.component';
@@ -11,6 +11,7 @@ import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
   selector: 'mc-ifta-text-field',
   imports: [ReactiveFormsModule, IftaLabelModule, InputTextModule],
   templateUrl: './ifta-text-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-text-field.component.css'
 })
 export class IftaTextFieldComponent extends MCFieldComponent {

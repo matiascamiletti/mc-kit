@@ -1,8 +1,20 @@
 # 🛠️ MC Kit
 
-> A modern, modular library suite designed to build premium, responsive, and feature-rich applications in **Angular 21** using **PrimeNG 21** and **Tailwind CSS v4**.
+> A modern, modular library suite designed to build premium, responsive, and feature-rich applications in **Angular 22** using **PrimeNG 22** and **Tailwind CSS v4**.
 
 MC Kit provides pre-configured layout wrappers, advanced form fields, OData bindings, authentication systems, chat components, multi-tenant helpers, and much more. It's structured as a monorepo containing individual libraries scoped under `@mckit/*`.
+
+---
+
+## 📣 Roadmap: Moving Away from PrimeNG
+
+Starting with version 22, PrimeNG changed its license: it is no longer MIT and now requires a PrimeUI license key in every application that uses it.
+
+Because of this change, I will start removing the PrimeNG dependency from MC Kit and building the components directly in this library. The migration will be gradual:
+
+- **Today (22.x):** the `@mckit/*` libraries still depend on PrimeNG 22, so consuming applications need a valid PrimeUI license key (`providePrimeNG({ license: '...' })`).
+- **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
+- **Goal:** MC Kit without any PrimeNG dependency.
 
 ---
 
@@ -41,8 +53,8 @@ The workspace is structured around a core library and multiple feature/utility s
 To use or develop in this project, you need:
 
 - **Node.js** 22+
-- **Angular CLI** 20+
-- **PrimeNG** 20+
+- **Angular CLI** 22+
+- **PrimeNG** 22+
 - **Tailwind CSS** v4+
 
 ### Installation & Setup
@@ -144,7 +156,7 @@ npm run test
 
 ## 🔗 Reference Links & Resources
 
-- [Angular 21 Documentation](https://angular.dev)
+- [Angular 22 Documentation](https://angular.dev)
 - [PrimeNG Components](https://primeng.org)
 - [PrimeNG Checkbox](https://primeng.org/checkbox)
 - [Apollo PrimeNG Template](https://apollo.primeng.org/)

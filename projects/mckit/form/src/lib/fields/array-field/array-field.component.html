@@ -1,7 +1,7 @@
 <div class="mc-array-form w-full {{field().config.classes}} flex flex-col gap-2">
   @for (row of formArray().controls; track row; let i = $index) {
     <div>
-      <p-panel [header]="field().config?.labelTitlePanel">
+      <p-panel [header]="$safeNavigationMigration(field().config?.labelTitlePanel)">
         <ng-template #icons>
           <div class="flex gap-2">
             @if(field().config.allow_order) {

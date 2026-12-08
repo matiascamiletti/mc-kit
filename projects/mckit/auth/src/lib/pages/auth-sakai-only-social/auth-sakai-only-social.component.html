@@ -18,7 +18,7 @@
           <div>
 
             @for (message of messages(); track message; let first = $first) {
-              <p-message [severity]="message.severity" [text]="message.text" [ngClass]="{ 'mt-4': !first }" />
+              <p-message [severity]="message.severity ?? 'info'" [ngClass]="{ 'mt-4': !first }">{{ message.text }}</p-message>
             }
 
             <ng-content></ng-content>

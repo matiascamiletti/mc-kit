@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { afterNextRender, Component, inject, signal, Signal } from '@angular/core';
+import { afterNextRender, Component, inject, signal, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterModule } from '@angular/router';
 import { PrintServiceComponent } from '@mckit/core';
 import { ID_FOOTER_MC_COMPONENT, ID_SIDEBAR_MC_COMPONENT, ID_TOPBAR_MC_COMPONENT, MCSidebarService } from '@mckit/layout-core';
@@ -10,6 +10,7 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
   selector: 'mc-fuse-layout',
   imports: [CommonModule, RouterModule, PrintServiceComponent, ButtonModule, ProgressSpinnerModule],
   templateUrl: './fuse-layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fuse-layout.component.scss'
 })
 export class MCFuseLayoutComponent {

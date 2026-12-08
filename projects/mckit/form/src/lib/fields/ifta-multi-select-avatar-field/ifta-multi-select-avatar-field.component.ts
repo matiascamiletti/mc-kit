@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IftaSelectObsFieldComponent } from '../ifta-select-obs-field/ifta-select-obs-field.component';
 import { isObservable, Observable, of } from 'rxjs';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
@@ -37,6 +37,7 @@ export interface IftaMultiSelectAvatarConfig {
     SharedModule
   ],
   templateUrl: './ifta-multi-select-avatar-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-multi-select-avatar-field.component.css',
 })
 export class IftaMultiSelectAvatarFieldComponent extends IftaSelectObsFieldComponent {

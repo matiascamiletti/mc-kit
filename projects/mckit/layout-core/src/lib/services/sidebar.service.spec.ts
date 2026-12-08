@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { McComponentService, MCSubtitle } from '@mckit/core';
@@ -11,6 +11,7 @@ import { MCBaseBackPage } from '../pages/base-back-page';
 @Component({
   selector: 'test-back-page',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ''
 })
 class ConcreteBackPageComponent extends MCBaseBackPage {

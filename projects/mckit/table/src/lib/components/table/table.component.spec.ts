@@ -1,4 +1,4 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { MCColumn } from '@mckit/core';
@@ -9,6 +9,7 @@ import { MCTdTemplateDirective } from '../../directives/td-template.directive';
 @Component({
   standalone: true,
   imports: [MCTable, MCThTemplateDirective, MCTdTemplateDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <mc-table [columns]="columns" [response]="response">
       <ng-template [mcThTemplate]="'name'">Custom TH</ng-template>

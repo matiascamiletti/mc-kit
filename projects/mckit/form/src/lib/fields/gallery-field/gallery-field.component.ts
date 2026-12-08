@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFile, MCUploadFileService } from '@mckit/core';
 import { MCField } from '../../entities/mc-field';
 import { ArrayFieldComponent } from '../array-field/array-field.component';
@@ -14,6 +14,7 @@ import { HiddenField } from '../hidden-field/hidden-field.component';
   selector: 'mc-gallery-field',
   imports: [ReactiveFormsModule, ButtonModule, TextareaModule, FileUploadModule],
   templateUrl: './gallery-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gallery-field.component.css'
 })
 export class GalleryFieldComponent extends ArrayFieldComponent {

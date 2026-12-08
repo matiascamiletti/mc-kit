@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { MCFilterPanelComponent } from '../filter-panel/filter-panel.component';
 import { BadgeModule } from 'primeng/badge';
@@ -9,6 +9,7 @@ import { MCResultFilter } from '../../entities/result';
   selector: 'mc-filter-button',
   imports: [ButtonModule, MCFilterPanelComponent, BadgeModule],
   templateUrl: './filter-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './filter-button.component.css',
 })
 export class MCFilterButton {

@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MCAuthHalfComponent, MCAuthHalfConfig } from '../../../../../mckit/auth/src/lib/pages/auth-half/auth-half.component';
 
 @Component({
     selector: 'app-auth-half',
     imports: [MCAuthHalfComponent],
     templateUrl: './auth-half.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './auth-half.component.scss'
 })
 export class AuthHalfComponent implements OnInit {

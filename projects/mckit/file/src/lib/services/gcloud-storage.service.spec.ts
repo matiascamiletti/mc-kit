@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { MCFileType } from '@mckit/core';
 import { MCGCloudStorageService } from './gcloud-storage.service';
@@ -14,7 +14,7 @@ describe('MCGCloudStorageService', () => {
     beforeEach(() => {
       TestBed.configureTestingModule({
         providers: [
-          provideHttpClient(),
+          provideHttpClient(withXhr()),
           provideHttpClientTesting(),
           provideGcloudStorage({
             bucket: 'my-test-bucket',
@@ -68,7 +68,7 @@ describe('MCGCloudStorageService', () => {
     beforeEach(() => {
       TestBed.configureTestingModule({
         providers: [
-          provideHttpClient(),
+          provideHttpClient(withXhr()),
           provideHttpClientTesting(),
           provideGcloudStorage({
             bucket: 'signed-bucket',

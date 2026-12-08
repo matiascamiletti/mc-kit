@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { MCContainerPageComponent } from './container-page.component';
@@ -7,6 +7,7 @@ import { MCRightHeaderPageTemplateDirective } from '../../directives/mc-right-he
 @Component({
   standalone: true,
   imports: [MCContainerPageComponent, MCRightHeaderPageTemplateDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <mc-container-page [title]="'Dashboard'" [subtitle]="'Overview'">
       <ng-template mcRightHeaderPageTemplate>

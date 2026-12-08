@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, signal, viewChild } from '@angular/core';
+import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputTextModule } from 'primeng/inputtext';
@@ -37,6 +37,7 @@ import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './test-table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test-table.component.scss',
 })
 export class TestTableComponent

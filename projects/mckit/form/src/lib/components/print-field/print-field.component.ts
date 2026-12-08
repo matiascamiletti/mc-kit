@@ -1,5 +1,5 @@
 
-import { Component, inject, input, OnInit, ViewContainerRef } from '@angular/core';
+import { Component, inject, input, OnInit, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { MCField } from '../../entities/mc-field';
 import { AbstractControl, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -9,6 +9,7 @@ import { MCEventForm } from '../../entities/mc-event-form';
   selector: 'mc-print-field',
   imports: [ReactiveFormsModule],
   template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './print-field.component.css'
 })
 export class PrintFieldComponent implements OnInit {

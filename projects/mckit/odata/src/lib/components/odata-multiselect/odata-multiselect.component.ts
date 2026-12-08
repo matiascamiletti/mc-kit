@@ -1,5 +1,5 @@
 
-import { ChangeDetectorRef, Component, inject, input, OnInit, output } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, input, OnInit, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MCApiRestHttpService } from '@mckit/core';
 import { MultiSelectChangeEvent, MultiSelectModule } from 'primeng/multiselect';
@@ -10,6 +10,7 @@ import { MCOdata } from '../../entities/mc-odata';
     selector: 'mc-odata-multiselect',
     imports: [FormsModule, MultiSelectModule],
     templateUrl: './odata-multiselect.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './odata-multiselect.component.css'
 })
 export class OdataMultiselectComponent implements OnInit {

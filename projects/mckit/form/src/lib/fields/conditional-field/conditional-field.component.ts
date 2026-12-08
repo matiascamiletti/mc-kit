@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ReactiveFormsModule } from '@angular/forms';
@@ -10,6 +10,7 @@ import { Subscription } from 'rxjs';
   selector: 'mc-conditional-field',
   imports: [ReactiveFormsModule, PrintFieldComponent],
   templateUrl: './conditional-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './conditional-field.component.css'
 })
 export class ConditionalFieldComponent extends MCFieldComponent implements OnInit, OnDestroy {

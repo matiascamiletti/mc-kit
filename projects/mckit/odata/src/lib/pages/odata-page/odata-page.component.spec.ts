@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { StorageMap } from '@ngx-pwa/local-storage';
@@ -13,6 +13,7 @@ import { MCOdataSignalTableComponent } from '../../components/odata-signal-table
 @Component({
   selector: 'test-concrete-odata-table',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ''
 })
 class ConcreteOdataTableComponent extends MCOdataTableComponent<{ id: number; name: string }> {}
@@ -20,6 +21,7 @@ class ConcreteOdataTableComponent extends MCOdataTableComponent<{ id: number; na
 @Component({
   selector: 'test-concrete-odata-signal-table',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ''
 })
 class ConcreteOdataSignalTableComponent extends MCOdataSignalTableComponent<{ id: number; name: string }> {}

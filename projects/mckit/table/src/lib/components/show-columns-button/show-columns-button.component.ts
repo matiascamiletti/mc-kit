@@ -1,5 +1,5 @@
 
-import { Component, inject, input, OnInit, output } from '@angular/core';
+import { Component, inject, input, OnInit, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MCColumn } from '@mckit/core';
 import { StorageMap } from '@ngx-pwa/local-storage';
@@ -9,6 +9,7 @@ import { MultiSelectChangeEvent, MultiSelectModule } from 'primeng/multiselect';
   selector: 'mc-show-columns-button',
   imports: [FormsModule, MultiSelectModule],
   templateUrl: './show-columns-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './show-columns-button.component.css'
 })
 export class ShowColumnsButton implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { FormControl, FormGroup, ReactiveFormsModule, ValidatorFn } from '@angular/forms';
@@ -12,6 +12,7 @@ import { Observable, Subscription } from 'rxjs';
   selector: 'mc-ifta-select-obs-field',
   imports: [ReactiveFormsModule, IftaLabelModule, SelectModule],
   templateUrl: './ifta-select-obs-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-select-obs-field.component.css'
 })
 export class IftaSelectObsFieldComponent extends MCFieldComponent implements OnInit, OnDestroy {

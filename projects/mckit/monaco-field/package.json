@@ -1,12 +1,12 @@
 {
   "name": "@mckit/monaco-field",
-  "version": "21.0.0",
+  "version": "22.0.0",
   "peerDependencies": {
-    "@angular/common": "^21.0.0",
-    "@angular/core": "^21.0.0",
-    "@mckit/form": "^21.0.0",
-    "monaco-editor": "^0.55.1",
-    "ngx-monaco-editor-v2": "^21.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@mckit/form": "^22.0.0",
+    "monaco-editor": ">=0.56.0 <0.59.0",
+    "ngx-monaco-editor-v2": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.6.2"

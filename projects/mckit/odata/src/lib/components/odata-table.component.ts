@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from "@angular/core";
+import { Component, inject, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { MCLoaderService } from "@mckit/loader";
 import { StorageMap } from "@ngx-pwa/local-storage";
 import { ConfirmationService, MessageService, SortMeta } from "primeng/api";
@@ -11,6 +11,7 @@ import { MultiSelectChangeEvent } from "primeng/multiselect";
 @Component({
   selector: 'mc-odata-table',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class MCOdataTableComponent<T extends { id?: any }> implements OnInit {

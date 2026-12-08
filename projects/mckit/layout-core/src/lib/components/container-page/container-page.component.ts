@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, contentChild, input, signal } from '@angular/core';
+import { Component, contentChild, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCPageHeadingComponent } from '../page-heading/page-heading.component';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -9,6 +9,7 @@ import { MCRightHeaderPageTemplateDirective } from '../../directives/mc-right-he
   selector: 'mc-container-page',
   imports: [CommonModule, MCPageHeadingComponent, ButtonModule, MCRightHeaderPageTemplateDirective],
   templateUrl: './container-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './container-page.component.css'
 })
 export class MCContainerPageComponent {

@@ -1,5 +1,5 @@
 
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFormWizard } from '../../../../../mckit/form/src/lib/components/form-wizard/form-wizard.component';
 import { MCConfigFormWizard } from '../../../../../mckit/form/src/lib/entities/mc-config-form-wizard';
 import { MCEventForm } from '../../../../../mckit/form/src/public-api';
@@ -10,6 +10,7 @@ import { Validators } from '@angular/forms';
   selector: 'app-form-wizard-page',
   imports: [MCFormWizard],
   templateUrl: './form-wizard-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-wizard-page.component.scss'
 })
 export class FormWizardPageComponent implements OnInit {

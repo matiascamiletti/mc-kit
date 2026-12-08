@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { MCField } from '../../entities/mc-field';
@@ -10,6 +10,7 @@ import { MCIftaField } from '../../entities/mc-ifta-field';
   selector: 'mc-color-field',
   imports: [ReactiveFormsModule, ColorPickerModule],
   templateUrl: './color-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './color-field.component.css'
 })
 export class ColorFieldComponent extends MCFieldComponent {

@@ -1,10 +1,11 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MCThTemplateDirective } from './th-template.directive';
 
 @Component({
   standalone: true,
   imports: [MCThTemplateDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<ng-template [mcThTemplate]="'headerField'">Header cell</ng-template>`
 })
 class TestThHostComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IftaSelectObsFieldComponent } from '../ifta-select-obs-field/ifta-select-obs-field.component';
 import { Observable } from 'rxjs';
 
@@ -12,6 +12,7 @@ import { MCIftaField } from '../../entities/mc-ifta-field';
   selector: 'mc-ifta-multi-select-obs-field',
   imports: [ReactiveFormsModule, IftaLabelModule, MultiSelectModule],
   templateUrl: './ifta-multi-select-obs-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-multi-select-obs-field.component.css'
 })
 export class IftaMultiSelectObsFieldComponent extends IftaSelectObsFieldComponent {

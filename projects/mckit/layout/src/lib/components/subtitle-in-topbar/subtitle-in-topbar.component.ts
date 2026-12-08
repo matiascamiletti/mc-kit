@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent, MCCoreComponent } from '@mckit/core';
 import { MCTopbarService } from '@mckit/layout-core';
 
@@ -6,6 +6,7 @@ import { MCTopbarService } from '@mckit/layout-core';
     selector: 'lib-subtitle-in-topbar',
     imports: [],
     templateUrl: './subtitle-in-topbar.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './subtitle-in-topbar.component.css'
 })
 export class SubtitleInTopbarComponent extends MCCoreComponent implements OnInit {
