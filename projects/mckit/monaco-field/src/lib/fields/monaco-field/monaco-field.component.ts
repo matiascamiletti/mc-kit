@@ -1,11 +1,12 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MCField, MCFieldComponent } from '@mckit/form';
 import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
 import type * as monaco from 'monaco-editor';
 import { MBSuggestionConfig } from '../../entities/suggestion-config';
 import { MonacoFieldService } from '../../services/monaco-field.service';
+import { resolveCssVariableColor } from '../../utils/css-color';
 
 declare const window: any;
 
@@ -13,6 +14,7 @@ declare const window: any;
   selector: 'mc-monaco-field',
   imports: [ReactiveFormsModule, MonacoEditorModule],
   templateUrl: './monaco-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './monaco-field.component.scss'
 })
 export class MonacoFieldComponent extends MCFieldComponent {
@@ -28,10 +30,19 @@ export class MonacoFieldComponent extends MCFieldComponent {
 
   fieldService = inject(MonacoFieldService);
 
-  getColorFromCssByVar(variable: string) {
-    const rootElement = document.documentElement;
-    const styles = window.getComputedStyle(rootElement);
-    return styles.getPropertyValue(variable);
+  document = inject(DOCUMENT);
+
+  getColorFromCssByVar(variable: string): string | undefined {
+    return resolveCssVariableColor(variable, this.document);
+  }
+
+  getThemeColors(): Record<string, string> {
+    const colors: Array<[string, string | undefined]> = [
+      ['editor.foreground', this.getColorFromCssByVar('--p-form-field-color')],
+      ['editor.background', this.getColorFromCssByVar('--p-select-background')],
+    ];
+
+    return Object.fromEntries(colors.filter((entry): entry is [string, string] => entry[1] !== undefined));
   }
 
   onInitEditor(editor: any) {
@@ -91,10 +102,7 @@ export class MonacoFieldComponent extends MCFieldComponent {
       base: 'vs-dark',
       inherit: true,
       rules: [{ token: 'custom-brace', foreground: '#FF0000', fontStyle: 'bold' }],
-      colors: {
-        'editor.foreground': this.getColorFromCssByVar('--p-form-field-color'), // Asegurar que esta propiedad está definida
-        'editor.background': this.getColorFromCssByVar('--p-select-background'),
-      },
+      colors: this.getThemeColors(),
     });
 
     window.monaco.editor.setTheme('mckit-theme');

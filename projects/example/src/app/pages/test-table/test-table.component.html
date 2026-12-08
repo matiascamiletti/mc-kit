@@ -5,10 +5,10 @@
       <p>Manage your product inventory</p>
     </div>
     <div class="card-actions">
-      <p-iconField iconPosition="left">
-        <p-inputIcon styleClass="pi pi-search" />
+      <p-iconfield iconPosition="left">
+        <p-inputicon class="pi pi-search" />
         <input type="text" pInputText placeholder="Search by name, category or description" #searchInput />
-      </p-iconField>
+      </p-iconfield>
 
       @if (filterConfig()) {
       <mc-filter-button #McFilterButton storageKey="test-table-filter" [config]="filterConfig()"
@@ -24,28 +24,28 @@
       [totalRecords]="items?.total ?? 0" [lazy]="true" [loading]="isLoading" (onPage)="pageChange($event)"
       [rowsPerPageOptions]="[5, 10, 20]" [showCurrentPageReport]="true" (onFilter)="filter($event)"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
-      <ng-template pTemplate="header">
+      <ng-template #header>
         <tr>
-          <th pSortableColumn="id">ID <p-sortIcon field="id" /></th>
-          <th pSortableColumn="name">Name <p-sortIcon field="name" /></th>
+          <th pSortableColumn="id">ID <p-sorticon field="id" /></th>
+          <th pSortableColumn="name">Name <p-sorticon field="name" /></th>
           <th pSortableColumn="price">
             <div class="flex justify-between">
           <span>Price</span>
           <div>
-            <p-sortIcon field="price" />
+            <p-sorticon field="price" />
           </div>
         </div>
         
 
           </th>
-          <th pSortableColumn="category">Category <p-sortIcon field="category" /></th>
-          <th pSortableColumn="stock">Stock <p-sortIcon field="stock" /></th>
-          <th pSortableColumn="rating">Rating <p-sortIcon field="rating" /></th>
-          <th pSortableColumn="createdAt">Created <p-sortIcon field="createdAt" /></th>
+          <th pSortableColumn="category">Category <p-sorticon field="category" /></th>
+          <th pSortableColumn="stock">Stock <p-sorticon field="stock" /></th>
+          <th pSortableColumn="rating">Rating <p-sorticon field="rating" /></th>
+          <th pSortableColumn="createdAt">Created <p-sorticon field="createdAt" /></th>
           <th style="width: 8rem"></th>
         </tr>
       </ng-template>
-      <ng-template pTemplate="body" let-product>
+      <ng-template #body let-product>
         <tr>
           <td>{{product.id}}</td>
           <td>
@@ -76,7 +76,7 @@
           </td>
         </tr>
       </ng-template>
-      <ng-template pTemplate="emptymessage">
+      <ng-template #emptymessage>
         <tr>
           <td colspan="8" class="text-center">No products found</td>
         </tr>
@@ -86,4 +86,4 @@
 </div>
 
 <p-toast></p-toast>
-<p-confirmDialog></p-confirmDialog>
+<p-confirmdialog></p-confirmdialog>

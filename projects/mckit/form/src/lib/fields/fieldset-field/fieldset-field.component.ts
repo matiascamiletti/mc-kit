@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { MCField } from '../../entities/mc-field';
@@ -10,6 +10,7 @@ import { FieldsetModule } from 'primeng/fieldset';
   selector: 'mc-fieldset-field',
   imports: [ReactiveFormsModule, FieldsetModule, PrintFieldComponent],
   templateUrl: './fieldset-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fieldset-field.component.css'
 })
 export class FieldsetFieldComponent extends MCFieldComponent {

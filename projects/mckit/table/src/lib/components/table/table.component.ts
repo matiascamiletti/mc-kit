@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, contentChildren, input, output, TemplateRef } from '@angular/core';
+import { Component, computed, contentChildren, input, output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { MCColumn, MCListResponse } from '@mckit/core';
 import { TableModule, TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent, TableSelectAllChangeEvent } from 'primeng/table';
 import { MCThTemplateDirective } from '../../directives/th-template.directive';
@@ -9,6 +9,7 @@ import { MCTdTemplateDirective } from '../../directives/td-template.directive';
   selector: 'mc-table',
   imports: [CommonModule, TableModule],
   templateUrl: './table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './table.component.scss'
 })
 export class MCTable {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { MCField } from '../../entities/mc-field';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
@@ -9,6 +9,7 @@ import { GroupFieldComponent } from '../group-field/group-field.component';
   selector: 'mc-row-field',
   imports: [ReactiveFormsModule, PrintFieldComponent],
   templateUrl: './row-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './row-field.component.css'
 })
 export class RowFieldComponent extends GroupFieldComponent {

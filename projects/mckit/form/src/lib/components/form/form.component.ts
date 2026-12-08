@@ -1,5 +1,5 @@
 
-import { Component, inject, input, OnInit, output, signal } from '@angular/core';
+import { Component, inject, input, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCConfigForm } from '../../entities/mc-config-form';
 import { PrintFieldComponent } from '../print-field/print-field.component';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
@@ -11,6 +11,7 @@ import { Subject, Subscription } from 'rxjs';
   selector: 'mc-form',
   imports: [ReactiveFormsModule, PrintFieldComponent],
   templateUrl: './form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form.component.scss'
 })
 export class MCForm implements OnInit {

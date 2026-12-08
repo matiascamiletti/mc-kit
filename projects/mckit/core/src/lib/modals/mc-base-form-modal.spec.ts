@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -25,6 +25,7 @@ class ConcreteFormModal extends MCBaseFormModal {
 @Component({
   selector: 'test-http-form-modal',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ''
 })
 class ConcreteHttpFormModal extends MCBaseHttpFormModal<TestEntity> {
@@ -39,6 +40,7 @@ class ConcreteHttpFormModal extends MCBaseHttpFormModal<TestEntity> {
 @Component({
   selector: 'test-http-model-form-modal',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ''
 })
 class ConcreteHttpModelFormModal extends MCBaseHttpModelFormModal<TestEntity> {}

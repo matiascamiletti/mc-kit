@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ButtonModule } from 'primeng/button';
@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
   selector: 'mc-submit-button-field',
   imports: [ButtonModule],
   templateUrl: './submit-button-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './submit-button-field.component.css'
 })
 export class SubmitButtonFieldComponent extends MCFieldComponent implements OnInit, OnDestroy {

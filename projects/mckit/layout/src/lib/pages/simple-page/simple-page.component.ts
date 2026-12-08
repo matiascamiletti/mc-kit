@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { MenuItem } from 'primeng/api';
@@ -9,6 +9,7 @@ import { MenuItem } from 'primeng/api';
     selector: 'mc-simple-page',
     imports: [CardModule, BreadcrumbModule],
     templateUrl: './simple-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './simple-page.component.css'
 })
 export class MCSimplePage {

@@ -1,5 +1,5 @@
 
-import { Component, input, OnInit, output, signal } from '@angular/core';
+import { Component, input, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCListResponse } from '@mckit/core';
 import { ButtonModule } from 'primeng/button';
 import { MCOdata } from '../../entities/mc-odata';
@@ -13,6 +13,7 @@ export interface MCLoadMoreClick {
   selector: 'mc-load-more-button-odata',
   imports: [ButtonModule],
   templateUrl: './load-more-button-odata.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './load-more-button-odata.component.css'
 })
 export class MCLoadMoreButtonOdata implements OnInit {

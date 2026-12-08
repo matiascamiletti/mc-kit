@@ -1,4 +1,4 @@
-import { afterNextRender, Component, HostListener, inject, signal } from '@angular/core';
+import { afterNextRender, Component, HostListener, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   Event as RouterEvent,
@@ -37,6 +37,7 @@ export const MC_AXIS_MOBILE_BREAKPOINT = 768;
   selector: 'mc-axis-layout',
   imports: [RouterModule, PrintServiceComponent, ButtonModule, ProgressSpinnerModule],
   templateUrl: './axis-layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './axis-layout.component.scss',
 })
 export class MCAxisLayoutComponent {

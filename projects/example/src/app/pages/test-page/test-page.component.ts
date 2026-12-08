@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MCMiniResumeCard } from '../../../../../mckit/layout/src/public-api';
 import { MCSimplePage } from '../../../../../mckit/layout/src/lib/pages/simple-page/simple-page.component';
 import { MenuItem } from 'primeng/api';
@@ -22,6 +22,7 @@ import { MessageService } from 'primeng/api';
   imports: [MCSimplePage, MCMiniResumeCard, CurrencyPipe, MCTwoColumnItemComponent, MCFilterButton, MCPageHeadingComponent, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ButtonModule, ToastModule, MCContainerPageComponent, MCRightHeaderPageTemplateDirective],
   providers: [MessageService],
   templateUrl: './test-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test-page.component.scss'
 })
 export class TestPageComponent implements OnInit {

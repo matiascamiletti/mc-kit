@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
@@ -11,6 +11,7 @@ import { SelectModule } from 'primeng/select';
   selector: 'mc-ifta-select-field',
   imports: [ReactiveFormsModule, IftaLabelModule, SelectModule],
   templateUrl: './ifta-select-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-select-field.component.css'
 })
 export class IftaSelectFieldComponent extends MCFieldComponent {

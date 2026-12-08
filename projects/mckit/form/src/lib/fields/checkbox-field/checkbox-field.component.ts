@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
 import { MCIftaField } from '../../entities/mc-ifta-field';
@@ -10,6 +10,7 @@ import { MCFieldComponent } from '../mc-field.component';
   selector: 'lib-checkbox-field',
   imports: [ReactiveFormsModule, CheckboxModule],
   templateUrl: './checkbox-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './checkbox-field.component.css'
 })
 export class CheckboxFieldComponent extends MCFieldComponent {

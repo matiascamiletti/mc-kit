@@ -1,4 +1,4 @@
-import { afterNextRender, Component, signal } from '@angular/core';
+import { afterNextRender, Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCDarkModeClickDirective } from '../../../../../mckit/layout-core/src/public-api';
 import { ButtonModule } from 'primeng/button';
 import { MCComponent, MCCoreComponent } from '../../../../../mckit/core/src/public-api';
@@ -9,6 +9,7 @@ declare const document: any;
   selector: 'app-dark-mode-button',
   imports: [MCDarkModeClickDirective, ButtonModule],
   templateUrl: './dark-mode-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dark-mode-button.component.scss'
 })
 export class DarkModeButtonComponent extends MCCoreComponent {

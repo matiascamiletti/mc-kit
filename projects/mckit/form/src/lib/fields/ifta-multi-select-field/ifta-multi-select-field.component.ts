@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -11,6 +11,7 @@ import { MCField } from '../../entities/mc-field';
   selector: 'mc-ifta-multi-select-field',
   imports: [ReactiveFormsModule, IftaLabelModule, MultiSelectModule],
   templateUrl: './ifta-multi-select-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-multi-select-field.component.css'
 })
 export class IftaMultiSelectFieldComponent extends MCFieldComponent {

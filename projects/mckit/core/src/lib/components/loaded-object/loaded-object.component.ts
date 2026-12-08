@@ -1,4 +1,4 @@
-import { Component, inject, input, OnDestroy, OnInit, output, signal } from '@angular/core';
+import { Component, inject, input, OnDestroy, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCApiRestHttpService } from '../../services/api-rest-http.service';
 import { ActivatedRoute } from '@angular/router';
 import { map, Subscription, switchMap, take, takeWhile, tap } from 'rxjs';
@@ -9,6 +9,7 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
   selector: 'mc-loaded-object',
   imports: [ProgressSpinnerModule],
   templateUrl: './loaded-object.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './loaded-object.component.css'
 })
 export class MCLoadedObject implements OnInit, OnDestroy {

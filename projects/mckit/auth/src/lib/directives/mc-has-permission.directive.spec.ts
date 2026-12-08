@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { MCHasPermissionDirective } from './mc-has-permission.directive';
@@ -8,6 +8,7 @@ import { MCAuthenticationService } from '../services/authentication.service';
 @Component({
   standalone: true,
   imports: [MCHasPermissionDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button *mcHasPermission="'users:create'" id="create-btn">Create User</button>
     <div *mcHasPermission="['reports:view', 'reports:export']; mode: 'ALL'; else fallback" id="report-box">Report Box</div>

@@ -1,5 +1,5 @@
 
-import { Component, computed, effect, input, OnInit, output, viewChild } from '@angular/core';
+import { Component, computed, effect, input, OnInit, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { Stepper, StepperModule } from 'primeng/stepper';
 import { MCConfigFormWizard, MCFormWizardStep } from '../../entities/mc-config-form-wizard';
@@ -12,6 +12,7 @@ import { StepButtonsField } from '../../fields/step-buttons-field/step-buttons-f
   selector: 'mc-form-wizard',
   imports: [StepperModule, ButtonModule, MCForm],
   templateUrl: './form-wizard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-wizard.component.css'
 })
 export class MCFormWizard implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
@@ -12,6 +12,7 @@ import { MCField } from '../../entities/mc-field';
   selector: 'mc-ifta-text-conditional-field',
   imports: [ReactiveFormsModule, IftaLabelModule, InputTextModule],
   templateUrl: './ifta-text-conditional-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-text-conditional-field.component.css'
 })
 export class IftaTextConditionalFieldComponent extends MCFieldComponent implements OnInit, OnDestroy {

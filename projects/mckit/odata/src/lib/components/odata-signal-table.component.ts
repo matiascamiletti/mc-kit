@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from "@angular/core";
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from "@angular/core";
 import { MCLoaderService } from "@mckit/loader";
 import { StorageMap } from "@ngx-pwa/local-storage";
 import { ConfirmationService, MessageService, SortMeta } from "primeng/api";
@@ -11,6 +11,7 @@ import { MultiSelectChangeEvent } from "primeng/multiselect";
 @Component({
   selector: 'mc-odata-signal-table',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class MCOdataSignalTableComponent<T extends { id?: any }> implements OnInit {

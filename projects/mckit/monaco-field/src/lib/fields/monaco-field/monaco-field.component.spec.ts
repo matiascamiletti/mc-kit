@@ -99,4 +99,18 @@ describe('MonacoFieldComponent', () => {
     expect((window as any).monaco.languages.registerCompletionItemProvider).toHaveBeenCalled();
     expect(fieldService.completionProviders).toContain(disposable);
   });
+
+  it('should build theme colors as hex values and skip tokens that cannot be resolved', () => {
+    const root = document.documentElement;
+    root.style.setProperty('color-scheme', 'light');
+    root.style.setProperty('--p-form-field-color', 'light-dark(light-dark(#334155, #3f3f46), #ffffff)');
+    root.style.removeProperty('--p-select-background');
+
+    try {
+      expect(component.getThemeColors()).toEqual({ 'editor.foreground': '#334155' });
+    } finally {
+      root.style.removeProperty('color-scheme');
+      root.style.removeProperty('--p-form-field-color');
+    }
+  });
 });

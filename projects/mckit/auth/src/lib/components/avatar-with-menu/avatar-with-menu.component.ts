@@ -1,4 +1,4 @@
-import { afterNextRender, Component, inject, signal } from '@angular/core';
+import { afterNextRender, Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent, MCCoreComponent } from '@mckit/core';
 import { MenuItem } from 'primeng/api';
 import { MCAuthenticationService } from '../../services/authentication.service';
@@ -14,6 +14,7 @@ import { MCUser } from '../../entities/mc-user';
   selector: 'mc-avatar-with-menu',
   imports: [ButtonModule, MenuModule, AvatarModule, InitialNamePipe],
   templateUrl: './avatar-with-menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './avatar-with-menu.component.scss'
 })
 export class AvatarWithMenuComponent extends MCCoreComponent {

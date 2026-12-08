@@ -781,6 +781,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/mckit/layout-axis/tsconfig.spec.json",
+            "polyfills": [],
             "watch": false
           }
         }

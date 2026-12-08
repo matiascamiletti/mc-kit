@@ -8,6 +8,7 @@ import {
   signal,
   computed,
   WritableSignal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   Router,
@@ -51,6 +52,7 @@ export interface MCLayoutAIMessage {
     FormsModule
 ],
   templateUrl: './layout-ai.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './layout-ai.component.scss',
 })
 export class MCLayoutAI implements OnInit, OnDestroy {

@@ -15,6 +15,7 @@ import {
   PLATFORM_ID,
   Inject,
   DestroyRef,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { AdvancedFiltersPanelComponent } from '../advanced-filters-panel/advanced-filters-panel.component';
 import { QuickFilterPanelComponent } from '../quick-filter-panel/quick-filter-panel.component';
@@ -42,6 +43,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
     QuickFilterPanelComponent,
   ],
   templateUrl: './filter-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './filter-panel.component.css',
 })
 export class MCFilterPanelComponent implements OnInit {

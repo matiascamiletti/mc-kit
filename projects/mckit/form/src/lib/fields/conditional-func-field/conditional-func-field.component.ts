@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { ReactiveFormsModule } from '@angular/forms';
 import { MCField } from '../../entities/mc-field';
@@ -9,6 +9,7 @@ import { ConditionalFieldComponent } from '../conditional-field/conditional-fiel
   selector: 'mc-conditional-func-field',
   imports: [ReactiveFormsModule, PrintFieldComponent],
   templateUrl: './conditional-func-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './conditional-func-field.component.css'
 })
 export class ConditionalFuncFieldComponent extends ConditionalFieldComponent {

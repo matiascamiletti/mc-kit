@@ -13,11 +13,10 @@
         [appendTo]="'body'" 
         [fluid]="true"
         class="w-full mc-avatar-multiselect" 
-        styleClass="w-full" 
         [loading]="isLoading()">
 
         <!-- Selected Items: Overlapping circular avatar stack (+ remainder count badge) -->
-        <ng-template pTemplate="selectedItems" let-selected>
+        <ng-template #selecteditems let-selected>
             @if (selected && selected.length > 0) {
                 <div class="mc-avatar-stack">
                     @for (user of getVisibleUsers(selected); track $index; let i = $index) {
@@ -57,7 +56,7 @@
         </ng-template>
 
         <!-- Dropdown Option List Template -->
-        <ng-template pTemplate="item" let-option>
+        <ng-template #item let-option>
             <div class="mc-option-item">
                 @if (getUserImage(option); as imgUrl) {
                     @if (!hasImgError(imgUrl)) {

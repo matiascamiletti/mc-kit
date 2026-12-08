@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 
@@ -12,6 +12,7 @@ import { PanelModule } from 'primeng/panel';
   selector: 'mc-array-field',
   imports: [ReactiveFormsModule, PrintFieldComponent, PanelModule, ButtonModule],
   templateUrl: './array-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './array-field.component.css'
 })
 export class ArrayFieldComponent extends MCFieldComponent {

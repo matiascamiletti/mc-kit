@@ -26,7 +26,7 @@
             <div [formGroup]="row" class="flex flex-col gap-3 rounded-lg border border-surface-200 dark:border-surface-700 p-3 sm:flex-row sm:items-start">
                 <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-100 dark:bg-surface-800">
                 @if (row.get('url')?.value) {
-                    <img [src]="row.get('url')?.value" alt="preview" class="h-full w-full object-contain" />
+                    <img [src]="$safeNavigationMigration(row.get('url')?.value)" alt="preview" class="h-full w-full object-contain" />
                 } @else {
                     <i class="pi pi-image text-xl text-surface-400"></i>
                 }

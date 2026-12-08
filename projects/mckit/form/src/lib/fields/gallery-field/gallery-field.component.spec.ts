@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormArray, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { of } from 'rxjs';
 import { MCFile, MCUploadFileService } from '@mckit/core';
 import { GalleryField, GalleryFieldComponent } from './gallery-field.component';
@@ -25,7 +25,7 @@ describe('GalleryFieldComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [GalleryFieldComponent],
-      providers: [provideHttpClient()]
+      providers: [provideHttpClient(withXhr())]
     })
     .compileComponents();
 

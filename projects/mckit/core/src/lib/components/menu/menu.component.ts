@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCCoreComponent } from '../mc-core-component';
 import { MCComponent } from '../../entities/mc-component';
 import { RippleModule } from 'primeng/ripple';
@@ -10,6 +10,7 @@ import { RouterModule } from '@angular/router';
     selector: 'mc-menu',
     imports: [CommonModule, RouterModule, RippleModule],
     templateUrl: './menu.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './menu.component.scss'
 })
 export class MenuComponent extends MCCoreComponent {

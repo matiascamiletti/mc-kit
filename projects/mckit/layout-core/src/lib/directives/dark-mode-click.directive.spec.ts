@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MCDarkModeClickDirective } from './dark-mode-click.directive';
 
 @Component({
   standalone: true,
   imports: [MCDarkModeClickDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button id="default-btn" mcDarkModeClick>Toggle Default</button>
     <button id="custom-btn" mcDarkModeClick [darkClassName]="'custom-dark'">Toggle Custom</button>

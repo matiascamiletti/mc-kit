@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { MCField } from '../../entities/mc-field';
@@ -9,6 +9,7 @@ import { PrintFieldComponent } from '../../components/print-field/print-field.co
   selector: 'mc-column-field',
   imports: [ReactiveFormsModule, PrintFieldComponent],
   templateUrl: './column-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './column-field.component.css'
 })
 export class ColumnFieldComponent extends MCFieldComponent {

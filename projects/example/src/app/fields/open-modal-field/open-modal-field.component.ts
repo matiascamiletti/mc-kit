@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { IftaTextField, MCFieldComponent, MCFormModalService, MCHttpFormModalService } from '../../../../../mckit/form/src/public-api';
 
 import { ButtonModule } from 'primeng/button';
@@ -11,6 +11,7 @@ import { delay, map, of, Subscription, switchMap } from 'rxjs';
   imports: [ButtonModule, DynamicDialogModule],
   providers: [DialogService, MCHttpFormModalService],
   templateUrl: './open-modal-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './open-modal-field.component.scss'
 })
 export class OpenModalFieldComponent extends MCFieldComponent implements OnDestroy {

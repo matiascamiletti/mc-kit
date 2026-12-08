@@ -1,5 +1,5 @@
 
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent, MCCoreComponent } from '@mckit/core';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -14,6 +14,7 @@ import { Subscription, tap } from 'rxjs';
   selector: 'mc-tenant-menu',
   imports: [MenuModule, ButtonModule, ImageModule, SplitButtonModule],
   templateUrl: './tenant-menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tenant-menu.component.scss'
 })
 export class TenantMenuComponent extends MCCoreComponent implements OnDestroy {

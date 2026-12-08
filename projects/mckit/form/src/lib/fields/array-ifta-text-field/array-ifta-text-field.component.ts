@@ -1,5 +1,5 @@
 
-import { Component, computed } from '@angular/core';
+import { Component, computed, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { PanelModule } from 'primeng/panel';
@@ -12,6 +12,7 @@ import { InputTextModule } from 'primeng/inputtext';
   selector: 'mc-array-ifta-text-field',
   imports: [ReactiveFormsModule, PanelModule, ButtonModule, IftaLabelModule, InputTextModule],
   templateUrl: './array-ifta-text-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './array-ifta-text-field.component.css'
 })
 export class ArrayIftaTextFieldComponent extends MCFieldComponent {

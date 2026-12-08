@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IftaSelectObsFieldComponent } from '../ifta-select-obs-field/ifta-select-obs-field.component';
 
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
@@ -12,6 +12,7 @@ import { MCIftaField } from '../../entities/mc-ifta-field';
   selector: 'mc-ifta-sub-select-field',
   imports: [ReactiveFormsModule, IftaLabelModule, SelectModule],
   templateUrl: './ifta-sub-select-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-sub-select-field.component.css'
 })
 export class IftaSubSelectFieldComponent extends IftaSelectObsFieldComponent implements OnDestroy {

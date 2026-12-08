@@ -1,10 +1,11 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'mc-page-title, lib-page-title',
   standalone: true,
   imports: [],
   templateUrl: './page-title.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './page-title.component.css',
 })
 export class MCPageTitleComponent {

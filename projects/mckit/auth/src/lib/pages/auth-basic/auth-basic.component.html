@@ -5,15 +5,15 @@
   <p-card [header]="config().title ?? 'Log in'" [subheader]="config().subtitle ?? 'Please enter your details'">
 
     <form class="" [formGroup]="group" (ngSubmit)="onClickSubmit()">
-      <p-iconField iconPosition="left" class="mb-3 w-full">
-        <p-inputIcon styleClass="pi pi-envelope" />
+      <p-iconfield iconPosition="left" class="mb-3 w-full">
+        <p-inputicon class="pi pi-envelope" />
         <input type="text" pInputText [placeholder]="config().emailPlaceholder ?? 'Email'" formControlName="email" name="email" (keyup.enter)="onClickSubmit()" class="w-full" />
-      </p-iconField>
+      </p-iconfield>
 
-      <p-iconField iconPosition="left" class="w-full">
-        <p-inputIcon styleClass="pi pi-lock" />
-        <p-password [placeholder]="config().passwordPlaceholder ?? 'Password'" [feedback]="false" [toggleMask]="true" formControlName="password" name="password" (keyup.enter)="onClickSubmit()" inputStyleClass="w-full" styleClass="w-full" />
-      </p-iconField>
+      <p-iconfield iconPosition="left" class="w-full">
+        <p-inputicon class="pi pi-lock" />
+        <p-password [placeholder]="config().passwordPlaceholder ?? 'Password'" [feedback]="false" [toggleMask]="true" formControlName="password" name="password" (keyup.enter)="onClickSubmit()" inputStyleClass="w-full" class="w-full" />
+      </p-iconfield>
 
       @if (config().resetPasswordLink != undefined) {
         <div class="more-actions">
@@ -22,11 +22,11 @@
       }
 
       @for (message of messages(); track message; let first = $first) {
-        <p-message [severity]="message.severity" [text]="message.text" [ngClass]="{ 'mt-4': !first }" />
+        <p-message [severity]="message.severity ?? 'info'" [ngClass]="{ 'mt-4': !first }">{{ message.text }}</p-message>
       }
     </form>
 
-    <ng-template pTemplate="footer">
+    <ng-template #footer>
       <div class="mt-1 w-full">
         <p-button [label]="config().submitButton ?? 'Log in'" [loading]="isSending()" (click)="onClickSubmit()" [disabled]="group.invalid || isSending()" styleClass="w-full" />
       </div>

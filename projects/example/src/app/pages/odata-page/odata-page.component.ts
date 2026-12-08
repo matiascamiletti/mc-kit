@@ -1,5 +1,5 @@
 
-import { Component, inject, OnInit, viewChild } from '@angular/core';
+import { Component, inject, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MCRightHeaderTemplateDirective, MCOdataPage } from '../../../../../mckit/odata/src/public-api';
 import { MenuItem } from 'primeng/api';
 import { MCConfigFilter, MCFilter, MCItemFilter } from '../../../../../mckit/filter/src/public-api';
@@ -13,6 +13,7 @@ import { CheckboxModule } from 'primeng/checkbox';
   selector: 'app-odata-page',
   imports: [MCOdataPage, ButtonModule, MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule],
   templateUrl: './odata-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './odata-page.component.scss'
 })
 export class OdataPageComponent implements OnInit {

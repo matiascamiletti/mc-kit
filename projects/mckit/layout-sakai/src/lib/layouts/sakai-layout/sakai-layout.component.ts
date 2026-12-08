@@ -7,6 +7,7 @@ import {
   OnDestroy,
   WritableSignal,
   Input,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { PrintServiceComponent } from '@mckit/core';
@@ -49,6 +50,7 @@ const DEFAULT_STYLES: MCSakaiLayoutStyles = {
   selector: 'mc-sakai-layout',
   imports: [CommonModule, RouterModule, PrintServiceComponent],
   templateUrl: './sakai-layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sakai-layout.component.scss',
 })
 export class MCSakaiLayoutComponent implements OnInit, OnDestroy {
