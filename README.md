@@ -6,6 +6,18 @@ MC Kit provides pre-configured layout wrappers, advanced form fields, OData bind
 
 ---
 
+## 📣 Roadmap: Moving Away from PrimeNG
+
+Starting with version 22, PrimeNG changed its license: it is no longer MIT and now requires a PrimeUI license key in every application that uses it.
+
+Because of this change, I will start removing the PrimeNG dependency from MC Kit and building the components directly in this library. The migration will be gradual:
+
+- **Today (22.x):** the `@mckit/*` libraries still depend on PrimeNG 22, so consuming applications need a valid PrimeUI license key (`providePrimeNG({ license: '...' })`).
+- **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
+- **Goal:** MC Kit without any PrimeNG dependency.
+
+---
+
 ## 📦 Monorepo Structure & Packages
 
 The workspace is structured around a core library and multiple feature/utility sub-libraries located in `projects/mckit/`:
