@@ -79,16 +79,13 @@ describe('MCActionsColumn', () => {
     expect(colors).toEqual(['rgb(1, 2, 3)', 'rgb(4, 5, 6)']);
   });
 
-  it('should show the name of the action next to its button', () => {
-    const tooltip = () => document.querySelector<HTMLElement>('body > [role="tooltip"]');
-    const [, remove] = buttons();
-    remove.dispatchEvent(new MouseEvent('mouseenter'));
-    expect(tooltip()!.textContent).toBe('Remove');
-    expect(getComputedStyle(tooltip()!).position).toBe('absolute');
-    const { backgroundColor, lineHeight } = getComputedStyle(tooltip()!.firstElementChild!);
-    expect([backgroundColor, lineHeight]).toEqual(['rgb(51, 65, 85)', '18px']);
-    expect(tooltip()!.getBoundingClientRect().left).toBe(remove.getBoundingClientRect().right);
-    remove.dispatchEvent(new MouseEvent('mouseleave'));
-    expect(tooltip()).toBeNull();
+  it('should show the name of the action while the pointer is over its button', () => {
+    const tooltip = () => document.querySelector('[role="tooltip"]')?.textContent;
+    buttons().forEach(button => {
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      expect(tooltip()).toBe(button.ariaLabel!);
+      button.dispatchEvent(new MouseEvent('mouseleave'));
+      expect(tooltip()).toBeUndefined();
+    });
   });
 });

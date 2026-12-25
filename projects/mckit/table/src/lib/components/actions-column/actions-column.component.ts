@@ -1,10 +1,10 @@
 
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
-import { Tooltip } from '../../internal/tooltip/tooltip.directive';
+import { MCTooltipDirective } from '@mckit/layout-core';
 
 @Component({
   selector: 'mc-actions-column',
-  imports: [Tooltip],
+  imports: [MCTooltipDirective],
   templateUrl: './actions-column.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './actions-column.component.css'

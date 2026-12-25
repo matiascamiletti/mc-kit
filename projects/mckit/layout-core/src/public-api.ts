@@ -3,6 +3,11 @@
  */
 
 /**
+ * Entities
+ */
+export * from './lib/entities/tooltip-position';
+
+/**
  * Services
  */
 export * from './lib/services/topbar.service';
@@ -15,6 +20,7 @@ export * from './lib/services/navigation.service';
  */
 export * from './lib/directives/dark-mode-click.directive';
 export * from './lib/directives/mc-right-header-page-template.directive';
+export * from './lib/directives/tooltip.directive';
 
 /**
  * Components
