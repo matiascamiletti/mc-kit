@@ -1,13 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, contentChildren, input, output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { MCColumn, MCListResponse } from '@mckit/core';
-import { TableModule, TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent, TableSelectAllChangeEvent } from 'primeng/table';
 import { MCThTemplateDirective } from '../../directives/th-template.directive';
 import { MCTdTemplateDirective } from '../../directives/td-template.directive';
+import { MCTablePageEvent, MCTableRowSelectEvent, MCTableRowUnselectEvent, MCTableSelectionMode } from '../../entities/table-events';
+import { SelectableRow } from '../../internal/table-view/selectable-row.directive';
+import { SortIcon } from '../../internal/table-view/sort-icon.component';
+import { SortableColumn } from '../../internal/table-view/sortable-column.directive';
+import { TableView } from '../../internal/table-view/table-view.component';
 
 @Component({
   selector: 'mc-table',
-  imports: [CommonModule, TableModule],
+  imports: [CommonModule, TableView, SortableColumn, SortIcon, SelectableRow],
   templateUrl: './table.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './table.component.scss'
@@ -24,15 +28,15 @@ export class MCTable {
   tdTemplates = contentChildren(MCTdTemplateDirective);
 
   paginator = input<boolean>(true);
-  onPage = output<TablePageEvent>();
+  onPage = output<MCTablePageEvent>();
 
   onSort = output<any>();
   sortField = input<string>();
   sortOrder = input<number>(-1);
 
-  selectionMode = input<'single' | 'multiple' | undefined | null>();
-  onRowSelect = output<TableRowSelectEvent<any>>();
-  onRowUnselect = output<TableRowUnSelectEvent<any>>();
+  selectionMode = input<MCTableSelectionMode | undefined | null>();
+  onRowSelect = output<MCTableRowSelectEvent<any>>();
+  onRowUnselect = output<MCTableRowUnselectEvent<any>>();
   onRowClick = output<any>();
 
   onSortChange(event: any) {
@@ -41,7 +45,7 @@ export class MCTable {
 
   customSort(event: any) { }
 
-  onPageChange(event: TablePageEvent) {
+  onPageChange(event: MCTablePageEvent) {
     this.onPage.emit(event);
   }
 
@@ -61,11 +65,11 @@ export class MCTable {
     return this.tdTemplates().find(template => template.getFieldName() === field)?.template ?? null;
   }
 
-  onRowSelectChange(event: TableRowSelectEvent<any>) {
+  onRowSelectChange(event: MCTableRowSelectEvent<any>) {
     this.onRowSelect.emit(event);
   }
 
-  onRowUnselectChange(event: TableRowUnSelectEvent<any>) {
+  onRowUnselectChange(event: MCTableRowUnselectEvent<any>) {
     this.onRowUnselect.emit(event);
   }
 

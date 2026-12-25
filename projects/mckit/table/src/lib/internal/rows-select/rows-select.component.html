@@ -1,0 +1,29 @@
+<span #combobox class="p-select-label" role="combobox" aria-haspopup="listbox" [attr.aria-label]="label()"
+  [attr.tabindex]="disabled() ? -1 : 0" [attr.aria-disabled]="disabled()" [attr.disabled]="disabled() ? '' : null"
+  [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? id + '_list' : null"
+  [attr.aria-activedescendant]="activeId()" (focus)="focused.set(true)" (blur)="focused.set(false)"
+  (keydown)="onKeyDown($event)">{{ value() }}</span>
+<div class="p-select-dropdown" role="button" aria-label="dropdown trigger" aria-haspopup="listbox"
+  [attr.aria-expanded]="open()">
+  <svg class="p-icon p-select-dropdown-icon" mcTableIcon="chevron-down"></svg>
+</div>
+@if (open()) {
+  <div #overlay class="p-overlay p-component" [class.p-overlay-above]="position()?.placement === 'top'"
+    [style.min-width.px]="minWidth()" [style.top.px]="position()?.top" [style.inset-inline-start.px]="position()?.left">
+    <div class="p-select-overlay p-component p-component-overlay">
+      <div class="p-select-list-container" style="max-height: 200px">
+        <ul class="p-select-list" role="listbox" aria-label="Option List" [id]="id + '_list'">
+          @for (option of options(); track option; let index = $index) {
+            <li class="p-select-option" role="option" [id]="id + '_' + index"
+              [class.p-select-option-selected]="option === value()" [class.p-focus]="index === activeIndex()"
+              [attr.aria-label]="option" [attr.aria-setsize]="options().length" [attr.aria-posinset]="index + 1"
+              [attr.aria-selected]="option === value()" (click)="onOptionClick(index)"
+              (mouseenter)="activate(index)">
+              <span>{{ option }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+}

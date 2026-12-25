@@ -1,0 +1,60 @@
+@use './mixins' as *;
+
+@mixin styles($table) {
+  $paginator: '#{$table} > p-paginator';
+  $duration: var(--p-paginator-transition-duration, var(--p-transition-duration, 0.2s));
+  $step: ':where(#{$paginator}) :is(.p-paginator-first, .p-paginator-prev, .p-paginator-next, .p-paginator-last)';
+  $page: ':where(#{$paginator}) .p-paginator-page';
+
+  .p-datatable-paginator-bottom:where(#{$paginator}) {
+    @apply border-pager-border [border-style:solid]
+      [border-width:var(--p-datatable-paginator-bottom-border-width,0_0_1px)];
+  }
+
+  .p-paginator:where(#{$paginator}) {
+    @apply flex flex-wrap items-center justify-center bg-pager text-pager-text rounded-pager
+      [gap:var(--p-paginator-gap,0.25rem)] [padding:var(--p-paginator-padding,0.375rem_0.875rem)];
+  }
+
+  :where(#{$paginator}) .p-paginator-pages {
+    @apply flex items-center [gap:var(--p-paginator-gap,0.25rem)];
+  }
+
+  #{$page},
+  #{$step} {
+    @apply relative inline-flex cursor-pointer items-center justify-center overflow-hidden select-none
+      bg-page text-page-text rounded-page [border:0_none] [line-height:1.5] [margin:0] [padding:0]
+      [font-size:var(--p-paginator-nav-button-font-size,#{$font-size})]
+      [font-weight:var(--p-paginator-nav-button-font-weight,#{$font-weight})]
+      [height:var(--p-paginator-nav-button-height,2.25rem)]
+      [min-width:var(--p-paginator-nav-button-width,2.25rem)];
+    transition: background $duration, color $duration, outline-color $duration, box-shadow $duration;
+  }
+
+  #{$page}:focus-visible,
+  #{$step}:focus-visible {
+    @include focus-ring('paginator-nav-button', '', 1px, solid, $primary-color,
+      var(--p-paginator-nav-button-focus-ring-offset, var(--p-focus-ring-offset, 2px)));
+  }
+
+  #{$page}:not(.p-disabled):not(.p-paginator-page-selected):hover,
+  #{$step}:not(.p-disabled):hover {
+    @apply bg-page-hover text-page-hover-text;
+  }
+
+  #{$page}.p-paginator-page-selected {
+    @apply bg-page-current text-page-current-text;
+  }
+
+  :where(#{$paginator}) .p-disabled {
+    @apply pointer-events-none select-none [opacity:var(--p-disabled-opacity,0.6)];
+  }
+
+  :where(#{$paginator}) .p-icon {
+    @apply [height:var(--p-icon-size,0.875rem)] [width:var(--p-icon-size,0.875rem)];
+  }
+
+  #{$step}:dir(rtl) {
+    transform: rotate(180deg);
+  }
+}

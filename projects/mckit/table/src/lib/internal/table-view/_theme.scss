@@ -1,0 +1,67 @@
+@reference "tailwindcss" theme(inline);
+
+/*
+ * Design tokens of the table, on top of the Tailwind theme.
+ *
+ * Every token reads the theme variables that the application may already define (`--p-datatable-*`,
+ * `--p-paginator-*`, `--p-select-*`), then the general ones, and finally falls back to the default look.
+ * `inline` writes the values into the rules, so the published CSS does not depend on any other stylesheet.
+ */
+@theme reference inline {
+  /* Table */
+  --color-head: var(--p-datatable-header-cell-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  --color-head-text: var(--p-datatable-header-cell-color, var(--p-content-color, light-dark(#334155, #fff)));
+  --color-head-hover: var(--p-datatable-header-cell-hover-background, var(--p-content-hover-background, light-dark(#f1f5f9, #27272a)));
+  --color-head-hover-text: var(--p-datatable-header-cell-hover-color, var(--p-content-hover-color, light-dark(#1e293b, #fff)));
+  --color-head-sorted: var(--p-datatable-header-cell-selected-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  --color-head-sorted-text: var(--p-datatable-header-cell-selected-color, var(--p-content-color, light-dark(#334155, #fff)));
+  --color-head-border: var(--p-datatable-header-cell-border-color, var(--p-datatable-border-color, light-dark(var(--p-content-border-color, #e2e8f0), var(--p-surface-800, #27272a))));
+  --color-sort-icon: var(--p-datatable-sort-icon-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --color-sort-icon-hover: var(--p-datatable-sort-icon-hover-color, var(--p-text-hover-muted-color, light-dark(#475569, #d4d4d8)));
+  --color-row: var(--p-datatable-row-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  --color-row-text: var(--p-datatable-row-color, var(--p-content-color, light-dark(#334155, #fff)));
+  --color-row-hover: var(--p-datatable-row-hover-background, var(--p-content-hover-background, light-dark(#f1f5f9, #27272a)));
+  --color-row-hover-text: var(--p-datatable-row-hover-color, var(--p-content-hover-color, light-dark(#1e293b, #fff)));
+  --color-row-selected: var(--p-datatable-row-selected-background, var(--p-highlight-background, light-dark(#ecfdf5, rgb(52 211 153 / 16%))));
+  --color-row-selected-text: var(--p-datatable-row-selected-color, var(--p-highlight-color, light-dark(#047857, rgb(255 255 255 / 87%))));
+  --color-cell-border: var(--p-datatable-body-cell-border-color, var(--p-datatable-border-color, light-dark(var(--p-content-border-color, #e2e8f0), var(--p-surface-800, #27272a))));
+  --color-cell-selected-border: var(--p-datatable-body-cell-selected-border-color, light-dark(var(--p-primary-100, #d1fae5), var(--p-primary-900, #064e3b)));
+  --color-pager-border: var(--p-datatable-paginator-bottom-border-color, var(--p-datatable-border-color, light-dark(var(--p-content-border-color, #e2e8f0), var(--p-surface-800, #27272a))));
+
+  /* Paginator */
+  --color-pager: var(--p-paginator-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  --color-pager-text: var(--p-paginator-color, var(--p-content-color, light-dark(#334155, #fff)));
+  --color-page: var(--p-paginator-nav-button-background, transparent);
+  --color-page-text: var(--p-paginator-nav-button-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --color-page-hover: var(--p-paginator-nav-button-hover-background, var(--p-content-hover-background, light-dark(#f1f5f9, #27272a)));
+  --color-page-hover-text: var(--p-paginator-nav-button-hover-color, var(--p-text-hover-muted-color, light-dark(#475569, #d4d4d8)));
+  --color-page-current: var(--p-paginator-nav-button-selected-background, var(--p-highlight-background, light-dark(#ecfdf5, rgb(52 211 153 / 16%))));
+  --color-page-current-text: var(--p-paginator-nav-button-selected-color, var(--p-highlight-color, light-dark(#047857, rgb(255 255 255 / 87%))));
+
+  /* Page size select */
+  --color-select: var(--p-select-background, var(--p-form-field-background, light-dark(#fff, #09090b)));
+  --color-select-text: var(--p-select-color, var(--p-form-field-color, light-dark(#334155, #fff)));
+  --color-select-border: var(--p-select-border-color, var(--p-form-field-border-color, light-dark(#cbd5e1, #52525b)));
+  --color-select-hover-border: var(--p-select-hover-border-color, var(--p-form-field-hover-border-color, light-dark(#94a3b8, #71717a)));
+  --color-select-focus-border: var(--p-select-focus-border-color, var(--p-form-field-focus-border-color, var(--p-primary-color, light-dark(#10b981, #34d399))));
+  --color-select-disabled: var(--p-select-disabled-background, var(--p-form-field-disabled-background, light-dark(#e2e8f0, #3f3f46)));
+  --color-select-disabled-text: var(--p-select-disabled-color, var(--p-form-field-disabled-color, light-dark(#64748b, #a1a1aa)));
+  --color-select-icon: var(--p-select-dropdown-color, var(--p-form-field-icon-color, light-dark(#94a3b8, #a1a1aa)));
+  --color-overlay: var(--p-select-overlay-background, var(--p-overlay-select-background, light-dark(#fff, #18181b)));
+  --color-overlay-text: var(--p-select-overlay-color, var(--p-overlay-select-color, var(--p-text-color, light-dark(#334155, #fff))));
+  --color-overlay-border: var(--p-select-overlay-border-color, var(--p-overlay-select-border-color, light-dark(#e2e8f0, #3f3f46)));
+  --color-option-text: var(--p-select-option-color, var(--p-list-option-color, var(--p-text-color, light-dark(#334155, #fff))));
+  --color-option-active: var(--p-select-option-focus-background, var(--p-list-option-focus-background, light-dark(#f1f5f9, #27272a)));
+  --color-option-active-text: var(--p-select-option-focus-color, var(--p-list-option-focus-color, var(--p-text-hover-color, light-dark(#1e293b, #fff))));
+  --color-option-selected: var(--p-select-option-selected-background, var(--p-list-option-selected-background, var(--p-highlight-background, light-dark(#ecfdf5, rgb(52 211 153 / 16%)))));
+  --color-option-selected-text: var(--p-select-option-selected-color, var(--p-list-option-selected-color, var(--p-highlight-color, light-dark(#047857, rgb(255 255 255 / 87%)))));
+  --color-option-selected-active: var(--p-select-option-selected-focus-background, var(--p-list-option-selected-focus-background, var(--p-highlight-focus-background, light-dark(#d1fae5, rgb(52 211 153 / 24%)))));
+  --color-option-selected-active-text: var(--p-select-option-selected-focus-color, var(--p-list-option-selected-focus-color, var(--p-highlight-focus-color, light-dark(#065f46, rgb(255 255 255 / 87%)))));
+
+  /* Shapes */
+  --radius-pager: var(--p-paginator-border-radius, var(--p-content-border-radius, 6px));
+  --radius-page: var(--p-paginator-nav-button-border-radius, 50%);
+  --radius-select: var(--p-select-border-radius, var(--p-form-field-border-radius, 6px));
+  --radius-overlay: var(--p-select-overlay-border-radius, var(--p-overlay-select-border-radius, 6px));
+  --radius-option: var(--p-select-option-border-radius, var(--p-list-option-border-radius, 4px));
+}

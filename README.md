@@ -13,6 +13,9 @@ Starting with version 22, PrimeNG changed its license: it is no longer MIT and n
 Because of this change, I will start removing the PrimeNG dependency from MC Kit and building the components directly in this library. The migration will be gradual:
 
 - **Today (22.x):** the `@mckit/*` libraries still depend on PrimeNG 22, so consuming applications need a valid PrimeUI license key (`providePrimeNG({ license: '...' })`).
+- **Done:** the table of `@mckit/table` (`<mc-table>`, with its paginator, sorting and row selection) is now built in MC Kit and styled with Tailwind CSS. It keeps the same API, look and `p-*` class names, and it follows the theme of the application, so no changes are needed when updating. The actions column and the show columns button of the same package still use PrimeNG.
+  - Only if your preset customizes the `datatable`, `paginator` or `select` components, or is not based on Aura: PrimeNG no longer adds those variables for this table, so declare the ones you need in your CSS. For example: `:root { --p-datatable-header-cell-background: #f8fafc; }`.
+  - Only if you use the `cssLayer` option of PrimeNG: declare the order of your layers in your CSS too, because PrimeNG only adds it to pages that show one of its own components. For example: `@layer theme, base, primeng, components, utilities;`.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 

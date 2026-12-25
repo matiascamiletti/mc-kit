@@ -1,0 +1,95 @@
+@use './mixins' as *;
+
+@mixin styles($table) {
+  $container: '#{$table} > .p-datatable-table-container';
+  $head: '.p-datatable-thead:where(#{$container} > * > *)';
+  $body: '.p-datatable-tbody:where(#{$container} > * > *)';
+  $sort-icon-host: '#{$container} > * > * > tr > th > * > * > p-sorticon';
+  $sort-icon: '.p-datatable-sort-icon:where(#{$sort-icon-host} > *)';
+  $sortable: '.p-datatable-sortable-column:where(#{$container} > * > * > tr > *)';
+  $duration: var(--p-datatable-transition-duration, 0s);
+
+  .p-datatable:where(#{$table}) {
+    @apply relative block;
+  }
+
+  .p-datatable-table:where(#{$container} > *) {
+    @apply w-full border-separate [border-spacing:0];
+  }
+
+  #{$head} > tr > th {
+    @apply bg-head text-head-text border-head-border text-start [border-style:solid] [border-width:0_0_1px]
+      [font-weight:var(--p-datatable-column-title-font-weight,600)]
+      [padding:var(--p-datatable-header-cell-padding,0.5rem_0.875rem)];
+    @include transition($duration);
+  }
+
+  #{$body} > tr {
+    @apply bg-row text-row-text [outline-color:transparent];
+    @include transition($duration);
+  }
+
+  #{$body} > tr > td {
+    @apply border-cell-border text-start [border-style:solid] [border-width:0_0_1px] [font-weight:inherit]
+      [font-size:var(--p-datatable-body-cell-font-size,#{$font-size})]
+      [padding:var(--p-datatable-body-cell-padding,0.5rem_0.875rem)];
+  }
+
+  .p-datatable-hoverable:where(#{$table}) #{$body} > tr:not(.p-datatable-row-selected):hover {
+    @apply bg-row-hover text-row-hover-text;
+  }
+
+  #{$body} > tr.p-datatable-row-selected {
+    @apply bg-row-selected text-row-selected-text;
+  }
+
+  #{$body} > tr:has(+ .p-datatable-row-selected) > td,
+  #{$body} > tr.p-datatable-row-selected > td {
+    @apply border-b-cell-selected-border;
+  }
+
+  #{$body} > tr:focus-visible {
+    @include focus-ring('datatable-row', '', 1px, solid, $primary-color, var(--p-datatable-row-focus-ring-offset, -1px));
+  }
+
+  .p-datatable-hoverable:where(#{$table}) .p-datatable-selectable-row:where(#{$container} > * > * > *) {
+    @apply cursor-pointer;
+  }
+
+  #{$sortable} {
+    @apply cursor-pointer select-none [outline-color:transparent];
+  }
+
+  :where(#{$sort-icon-host}) {
+    @apply inline-flex items-center [gap:var(--p-datatable-header-cell-gap,0.5rem)];
+  }
+
+  #{$sort-icon} {
+    @apply text-sort-icon align-middle
+      [font-size:var(--p-datatable-sort-icon-size,0.75rem)]
+      [height:var(--p-datatable-sort-icon-size,0.75rem)]
+      [width:var(--p-datatable-sort-icon-size,0.75rem)];
+    transition: color $duration;
+  }
+
+  #{$sortable}:not(.p-datatable-column-sorted):hover {
+    @apply bg-head-hover text-head-hover-text;
+  }
+
+  #{$sortable}:not(.p-datatable-column-sorted):hover #{$sort-icon} {
+    @apply text-sort-icon-hover;
+  }
+
+  #{$head} > tr > th.p-datatable-column-sorted {
+    @apply bg-head-sorted text-head-sorted-text;
+  }
+
+  #{$head} > tr > th.p-datatable-column-sorted #{$sort-icon} {
+    @apply text-head-sorted-text;
+  }
+
+  #{$sortable}:focus-visible {
+    @include focus-ring('datatable-header-cell', '', 1px, solid, $primary-color,
+      var(--p-datatable-header-cell-focus-ring-offset, -1px));
+  }
+}

@@ -1,0 +1,26 @@
+<button type="button" class="p-paginator-first" aria-label="First Page"
+  [class.p-disabled]="isFirstPage() || empty()" (click)="$event.preventDefault(); !isFirstPage() && goTo(0)">
+  <svg class="p-icon p-paginator-first-icon" mcTableIcon="angle-double-left"></svg>
+</button>
+<button type="button" class="p-paginator-prev" aria-label="Previous Page"
+  [class.p-disabled]="isFirstPage() || empty()" [disabled]="isFirstPage() || empty()" (click)="$event.preventDefault(); goTo(page() - 1)">
+  <svg class="p-icon p-paginator-prev-icon" mcTableIcon="angle-left"></svg>
+</button>
+<span class="p-paginator-pages">
+  @for (link of links(); track $index) {
+    <button type="button" class="p-paginator-page" [class.p-paginator-page-selected]="link - 1 === page()"
+      [attr.aria-label]="link" [attr.aria-current]="link - 1 === page() ? 'page' : null" (click)="$event.preventDefault(); goTo(link - 1)">
+      {{ format(link) }}
+    </button>
+  }
+</span>
+<button type="button" class="p-paginator-next" aria-label="Next Page"
+  [class.p-disabled]="isLastPage() || empty()" [disabled]="isLastPage() || empty()" (click)="$event.preventDefault(); goTo(page() + 1)">
+  <svg class="p-icon p-paginator-next-icon" mcTableIcon="angle-right"></svg>
+</button>
+<button type="button" class="p-paginator-last" aria-label="Last Page"
+  [class.p-disabled]="isLastPage() || empty()" [disabled]="isLastPage() || empty()" (click)="$event.preventDefault(); goTo(pages() - 1)">
+  <svg class="p-icon p-paginator-last-icon" mcTableIcon="angle-double-right"></svg>
+</button>
+<p-select class="p-paginator-rpp-dropdown" label="Rows per page" [options]="rowsPerPageOptions()" [value]="rows()"
+  [disabled]="empty()" (valueChange)="onRowsChange($event)" />

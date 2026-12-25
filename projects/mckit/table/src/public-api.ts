@@ -3,6 +3,11 @@
  */
 
 /**
+ * Entities
+ */
+export * from './lib/entities/table-events';
+
+/**
  * Directives
  */
 export * from './lib/directives/th-template.directive';
