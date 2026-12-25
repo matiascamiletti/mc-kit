@@ -24,6 +24,7 @@ on:
       - "projects/mckit/file/package.json"
       - "projects/mckit/quill-field/package.json"
       - "projects/mckit/layout-axis/package.json"
+      - "projects/mckit/layout-ai/package.json"
 
 jobs:
   filter:
@@ -48,6 +49,7 @@ jobs:
       file: ${{ steps.filter.outputs['file'] }}
       quill-field: ${{ steps.filter.outputs['quill-field'] }}
       layout-axis: ${{ steps.filter.outputs['layout-axis'] }}
+      layout-ai: ${{ steps.filter.outputs['layout-ai'] }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -96,6 +98,8 @@ jobs:
               - 'projects/mckit/quill-field/package.json'
             layout-axis:
               - 'projects/mckit/layout-axis/package.json'
+            layout-ai:
+              - 'projects/mckit/layout-ai/package.json'
 
   build-and-publish:
     needs: filter
@@ -124,6 +128,7 @@ jobs:
             file,
             quill-field,
             layout-axis,
+            layout-ai,
           ]
     steps:
       - name: Checkout repository
