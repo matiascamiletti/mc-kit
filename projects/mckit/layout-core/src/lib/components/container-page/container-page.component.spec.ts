@@ -58,4 +58,70 @@ describe('MCContainerPageComponent', () => {
     expect(bodyContent).toBeTruthy();
     expect(bodyContent.textContent).toBe('Body Content');
   });
+
+  describe('button of small screens', () => {
+    const buttonOf = (page: HTMLElement) =>
+      Array.from(page.querySelectorAll('button')).find(({ textContent }) => textContent?.trim() === 'More options');
+
+    it('should show the actions of the page in its place when the user clicks on it', () => {
+      const hostFixture = TestBed.createComponent(TestHostComponent);
+      const page: HTMLElement = hostFixture.nativeElement;
+      hostFixture.detectChanges();
+      const actions = page.querySelector('.custom-header-btn')!.parentElement;
+      expect(actions).toHaveClass('hidden');
+
+      buttonOf(page)!.click();
+      hostFixture.detectChanges();
+      expect(buttonOf(page)).toBeUndefined();
+      expect(actions).not.toHaveClass('hidden');
+    });
+
+    it('should not submit the form that contains it', () => {
+      expect(buttonOf(fixture.nativeElement)!.type).toBe('button');
+    });
+
+    it('should look like a link, even without the styles of the application', () => {
+      fixture.nativeElement.style.fontFamily = 'monospace';
+      const button = buttonOf(fixture.nativeElement)!;
+      const { color, cursor, backgroundColor, borderTopColor, padding, borderTopLeftRadius, fontFamily, fontSize, fontWeight } = getComputedStyle(button);
+      expect([color, cursor]).toEqual(['rgb(16, 185, 129)', 'pointer']);
+      expect([backgroundColor, borderTopColor]).toEqual(['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']);
+      expect([padding, borderTopLeftRadius]).toEqual(['6px 10px', '6px']);
+      expect([fontFamily, fontSize, fontWeight]).toEqual(['monospace', '14px', '500']);
+    });
+
+    it('should show that it has the focus of the keyboard', () => {
+      fixture.nativeElement.style.setProperty('--p-button-transition-duration', '0s');
+      const button = buttonOf(fixture.nativeElement)!;
+      button.focus({ focusVisible: true });
+      const { outlineStyle, outlineWidth, outlineOffset, outlineColor } = getComputedStyle(button);
+      expect([outlineStyle, outlineWidth, outlineOffset, outlineColor]).toEqual(['solid', '1px', '2px', 'rgb(16, 185, 129)']);
+    });
+
+    it('should follow the theme of the application', () => {
+      const color = () => getComputedStyle(buttonOf(fixture.nativeElement)!).color;
+      fixture.nativeElement.style.setProperty('--p-button-transition-duration', '0s');
+      fixture.nativeElement.style.setProperty('--p-primary-color', 'rgb(1, 2, 3)');
+      expect(color()).toBe('rgb(1, 2, 3)');
+
+      fixture.nativeElement.style.setProperty('--p-button-link-color', 'rgb(4, 5, 6)');
+      expect(color()).toBe('rgb(4, 5, 6)');
+    });
+
+    it('should leave the layout of the page to the Tailwind of the application', () => {
+      const button = buttonOf(fixture.nativeElement)!;
+      const container = button.parentElement!;
+      const content: HTMLElement = fixture.nativeElement.querySelector('.content-page');
+      expect(getComputedStyle(content).paddingLeft).toBe('0px');
+      expect(getComputedStyle(container).display).toBe('block');
+      expect(button.offsetWidth).toBeLessThan(container.offsetWidth);
+
+      const tailwind = document.createElement('style');
+      tailwind.textContent = '.w-full { width: 100% } .pl-4 { padding-left: 1rem } .md\\:hidden { display: none }';
+      fixture.nativeElement.append(tailwind);
+      expect(getComputedStyle(content).paddingLeft).toBe('16px');
+      expect(getComputedStyle(container).display).toBe('none');
+      expect(getComputedStyle(button).width).toBe('100%');
+    });
+  });
 });

@@ -4,7 +4,10 @@
 
         @if (!isShowMoreOptions()) {
         <div class="md:hidden">
-            <p-button label="More options" link styleClass="w-full" (onClick)="toggleMoreOptions()" />
+            <button type="button" (click)="toggleMoreOptions()"
+                class="inline-flex w-full cursor-pointer items-center justify-center rounded-link border border-transparent bg-transparent px-link-x py-link-y font-inherit text-link-size leading-normal font-link text-link outline-transparent transition select-none hover:text-link-hover hover:underline focus-visible:focus-ring focus-visible:shadow-link-ring focus-visible:outline-link-ring active:text-link-active active:underline">
+                More options
+            </button>
         </div>
         }
 
