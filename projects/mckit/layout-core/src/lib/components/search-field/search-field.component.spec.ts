@@ -137,29 +137,45 @@ describe('MCSearchField', () => {
       expect(page.componentInstance.searches).toEqual(['laptop']);
     }));
 
-    it('should have an icon at the start, and another one at the end until the results arrive', fakeAsync(() => {
+    it('should turn its icon into a spinner until the results arrive, without moving anything', fakeAsync(() => {
       const shown = () => icons().map(icon => [...icon.classList].filter(name => name.startsWith('pi-')).join(' '));
-      const room = () => styles(input, 'padding-left', 'padding-right');
-      expect([shown(), room()]).toEqual([['pi-search'], ['34px', '10px']]);
+      const places = () => [input, ...icons()].map(box).map(({ x, y, width, height }) => [x, y, width, height]);
+      const atRest = places();
+      expect([shown(), styles(input, 'padding-left', 'padding-right')]).toEqual([['pi-search'], ['34px', '10px']]);
 
       search('laptop', { loading: true });
-      expect([shown(), room()]).toEqual([['pi-search', 'pi-spin pi-spinner'], ['34px', '34px']]);
-      expect(icons().map(icon => icon.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
+      expect(shown()).toEqual(['pi-spin pi-spinner']);
+      expect(places()).toEqual(atRest);
+      expect(icons()[0].getAttribute('aria-hidden')).toBe('true');
 
       page.componentInstance.field().stopLoading();
       page.detectChanges();
-      expect([shown(), room()]).toEqual([['pi-search'], ['34px', '10px']]);
+      expect(shown()).toEqual(['pi-search']);
+      expect(places()).toEqual(atRest);
     }));
 
-    it('should have the icons inside of the field, that takes the clicks on them', fakeAsync(() => {
+    it('should have its icon inside of the field, that takes the clicks on it', () => {
       element.style.cssText += 'position: fixed; top: 50px; left: 50px';
-      search('laptop', { loading: true });
-      const [start, end] = icons().map(box);
+      const icon = box(icons()[0]);
       const field = box(input);
-      expect([start.left - field.left, field.right - end.right].map(Math.round)).toEqual([10, 10]);
-      expect([start, end].map(({ top, height }) => top + height / 2 - field.top)).toEqual(Array(2).fill(field.height / 2));
-      expect([start, end].map(({ x, y }) => document.elementFromPoint(x + 7, y + 7))).toEqual([input, input]);
-    }));
+      expect(Math.round(icon.left - field.left)).toBe(10);
+      expect(icon.top + icon.height / 2 - field.top).toBe(field.height / 2);
+      expect(document.elementFromPoint(icon.x + 7, icon.y + 7)).toBe(input);
+    });
+
+    it('should have its icon above the field, but under what the application shows over the page', () => {
+      appStyles.append('.mc-search-field-container input { position: relative } .pi { pointer-events: auto !important }');
+      element.scrollIntoView();
+      const { x, y } = box(icons()[0]);
+      const onTop = () => document.elementFromPoint(x + 7, y + 7);
+      expect(onTop()).toBe(icons()[0]);
+
+      const loadingLayer = document.createElement('div');
+      loadingLayer.style.cssText = 'position: fixed; inset: 0';
+      document.body.append(loadingLayer);
+      expect(onTop()).toBe(loadingLayer);
+      loadingLayer.remove();
+    });
 
     it('should look the same in every application, whatever its styles are', () => {
       element.style.cssText += 'font: italic 700 30px/3 monospace; font-feature-settings: "tnum"; color: rgb(9, 9, 9)';
@@ -209,19 +225,19 @@ describe('MCSearchField', () => {
       expect(styles(input, 'background-color', 'padding-top')).toEqual(['rgb(7, 8, 9)', '1px']);
     });
 
-    it('should let the application change it, but not lose the room of the icons nor the colors of its states', fakeAsync(() => {
+    it('should let the application change it, but not lose the room of the icon nor the colors of its states', fakeAsync(() => {
       element.classList.add('page');
       element.style.setProperty('--p-inputtext-focus-border-color', 'rgb(2, 2, 2)');
       appStyles.append(`
-        input { box-sizing: border-box; width: 100%; background: red }
+        input { box-sizing: border-box; width: 150px; background: red }
         .mc-search-field-container input { border-radius: 9px; color: rgb(4, 5, 6) }
         .page .mc-search-field-container input { padding: 1px 2px; border: 3px solid rgb(1, 2, 3) }`);
-      expect(box(input).width).toBe(box(element).width);
+      expect(box(input).width).toBe(150);
       expect(styles(input, 'background-color', 'border-radius', 'color')).toEqual(['rgb(255, 255, 255)', '9px', 'rgb(4, 5, 6)']);
       expect(styles(input, 'padding-top', 'padding-right', 'border')).toEqual(['1px', '2px', '3px solid rgb(1, 2, 3)']);
 
       search('laptop', { loading: true });
-      expect(styles(input, 'padding-left', 'padding-right', 'border-width', 'border-color')).toEqual(['34px', '34px', '3px', 'rgb(16, 185, 129)']);
+      expect(styles(input, 'padding-left', 'padding-right', 'border-width', 'border-color')).toEqual(['34px', '2px', '3px', 'rgb(16, 185, 129)']);
       input.focus();
       expect(styles(input, 'border-width', 'border-color')).toEqual(['3px', 'rgb(2, 2, 2)']);
       page.componentInstance.field().input.disable();

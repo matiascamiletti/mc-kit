@@ -62,10 +62,6 @@
   &&& {
     @apply ps-icon-room;
   }
-
-  &&:not(:last-child) {
-    @apply pe-icon-room;
-  }
 }
 
 @utility border-active {
