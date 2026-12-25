@@ -7,10 +7,12 @@
   padding: 0;
 }
 
-:host ::ng-deep .p-breadcrumb {
-  border: none !important;
-  padding: 5px 0;
-  padding-bottom: 10px;
+/*
+ * The breadcrumbs of the content inherit it from the host. The one of the page has it directly, so the CSS that the
+ * application has for `mc-breadcrumb` does not change it.
+ */
+:host, mc-breadcrumb {
+  --p-breadcrumb-padding: 5px 0 10px;
 }
 
 h1 {

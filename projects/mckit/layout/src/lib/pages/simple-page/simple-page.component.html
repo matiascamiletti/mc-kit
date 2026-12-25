@@ -3,7 +3,7 @@
 
     <div class="heading-mc-simple-page">
       @if (breadcrumb != undefined) {
-        <p-breadcrumb class="max-w-full" [model]="breadcrumb" />
+        <mc-breadcrumb class="max-w-full" [items]="breadcrumb" />
       }
       @if (title != undefined) {
         <h1>{{title}}</h1>
