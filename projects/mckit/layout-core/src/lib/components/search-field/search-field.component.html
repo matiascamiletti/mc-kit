@@ -1,10 +1,13 @@
-<div class="mc-search-field-container w-full md:w-auto">
-  <p-iconfield class="w-full md:w-auto">
-    <p-inputicon class="pi pi-search" />
-    <input type="text" pInputText [placeholder]="placeholder()" [formControl]="input" [ngClass]="{'ng-primary': inputActive()}" class="w-full md:w-auto" />
-    @if (isLoading()) {
-      <p-inputicon class="pi pi-spin pi-spinner" />
-    }
-  </p-iconfield>
-</div>
+@let iconClasses = 'pi pointer-events-none absolute top-1/2 z-1 -mt-half-icon text-icon-size leading-none text-field-icon';
 
+<div class="mc-search-field-container w-full md:w-auto">
+  <div class="relative">
+    <span aria-hidden="true" class="{{ iconClasses }} pi-search start-icon-x"></span>
+    <!-- `ng-primary` has no styles: it is there for the applications that use it in their CSS. -->
+    <input type="text" [placeholder]="placeholder()" [formControl]="input" [class.border-active]="inputActive()" [class.ng-primary]="inputActive()"
+      class="w-full md:w-auto icon-room appearance-none rounded-field border border-field-border bg-field py-field-y pe-field-x font-inherit text-field-size leading-normal font-field text-field-text outline-transparent field-shadow transition placeholder:text-field-placeholder enabled:hover:border-field-hover-border enabled:focus:border-field-focus-border enabled:focus:field-focus-ring disabled:bg-field-disabled disabled:text-field-disabled-text disabled:opacity-100" />
+    @if (isLoading()) {
+      <span aria-hidden="true" class="{{ iconClasses }} pi-spin pi-spinner end-icon-x"></span>
+    }
+  </div>
+</div>
