@@ -12,14 +12,13 @@ import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'prim
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-template.directive';
 import { MCRightHeaderTemplateDirective } from '../../directives/right-header-template.directive';
-import { ButtonModule } from 'primeng/button';
 import { MCTopContentTemplateDirective } from '../../directives/top-content-template.directive';
 import { PaginatorState } from 'primeng/paginator';
 
 
 @Component({
   selector: 'mc-odata-page',
-  imports: [CommonModule, MCPageHeadingComponent, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ToastModule, ConfirmDialogModule, ButtonModule],
+  imports: [CommonModule, MCPageHeadingComponent, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ToastModule, ConfirmDialogModule],
   templateUrl: './odata-page.component.html',
   styleUrl: './odata-page.component.css',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -71,6 +70,8 @@ export class MCOdataPage implements OnInit, OnDestroy {
   rightHeaderTemplate = contentChild(MCRightHeaderTemplateDirective);
   topContentTemplate = contentChild(MCTopContentTemplateDirective);
 
+  /** With `false` there is no "More options" button: small screens show all the options of the page from the start. */
+  hasMoreOptions = input<boolean>(true);
   isShowMoreOptions = signal<boolean>(false);
 
   selectionMode = input<'single' | 'multiple' | undefined | null>();

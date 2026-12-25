@@ -76,6 +76,13 @@ describe('MCContainerPageComponent', () => {
       expect(actions).not.toHaveClass('hidden');
     });
 
+    it('should not be there when it is turned off, and then the actions of the page are always shown', () => {
+      fixture.componentRef.setInput('hasMoreOptions', false);
+      fixture.detectChanges();
+      expect(buttonOf(fixture.nativeElement)).toBeUndefined();
+      expect(fixture.nativeElement.querySelector('.mc-page-heading-actions').lastElementChild).not.toHaveClass('hidden');
+    });
+
     it('should not submit the form that contains it', () => {
       expect(buttonOf(fixture.nativeElement)!.type).toBe('button');
     });

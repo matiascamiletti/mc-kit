@@ -17,6 +17,8 @@ export class MCContainerPageComponent {
   title = input<string>();
   subtitle = input<string>();
 
+  /** With `false` there is no "More options" button: small screens show all the actions of the page from the start. */
+  hasMoreOptions = input<boolean>(true);
   isShowMoreOptions = signal<boolean>(false);
 
   rightHeaderTemplate = contentChild(MCRightHeaderPageTemplateDirective);

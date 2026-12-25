@@ -131,6 +131,66 @@ describe('MCOdataPage & Table Base Components', () => {
     expect(clickSpy).toHaveBeenCalledWith({ id: 1 });
   });
 
+  describe('button of small screens', () => {
+    const button = () =>
+      Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button')).find(({ textContent }) => textContent?.trim() === 'More options');
+    /** What the button shows: the search, the filters, the columns and the templates of the application. */
+    const options = (): Element => fixture.nativeElement.querySelector('mc-search-field').parentElement;
+
+    it('should show the options of the page in its place when the user clicks on it', () => {
+      expect(options()).toHaveClass('hidden');
+
+      button()!.click();
+      fixture.detectChanges();
+      expect(button()).toBeUndefined();
+      expect(options()).not.toHaveClass('hidden');
+    });
+
+    it('should not be there when it is turned off, and then the options of the page are always shown', () => {
+      fixture.componentRef.setInput('hasMoreOptions', false);
+      fixture.detectChanges();
+      expect(button()).toBeUndefined();
+      expect(options()).not.toHaveClass('hidden');
+    });
+
+    it('should not submit the form that contains it', () => {
+      expect(button()!.type).toBe('button');
+    });
+
+    it('should look like a link, even without the styles of the application', () => {
+      fixture.nativeElement.style.fontFamily = 'monospace';
+      const { color, cursor, backgroundColor, borderTopColor, padding, borderTopLeftRadius, fontFamily, fontSize, fontWeight } = getComputedStyle(button()!);
+      expect([color, cursor]).toEqual(['rgb(16, 185, 129)', 'pointer']);
+      expect([backgroundColor, borderTopColor]).toEqual(['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']);
+      expect([padding, borderTopLeftRadius]).toEqual(['6px 10px', '6px']);
+      expect([fontFamily, fontSize, fontWeight]).toEqual(['monospace', '14px', '500']);
+    });
+
+    it('should show that it has the focus of the keyboard', () => {
+      fixture.nativeElement.style.setProperty('--p-button-transition-duration', '0s');
+      button()!.focus({ focusVisible: true });
+      const { outlineStyle, outlineWidth, outlineOffset, outlineColor } = getComputedStyle(button()!);
+      expect([outlineStyle, outlineWidth, outlineOffset, outlineColor]).toEqual(['solid', '1px', '2px', 'rgb(16, 185, 129)']);
+    });
+
+    it('should follow the theme of the application', () => {
+      const color = () => getComputedStyle(button()!).color;
+      fixture.nativeElement.style.setProperty('--p-button-transition-duration', '0s');
+      fixture.nativeElement.style.setProperty('--p-primary-color', 'rgb(1, 2, 3)');
+      expect(color()).toBe('rgb(1, 2, 3)');
+
+      fixture.nativeElement.style.setProperty('--p-button-link-color', 'rgb(4, 5, 6)');
+      expect(color()).toBe('rgb(4, 5, 6)');
+    });
+
+    it('should leave the layout of the page to the Tailwind of the application', () => {
+      const content: HTMLElement = fixture.nativeElement.querySelector('.odata-content');
+      expect(getComputedStyle(content).paddingLeft).toBe('0px');
+      expect(getComputedStyle(button()!.parentElement!).display).toBe('block');
+      expect(getComputedStyle(options()).display).toBe('block');
+    });
+  });
+
   it('should test MCOdataTableComponent and MCOdataSignalTableComponent methods', () => {
     const tableFixture = TestBed.createComponent(ConcreteOdataTableComponent);
     const tableComp = tableFixture.componentInstance;

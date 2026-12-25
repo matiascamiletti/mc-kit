@@ -2,7 +2,8 @@
 
     <mc-page-heading [breadcrumb]="breadcrumb()" [title]="title()" [subtitle]="subtitle()">
 
-        @if (!isShowMoreOptions()) {
+        @let isCollapsed = hasMoreOptions() && !isShowMoreOptions();
+        @if (isCollapsed) {
         <div class="md:hidden">
             <button type="button" (click)="toggleMoreOptions()"
                 class="inline-flex w-full cursor-pointer items-center justify-center rounded-link border border-transparent bg-transparent px-link-x py-link-y font-inherit text-link-size leading-normal font-link text-link outline-transparent transition select-none hover:text-link-hover hover:underline focus-visible:focus-ring focus-visible:shadow-link-ring focus-visible:outline-link-ring active:text-link-active active:underline">
@@ -12,7 +13,7 @@
         }
 
         <div class="flex md:flex flex-col md:flex-row"
-            [ngClass]="{'hidden': !isShowMoreOptions(), 'md:flex': !isShowMoreOptions()}">
+            [ngClass]="{'hidden': isCollapsed, 'md:flex': isCollapsed}">
 
             @if(rightHeaderTemplate()){
             <ng-container [ngTemplateOutlet]="rightHeaderTemplate()!.template"></ng-container>
