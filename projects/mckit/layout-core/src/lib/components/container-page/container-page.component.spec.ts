@@ -88,13 +88,13 @@ describe('MCContainerPageComponent', () => {
     });
 
     it('should look like a link, even without the styles of the application', () => {
-      fixture.nativeElement.style.fontFamily = 'monospace';
+      fixture.nativeElement.style.cssText = 'font-family: monospace; font-feature-settings: "tnum"';
       const button = buttonOf(fixture.nativeElement)!;
-      const { color, cursor, backgroundColor, borderTopColor, padding, borderTopLeftRadius, fontFamily, fontSize, fontWeight } = getComputedStyle(button);
+      const { color, cursor, backgroundColor, borderTopColor, padding, borderTopLeftRadius, fontFamily, fontFeatureSettings, fontSize, fontWeight } = getComputedStyle(button);
       expect([color, cursor]).toEqual(['rgb(16, 185, 129)', 'pointer']);
       expect([backgroundColor, borderTopColor]).toEqual(['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']);
       expect([padding, borderTopLeftRadius]).toEqual(['6px 10px', '6px']);
-      expect([fontFamily, fontSize, fontWeight]).toEqual(['monospace', '14px', '500']);
+      expect([fontFamily, fontFeatureSettings, fontSize, fontWeight]).toEqual(['monospace', '"tnum"', '14px', '500']);
     });
 
     it('should show that it has the focus of the keyboard', () => {

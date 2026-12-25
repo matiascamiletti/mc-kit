@@ -23,10 +23,14 @@
   --spacing-link-y: var(--p-button-padding-y, var(--p-form-field-padding-y, 0.375rem));
   --text-link-size: var(--p-button-font-size, var(--p-form-field-font-size, 0.875rem));
   --font-weight-link: var(--p-button-label-font-weight, 500);
-  --font-inherit: inherit;
   --leading-normal: var(--p-typography-line-height, 1.5);
   --default-transition-duration: var(--p-button-transition-duration, var(--p-transition-duration, 0.2s));
   --default-transition-timing-function: ease;
+}
+
+@utility font-inherit {
+  font-family: inherit;
+  font-feature-settings: inherit;
 }
 
 @utility focus-ring {
