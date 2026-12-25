@@ -1,13 +1,13 @@
 
 import { Component, inject, input, OnInit, output, ChangeDetectionStrategy } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { MCColumn } from '@mckit/core';
 import { StorageMap } from '@ngx-pwa/local-storage';
-import { MultiSelectChangeEvent, MultiSelectModule } from 'primeng/multiselect';
+import { MCColumnsChangeEvent } from '../../entities/columns-change-event';
+import { ColumnsSelect } from '../../internal/columns-select/columns-select.component';
 
 @Component({
   selector: 'mc-show-columns-button',
-  imports: [FormsModule, MultiSelectModule],
+  imports: [ColumnsSelect],
   templateUrl: './show-columns-button.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './show-columns-button.component.css'
@@ -35,7 +35,7 @@ export class ShowColumnsButton implements OnInit {
     this.selectedColumns = this.initialColumns().filter(column => columnsSelected.some(c => c.field == column.field));
   }
 
-  columnsChange(event: MultiSelectChangeEvent) {
+  columnsChange(event: MCColumnsChangeEvent) {
     this.saveStorage();
     this.onSelected.emit(this.selectedColumns ?? []);
   }

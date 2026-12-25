@@ -5,6 +5,7 @@
 /**
  * Entities
  */
+export * from './lib/entities/columns-change-event';
 export * from './lib/entities/table-events';
 
 /**

@@ -1,8 +1,9 @@
 # Third-party notices
 
-The table, paginator and page size select of `@mckit/table` are an own implementation. Their stylesheet
-structure (`p-*` class names and selectors) and part of their interaction logic are derived from the MIT-licensed
-community versions of [PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX (`@primeuix/styles`,
+The components of `@mckit/table` are an own implementation. The stylesheet structure of the table, the paginator and
+the page size select (`p-*` class names and selectors), the default values of the theme variables (`--p-*`) and part
+of the interaction logic are derived from the MIT-licensed community versions of
+[PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX (`@primeuix/styles`, `@primeuix/themes`,
 `@primeuix/utils`), under the following license:
 
 The MIT License (MIT)

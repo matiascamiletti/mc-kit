@@ -1,11 +1,10 @@
 
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { TooltipModule } from 'primeng/tooltip';
+import { Tooltip } from '../../internal/tooltip/tooltip.directive';
 
 @Component({
   selector: 'mc-actions-column',
-  imports: [ButtonModule, TooltipModule],
+  imports: [Tooltip],
   templateUrl: './actions-column.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './actions-column.component.css'

@@ -23,7 +23,7 @@
   #{$page},
   #{$step} {
     @apply relative inline-flex cursor-pointer items-center justify-center overflow-hidden select-none
-      bg-page text-page-text rounded-page [border:0_none] [line-height:1.5] [margin:0] [padding:0]
+      bg-page text-page-text rounded-page [border:0_none] [margin:0] [padding:0]
       [font-size:var(--p-paginator-nav-button-font-size,#{$font-size})]
       [font-weight:var(--p-paginator-nav-button-font-weight,#{$font-weight})]
       [height:var(--p-paginator-nav-button-height,2.25rem)]

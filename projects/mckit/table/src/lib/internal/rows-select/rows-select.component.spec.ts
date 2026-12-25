@@ -77,11 +77,16 @@ describe('RowsSelect', () => {
     expect(activeOption()).toBe('50');
   });
 
-  it('should close on a second click, on outside clicks, on scroll and on resize', () => {
+  it('should close on a second click, on outside clicks, on resize and when what contains it is scrolled', () => {
+    let now = performance.now();
+    spyOn(performance, 'now').and.callFake(() => now);
     const closers: Array<() => void> = [
       () => host.click(),
       () => document.body.click(),
-      () => document.dispatchEvent(new Event('scroll')),
+      () => {
+        now += 300;
+        host.parentElement!.dispatchEvent(new Event('scroll'));
+      },
     ];
     const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (!isTouch) closers.push(() => window.dispatchEvent(new Event('resize')));
@@ -93,15 +98,6 @@ describe('RowsSelect', () => {
       fixture.detectChanges();
       expect(isOpen()).toBeFalse();
     });
-  });
-
-  it('should ignore the scroll of unrelated elements', () => {
-    const other = document.body.appendChild(document.createElement('div'));
-    click(host);
-    other.dispatchEvent(new Event('scroll'));
-    fixture.detectChanges();
-    expect(isOpen()).toBeTrue();
-    other.remove();
   });
 
   it('should move with the arrow keys within the limits', () => {

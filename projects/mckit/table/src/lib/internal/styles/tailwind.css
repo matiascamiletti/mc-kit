@@ -1,0 +1,17 @@
+/*
+ * Tailwind for the components that have its classes in their templates. Each one imports this file in its stylesheet
+ * and says with `@source` where its classes are. They are compiled along with the package and only reach that
+ * component, so applications have nothing to configure.
+ *
+ * Classes with brackets, like `w-[10px]`, do not work: Angular breaks them when it limits the styles to the component.
+ * Add a token to the `@theme` of the component instead.
+ */
+@import "tailwindcss/theme" theme(inline reference);
+@import "tailwindcss/utilities" source(none);
+
+/* As in the rest of the tokens, each value is the one of the theme of the application (`--p-*`) or a default one. */
+@theme inline reference {
+  --leading-normal: var(--p-typography-line-height, 1.5);
+  --default-transition-duration: var(--p-form-field-transition-duration, var(--p-transition-duration, 0.2s));
+  --default-transition-timing-function: ease;
+}
