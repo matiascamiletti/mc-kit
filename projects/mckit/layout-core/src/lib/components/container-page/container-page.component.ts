@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, contentChild, input, signal, ChangeDetectionStrategy } from '@angular/core';
+import { MCBreadcrumbItem } from '../../entities/breadcrumb-item';
 import { MCPageHeadingComponent } from '../page-heading/page-heading.component';
-import { MenuItem } from 'primeng/api';
 import { MCRightHeaderPageTemplateDirective } from '../../directives/mc-right-header-page-template.directive';
 
 @Component({
@@ -12,7 +12,7 @@ import { MCRightHeaderPageTemplateDirective } from '../../directives/mc-right-he
   styleUrl: './container-page.component.css'
 })
 export class MCContainerPageComponent {
-  breadcrumb = input<Array<MenuItem>>();
+  breadcrumb = input<Array<MCBreadcrumbItem>>();
 
   title = input<string>();
   subtitle = input<string>();

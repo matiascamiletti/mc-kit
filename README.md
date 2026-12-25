@@ -24,6 +24,11 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this button: as with the buttons of the actions column, CSS for `.p-button` no longer reaches it. Use the variables of the theme instead (`--p-button-link-color`, `--p-button-link-hover-color` and `--p-button-link-active-color` for its color).
   - Only if your preset customizes the `button` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you have your own HTML buttons with just the `p-button` class: add the `pButton` directive to them. PrimeNG only adds its button styles to pages that show one of its own buttons, and those of MC Kit that are now plain HTML no longer count.
+- **Done:** the breadcrumb is now the `<mc-breadcrumb>` component of `@mckit/layout-core`, and the pages with a heading already use it: `<mc-page-heading>`, `<mc-container-page>` and `<mc-odata-page>`. It works and looks the same, and it takes the same items (a `MenuItem` of PrimeNG is valid), so no changes are needed when updating. To use it on its own, add `MCBreadcrumbComponent` to the `imports` of your component and write `<mc-breadcrumb [items]="items" />`.
+  - Only if your CSS changes the look of the breadcrumb: CSS for `.p-breadcrumb` no longer reaches it. Use the variables of the theme instead, for example `mc-breadcrumb { --p-breadcrumb-padding: 0; --p-breadcrumb-background: transparent; }`.
+  - Only if your preset customizes the `breadcrumb` component, or is not based on Aura: declare the variables you need in your CSS, as explained above. For example, with Lara: `:root { --p-breadcrumb-padding: 1.125rem; }`.
+  - Only if you use the `cssLayer` option of PrimeNG and change the links or the icons of the breadcrumb: it is not in that layer, so your CSS has to be stronger. For example, with Tailwind classes, `linkClass: 'text-red-500!'`.
+  - Only if your levels have a `badge`, or tooltip options other than the text and the position: they have no effect.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -39,7 +44,7 @@ The workspace is structured around a core library and multiple feature/utility s
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |
-| **`@mckit/layout-core`**  | Base templates and structural parts     | Component contracts, heading components, layout structures, and the `mcTooltip` directive.             |
+| **`@mckit/layout-core`**  | Base templates and structural parts     | Component contracts, headings, layout structures, `mc-breadcrumb`, and the `mcTooltip` directive.      |
 | **`@mckit/layout`**       | Basic application layout shells         | Sidebars, toggle buttons, customizable topbars, and responsiveness.                                    |
 | **`@mckit/layout-sakai`** | Sakai theme structure wrapper           | Integrates the Sakai theme as an MC Layout.                                                            |
 | **`@mckit/layout-fuse`**  | Fuse theme structure wrapper            | Integrates clean Fuse-style structural shell for layout control.                                       |

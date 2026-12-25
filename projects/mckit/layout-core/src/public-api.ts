@@ -5,6 +5,7 @@
 /**
  * Entities
  */
+export * from './lib/entities/breadcrumb-item';
 export * from './lib/entities/tooltip-position';
 
 /**
@@ -25,6 +26,7 @@ export * from './lib/directives/tooltip.directive';
 /**
  * Components
  */
+export * from './lib/components/breadcrumb/breadcrumb.component';
 export * from './lib/components/page-heading/page-heading.component';
 export * from './lib/components/search-field/search-field.component';
 export * from './lib/components/container-page/container-page.component';

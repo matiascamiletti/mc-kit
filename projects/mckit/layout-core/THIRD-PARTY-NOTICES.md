@@ -1,9 +1,9 @@
 # Third-party notices
 
-The tooltip of `@mckit/layout-core` is an own implementation. The default values of its theme variables
-(`--p-tooltip-*`) and part of its behavior are derived from the MIT-licensed community versions of
-[PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX (`@primeuix/themes`, `@primeuix/utils`), under the
-following license:
+The tooltip and the breadcrumb of `@mckit/layout-core` are own implementations. The default values of their theme
+variables (`--p-tooltip-*` and `--p-breadcrumb-*`) and part of their behavior are derived from the MIT-licensed community
+versions of [PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX (`@primeuix/themes`, `@primeuix/utils`),
+under the following license:
 
 The MIT License (MIT)
 

@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { MenuItem } from 'primeng/api';
+import { MCBreadcrumbItem } from '../../entities/breadcrumb-item';
 import { MCPageHeadingComponent } from './page-heading.component';
 
 describe('MCPageHeadingComponent', () => {
@@ -24,20 +26,34 @@ describe('MCPageHeadingComponent', () => {
 
   it('should compute hasBreadcrumb as false when breadcrumb is undefined or empty', () => {
     expect(component.hasBreadcrumb()).toBeFalse();
-    expect(fixture.nativeElement.querySelector('p-breadcrumb')).toBeNull();
+    expect(fixture.nativeElement.querySelector('mc-breadcrumb')).toBeNull();
 
     fixture.componentRef.setInput('breadcrumb', []);
     fixture.detectChanges();
     expect(component.hasBreadcrumb()).toBeFalse();
-    expect(fixture.nativeElement.querySelector('p-breadcrumb')).toBeNull();
+    expect(fixture.nativeElement.querySelector('mc-breadcrumb')).toBeNull();
   });
 
-  it('should compute hasBreadcrumb as true and render p-breadcrumb when items are provided', () => {
+  it('should compute hasBreadcrumb as true and render the breadcrumb when items are provided', () => {
     fixture.componentRef.setInput('breadcrumb', [{ label: 'Home' }, { label: 'Settings' }]);
     fixture.detectChanges();
 
     expect(component.hasBreadcrumb()).toBeTrue();
-    expect(fixture.nativeElement.querySelector('p-breadcrumb')).toBeTruthy();
+    const levels: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('mc-breadcrumb a'));
+    expect(levels.map(level => level.textContent?.trim())).toEqual(['Home', 'Settings']);
+  });
+
+  it('should take the items that applications have, of PrimeNG or their own, and give them back', () => {
+    interface Crumb { label: string; routerLink?: string }
+    const menu: MenuItem[] = [{ label: 'One', data: 1 }];
+    const crumbs: Crumb[] = [{ label: 'Two' }];
+    const literal: MCBreadcrumbItem = { label: 'Three', data: 3, tooltipOptions: { tooltipLabel: 'Three', showDelay: 3 } };
+    const items: MCBreadcrumbItem[] = [...menu, ...crumbs, literal];
+    fixture.componentRef.setInput('breadcrumb', items);
+
+    // The types are part of the test: without them, updating would break the build of the applications.
+    const back: MenuItem[] | undefined = component.breadcrumb();
+    expect(back?.map(({ label, data }) => [label, data])).toEqual([['One', 1], ['Two', undefined], ['Three', 3]]);
   });
 
   it('should render title and optional subtitle', () => {

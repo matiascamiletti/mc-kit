@@ -1,0 +1,57 @@
+@let linkClasses = 'group/link flex items-center gap-level rounded-level text-level-size font-level text-level no-underline outline-transparent transition hover:text-level-hover focus-visible:focus-ring';
+
+<nav aria-label="Breadcrumb" class="hide-scrollbar overflow-x-auto bg-bar p-bar leading-normal">
+  <ol class="m-0 flex list-none items-center gap-levels p-0">
+    @for (item of visibleItems(); track $index) {
+      @let tooltip = item.tooltipOptions?.tooltipLabel;
+      <li class="{{ item.disabled ? 'pointer-events-none opacity-disabled select-none' : '' }} {{ item.styleClass }}"
+        [style]="item.style" [attr.id]="item.id"
+        [mcTooltip]="typeof tooltip === 'string' ? tooltip : null" [tooltipPosition]="item.tooltipOptions?.tooltipPosition ?? 'right'">
+
+        @if (item.routerLink && !item.disabled) {
+          <a class="{{ linkClasses }} {{ item.linkClass }}" [style]="item.linkStyle"
+            [routerLink]="item.routerLink" [queryParams]="item.queryParams" [queryParamsHandling]="item.queryParamsHandling"
+            [fragment]="item.fragment" [preserveFragment]="item.preserveFragment"
+            [skipLocationChange]="item.skipLocationChange" [replaceUrl]="item.replaceUrl" [state]="item.state"
+            [target]="item.target" [attr.title]="item.title" [attr.tabindex]="item.tabindex" [attr.data-automationid]="item.automationId"
+            (click)="onClick($event, item)">
+            <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: item }" />
+          </a>
+        } @else {
+          <!--
+            With just a command there is no address, so the browser does not take it for a link. In the rest, the key is for
+            the browser: the handler must not return `false`, because Angular would cancel it.
+          -->
+          @let url = item.disabled ? null : item.url || null;
+          @let isCommand = item.command && !url && !item.disabled;
+          <a #link class="{{ linkClasses }} {{ item.linkClass }}" [class.cursor-pointer]="isCommand" [style]="item.linkStyle"
+            [attr.href]="url" [attr.target]="item.target ?? (url ? '_blank' : null)" [attr.role]="isCommand ? 'link' : null"
+            [attr.title]="item.title" [attr.data-automationid]="item.automationId"
+            [attr.tabindex]="item.disabled ? null : item.tabindex ?? (isCommand ? 0 : null)"
+            (click)="onClick($event, item)" (keydown.enter)="isCommand ? link.click() : null">
+            <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: item }" />
+          </a>
+        }
+      </li>
+
+      @if (!$last) {
+        <li aria-hidden="true" class="flex items-center text-arrow">
+          <svg viewBox="0 0 20 20" class="size-arrow shrink-0 fill-none stroke-current" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 5l5 5-5 5" />
+          </svg>
+        </li>
+      }
+    }
+  </ol>
+</nav>
+
+<ng-template #content let-item>
+  @if (item.icon) {
+    <span aria-hidden="true" class="size-level-icon text-level-icon transition group-hover/link:text-level-icon-hover {{ item.icon }} {{ item.iconClass }}" [style]="item.iconStyle"></span>
+  }
+  @if (item.label && item.escape === false) {
+    <span class="{{ item.labelClass }}" [style]="item.labelStyle" [innerHTML]="item.label"></span>
+  } @else if (item.label) {
+    <span class="{{ item.labelClass }}" [style]="item.labelStyle">{{ item.label }}</span>
+  }
+</ng-template>
