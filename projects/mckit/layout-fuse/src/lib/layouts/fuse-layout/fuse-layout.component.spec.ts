@@ -52,4 +52,18 @@ describe('MCFuseLayoutComponent', () => {
     routerEvents.next(new NavigationError(3, '/error', new Error('failed')));
     expect(component.isRouteLoading()).toBeFalse();
   });
+
+  it('should show the spinner of MC Kit while a page loads', () => {
+    const overlay = (): HTMLElement | null => fixture.nativeElement.querySelector('.route-loading-overlay');
+    expect(overlay()).toBeNull();
+
+    routerEvents.next(new NavigationStart(1, '/dashboard'));
+    fixture.detectChanges();
+    expect(Array.from(overlay()!.children, ({ tagName }) => tagName)).toEqual(['MC-SPINNER']);
+    expect(overlay()!.firstElementChild!.getAttribute('aria-label')).toBe('loading');
+
+    routerEvents.next(new NavigationEnd(1, '/dashboard', '/dashboard'));
+    fixture.detectChanges();
+    expect(overlay()).toBeNull();
+  });
 });

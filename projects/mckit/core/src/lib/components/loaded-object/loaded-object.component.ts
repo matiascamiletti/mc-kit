@@ -3,11 +3,11 @@ import { MCApiRestHttpService } from '../../services/api-rest-http.service';
 import { ActivatedRoute } from '@angular/router';
 import { map, Subscription, switchMap, take, takeWhile, tap } from 'rxjs';
 
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { MCSpinnerComponent } from '@mckit/loader';
 
 @Component({
   selector: 'mc-loaded-object',
-  imports: [ProgressSpinnerModule],
+  imports: [MCSpinnerComponent],
   templateUrl: './loaded-object.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './loaded-object.component.css'

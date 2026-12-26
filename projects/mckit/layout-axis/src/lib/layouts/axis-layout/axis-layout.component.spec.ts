@@ -124,6 +124,7 @@ describe('MCAxisLayoutComponent', () => {
       await fixture.whenStable();
       expect(component.isRouteLoading()).toBe(true);
       expect(fixture.nativeElement.querySelector('.route-loading-overlay')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.route-loading-overlay > mc-spinner')?.getAttribute('aria-label')).toBe('loading');
 
       routerEvents.next(new NavigationEnd(1, '/axis', '/axis'));
       await fixture.whenStable();

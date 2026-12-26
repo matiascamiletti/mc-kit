@@ -23,7 +23,7 @@ Esto se encarga de ejecutar todos los pasos, si no hubo error, ya ha dejado todo
 ### 1. Install libraries
 
 ```bash
-npm install --save @mckit/core primeng @primeuix/themes primeicons @ngx-pwa/local-storage@20
+npm install --save @mckit/core @mckit/loader primeng @primeuix/themes primeicons @ngx-pwa/local-storage@20
 npm install tailwindcss @tailwindcss/postcss postcss --force
 npm i tailwindcss-primeui --save
 ```

@@ -16,8 +16,8 @@ import {
   ID_TOPBAR_MC_COMPONENT,
   MCSidebarService,
 } from '@mckit/layout-core';
+import { MCSpinnerComponent } from '@mckit/loader';
 import { ButtonModule } from 'primeng/button';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 /**
  * Viewport width (px) under which the sidebar behaves as an overlay drawer
@@ -35,7 +35,7 @@ export const MC_AXIS_MOBILE_BREAKPOINT = 768;
  */
 @Component({
   selector: 'mc-axis-layout',
-  imports: [RouterModule, PrintServiceComponent, ButtonModule, ProgressSpinnerModule],
+  imports: [RouterModule, PrintServiceComponent, ButtonModule, MCSpinnerComponent],
   templateUrl: './axis-layout.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './axis-layout.component.scss',
