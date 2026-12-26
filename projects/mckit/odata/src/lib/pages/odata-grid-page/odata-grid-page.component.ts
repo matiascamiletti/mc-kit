@@ -12,7 +12,6 @@ import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'prim
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-template.directive';
 import { MCRightHeaderTemplateDirective } from '../../directives/right-header-template.directive';
-import { ButtonModule } from 'primeng/button';
 import { MCTopContentTemplateDirective } from '../../directives/top-content-template.directive';
 import { MCOdataPage } from '../odata-page/odata-page.component';
 import { PaginatorModule } from 'primeng/paginator';
@@ -26,7 +25,7 @@ export enum MCOdataGridLayoutType {
 
 @Component({
   selector: 'mc-odata-grid-page',
-  imports: [CommonModule, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ToastModule, ConfirmDialogModule, ButtonModule, PaginatorModule],
+  imports: [CommonModule, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ToastModule, ConfirmDialogModule, PaginatorModule],
   templateUrl: './odata-grid-page.component.html',
   styleUrl: './odata-grid-page.component.css',
   changeDetection: ChangeDetectionStrategy.Eager,

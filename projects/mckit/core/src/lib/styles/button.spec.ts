@@ -1,0 +1,148 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+/** Background, border and text of each kind of button: at rest, under the mouse and pressed. And its ring when the keyboard focuses it. */
+type Looks = Readonly<Record<string, readonly string[]>>;
+
+/** The colors when the application has no theme: the ones of Aura. */
+const LIGHT: Looks = {
+  'primary': ['#10b981 #10b981 #ffffff', '#059669 #059669 #ffffff', '#047857 #047857 #ffffff', '#10b981'],
+  'secondary': ['#f1f5f9 #f1f5f9 #475569', '#e2e8f0 #e2e8f0 #334155', '#cbd5e1 #cbd5e1 #1e293b', '#475569'],
+  'success': ['#22c55e #22c55e #ffffff', '#16a34a #16a34a #ffffff', '#15803d #15803d #ffffff', '#22c55e'],
+  'info': ['#0ea5e9 #0ea5e9 #ffffff', '#0284c7 #0284c7 #ffffff', '#0369a1 #0369a1 #ffffff', '#0ea5e9'],
+  'outlined-primary': ['none #a7f3d0 #10b981', '#ecfdf5 #a7f3d0 #10b981', '#d1fae5 #a7f3d0 #10b981', '#10b981'],
+  'outlined-secondary': ['none #e2e8f0 #64748b', '#f8fafc #e2e8f0 #64748b', '#f1f5f9 #e2e8f0 #64748b', '#475569'],
+  'text-primary': ['none none #10b981', '#ecfdf5 none #10b981', '#d1fae5 none #10b981', '#10b981'],
+  'text-secondary': ['none none #64748b', '#f8fafc none #64748b', '#f1f5f9 none #64748b', '#475569'],
+  'text-info': ['none none #0ea5e9', '#f0f9ff none #0ea5e9', '#e0f2fe none #0ea5e9', '#0ea5e9'],
+  'link': ['none none #10b981', 'none none #10b981', 'none none #10b981', '#10b981']
+};
+
+const DARK: Looks = {
+  'primary': ['#34d399 #34d399 #18181b', '#6ee7b7 #6ee7b7 #18181b', '#a7f3d0 #a7f3d0 #18181b', '#34d399'],
+  'secondary': ['#27272a #27272a #d4d4d8', '#3f3f46 #3f3f46 #e4e4e7', '#52525b #52525b #f4f4f5', '#d4d4d8'],
+  'success': ['#4ade80 #4ade80 #052e16', '#86efac #86efac #052e16', '#bbf7d0 #bbf7d0 #052e16', '#4ade80'],
+  'info': ['#38bdf8 #38bdf8 #082f49', '#7dd3fc #7dd3fc #082f49', '#bae6fd #bae6fd #082f49', '#38bdf8'],
+  'outlined-primary': ['none #047857 #34d399', '#34d399/4 #047857 #34d399', '#34d399/16 #047857 #34d399', '#34d399'],
+  'outlined-secondary': ['none #3f3f46 #a1a1aa', '#ffffff/4 #3f3f46 #a1a1aa', '#ffffff/16 #3f3f46 #a1a1aa', '#d4d4d8'],
+  'text-primary': ['none none #34d399', '#34d399/4 none #34d399', '#34d399/16 none #34d399', '#34d399'],
+  'text-secondary': ['none none #a1a1aa', '#27272a none #a1a1aa', '#3f3f46 none #a1a1aa', '#d4d4d8'],
+  'text-info': ['none none #38bdf8', '#38bdf8/4 none #38bdf8', '#38bdf8/16 none #38bdf8', '#38bdf8'],
+  'link': ['none none #34d399', 'none none #34d399', 'none none #34d399', '#34d399']
+};
+
+const filled = (name: string): string[] => [
+  `${name}-background ${name}-border-color ${name}-color`,
+  `${name}-hover-background ${name}-hover-border-color ${name}-hover-color`,
+  `${name}-active-background ${name}-active-border-color ${name}-active-color`,
+  `${name}-focus-ring-color`
+];
+const outlined = (name: string): string[] => [
+  `none outlined-${name}-border-color outlined-${name}-color`,
+  `outlined-${name}-hover-background outlined-${name}-border-color outlined-${name}-color`,
+  `outlined-${name}-active-background outlined-${name}-border-color outlined-${name}-color`,
+  `${name}-focus-ring-color`
+];
+const text = (name: string): string[] => [
+  `none none text-${name}-color`,
+  `text-${name}-hover-background none text-${name}-color`,
+  `text-${name}-active-background none text-${name}-color`,
+  `${name}-focus-ring-color`
+];
+
+/** The variable of the theme, without `--p-button-`, that gives each color. */
+const VARIABLES: Looks = {
+  'primary': filled('primary'),
+  'secondary': filled('secondary'),
+  'success': filled('success'),
+  'info': filled('info'),
+  'outlined-primary': outlined('primary'),
+  'outlined-secondary': outlined('secondary'),
+  'text-primary': text('primary'),
+  'text-secondary': text('secondary'),
+  'text-info': text('info'),
+  'link': ['none none link-color', 'none none link-hover-color', 'none none link-active-color', 'primary-focus-ring-color']
+};
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styles: `
+    @import "./button.css";
+    @source inline("mc-button mc-button-{primary,secondary,success,info,outlined-primary,outlined-secondary,text-primary,text-secondary,text-info,link}");
+  `,
+  template: `@for (look of looks; track look) { <button type="button" [class]="'mc-button mc-button-' + look">Button</button> }`
+})
+class ButtonsPage {
+  readonly looks = Object.keys(LIGHT);
+}
+
+/** `#10b981`, `#10b981/4` when its opacity is 4 %, or `none`. */
+const hexadecimal = (color: string): string => {
+  const [red, green, blue, opacity = 1] = color.match(/[\d.]+/g)!.map(Number);
+  const scale = color.startsWith('color(') ? 255 : 1;
+  const digits = [red, green, blue].map((value) => Math.round(value * scale).toString(16).padStart(2, '0')).join('');
+  return opacity === 0 ? 'none' : `#${digits}${opacity < 1 ? `/${Math.round(opacity * 100)}` : ''}`;
+};
+
+/** A test cannot move the mouse, so here `.hover` and `.active` do the same as `:hover` and `:active`. */
+const turnStatesIntoClasses = (rules: CSSRuleList): void => Array.from(rules).forEach((rule) => {
+  if (rule instanceof CSSStyleRule) {
+    rule.selectorText = rule.selectorText.replace(/:(hover|active)/g, '.$1');
+  }
+  if ('cssRules' in rule) {
+    turnStatesIntoClasses(rule.cssRules as CSSRuleList);
+  }
+});
+
+describe('button.css', () => {
+  let fixture: ComponentFixture<ButtonsPage>;
+
+  /** The colors of all the looks, each one with the name that `toName` gives it. */
+  const looks = (toName: (color: string) => string): Looks => {
+    const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button'));
+    const colors = (button: HTMLButtonElement, state: string): string => {
+      button.classList.add(state);
+      const { backgroundColor, borderTopColor, color } = getComputedStyle(button);
+      const names = [backgroundColor, borderTopColor, color].map(toName).join(' ');
+      button.classList.remove(state);
+      return names;
+    };
+    const ring = (button: HTMLButtonElement): string => {
+      button.focus({ focusVisible: true } as FocusOptions);
+      return toName(getComputedStyle(button).outlineColor);
+    };
+    return Object.fromEntries(buttons.map((button, index) => [
+      fixture.componentInstance.looks[index], [...['rest', 'hover', 'active'].map((state) => colors(button, state)), ring(button)]
+    ]));
+  };
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ButtonsPage);
+    fixture.nativeElement.style.cssText = '--p-button-transition-duration: 0s;';
+    fixture.detectChanges();
+    Array.from(document.styleSheets).forEach(({ cssRules }) => turnStatesIntoClasses(cssRules));
+  });
+
+  it('should have the colors of the default theme', () => {
+    expect(looks(hexadecimal)).toEqual(LIGHT);
+
+    fixture.nativeElement.style.colorScheme = 'dark';
+    expect(looks(hexadecimal)).toEqual(DARK);
+  });
+
+  it('should take each color from the theme of the application', () => {
+    const names = [...new Set(Object.values(VARIABLES).flat().flatMap((colors) => colors.split(' ')))];
+    names.forEach((name, index) => fixture.nativeElement.style.setProperty(`--p-button-${name}`, `rgb(0, 0, ${index + 1})`));
+    const toName = (color: string): string => names[Number(color.match(/\d+/g)![2]) - 1] ?? 'none';
+
+    expect(looks(toName)).toEqual(VARIABLES);
+  });
+
+  it('should not react to the mouse while they are disabled', () => {
+    fixture.nativeElement.querySelectorAll('button').forEach((button: HTMLButtonElement) => (button.disabled = true));
+
+    Object.entries(looks(hexadecimal)).forEach(([look, [rest, hover, active]]) => {
+      expect([hover, active]).withContext(look).toEqual([rest, rest]);
+    });
+  });
+});

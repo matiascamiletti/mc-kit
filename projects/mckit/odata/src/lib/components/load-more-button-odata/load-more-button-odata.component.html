@@ -1,4 +1,8 @@
 @if (isShow()) {
-  <p-button [label]="label()" [loading]="isLoading()" (onClick)="onClick()" />
+  <button type="button" (click)="onClick()" [disabled]="isLoading()" class="mc-button mc-button-primary">
+    @if (isLoading()) {
+      <svg class="mc-button-spinner" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" /></svg>
+    }
+    {{ label() }}
+  </button>
 }
-
