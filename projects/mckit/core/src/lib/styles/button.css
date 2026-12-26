@@ -32,6 +32,9 @@
   --color-button-success-hover: light-dark(var(--p-green-600, #16a34a), var(--p-green-300, #86efac));
   --color-button-success-active: light-dark(var(--p-green-700, #15803d), var(--p-green-200, #bbf7d0));
   --color-button-success-contrast: light-dark(#fff, var(--p-green-950, #052e16));
+  --color-button-success-border: light-dark(var(--p-green-200, #bbf7d0), var(--p-green-700, #15803d));
+  --color-button-success-soft: light-dark(var(--p-green-50, #f0fdf4), color-mix(in srgb, var(--p-green-400, #4ade80), transparent 96%));
+  --color-button-success-soft-active: light-dark(var(--p-green-100, #dcfce7), color-mix(in srgb, var(--p-green-400, #4ade80), transparent 84%));
 
   --color-button-info: light-dark(var(--p-sky-500, #0ea5e9), var(--p-sky-400, #38bdf8));
   --color-button-info-hover: light-dark(var(--p-sky-600, #0284c7), var(--p-sky-300, #7dd3fc));
@@ -48,6 +51,7 @@
   --color-button-danger-hover: light-dark(var(--p-red-600, #dc2626), var(--p-red-300, #fca5a5));
   --color-button-danger-active: light-dark(var(--p-red-700, #b91c1c), var(--p-red-200, #fecaca));
   --color-button-danger-contrast: light-dark(#fff, var(--p-red-950, #450a0a));
+  --color-button-danger-border: light-dark(var(--p-red-200, #fecaca), var(--p-red-700, #b91c1c));
   --color-button-danger-soft: light-dark(var(--p-red-50, #fef2f2), color-mix(in srgb, var(--p-red-400, #f87171), transparent 96%));
   --color-button-danger-soft-active: light-dark(var(--p-red-100, #fee2e2), color-mix(in srgb, var(--p-red-400, #f87171), transparent 84%));
 
@@ -301,8 +305,12 @@
   }
 }
 
-/* Only with a border. */
+/*
+ * Only with a border. A Material preset changes that border when the keyboard focuses the button: the rule that the README
+ * gives for those presets reads `--mc-button-focus-border-color`.
+ */
 @utility mc-button-outlined-primary {
+  --mc-button-focus-border-color: var(--p-button-primary-active-border-color);
   --mc-button-border-color: var(--p-button-outlined-primary-border-color, --theme(--color-button-primary-border));
   --mc-button-color: var(--p-button-outlined-primary-color, --theme(--color-button-primary));
   --mc-button-hover-background: var(--p-button-outlined-primary-hover-background, --theme(--color-button-primary-soft));
@@ -320,6 +328,36 @@
   --mc-button-active-background: var(--p-button-outlined-secondary-active-background, light-dark(var(--p-surface-100, #f1f5f9), rgb(255 255 255 / 16%)));
   --mc-button-ring-color: var(--p-button-secondary-focus-ring-color, --theme(--color-button-secondary-contrast));
   --mc-button-ring-shadow: var(--p-button-secondary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+@utility mc-button-outlined-success {
+  @apply mc-button-strong-colors;
+
+  --mc-button-focus-border-color: var(--p-button-success-active-border-color);
+  --mc-button-border-color: var(--p-button-outlined-success-border-color, --theme(--color-button-success-border));
+  --mc-button-color: var(--p-button-outlined-success-color, --theme(--color-button-success));
+  --mc-button-hover-background: var(--p-button-outlined-success-hover-background, --theme(--color-button-success-soft));
+  --mc-button-active-background: var(--p-button-outlined-success-active-background, --theme(--color-button-success-soft-active));
+  --mc-button-ring-color: var(--p-button-success-focus-ring-color, --theme(--color-button-success));
+  --mc-button-ring-shadow: var(--p-button-success-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+@utility mc-button-outlined-danger {
+  @apply mc-button-strong-colors;
+
+  /*
+   * The Lara preset gives this look its colors, but none for under the mouse or pressed, and then PrimeNG shows no background.
+   * This value exists, and is transparent, only when the theme has published the colors of its buttons: it needs the one of this
+   * border and the one of the main button. With only one of them, set by hand in an application, the backgrounds of below stay.
+   */
+  --mc-button-themed-none: color-mix(in srgb, var(--p-button-outlined-danger-border-color) 0%, color-mix(in srgb, var(--p-button-primary-background) 0%, transparent));
+  --mc-button-focus-border-color: var(--p-button-danger-active-border-color);
+  --mc-button-border-color: var(--p-button-outlined-danger-border-color, --theme(--color-button-danger-border));
+  --mc-button-color: var(--p-button-outlined-danger-color, --theme(--color-button-danger));
+  --mc-button-hover-background: var(--p-button-outlined-danger-hover-background, var(--mc-button-themed-none, --theme(--color-button-danger-soft)));
+  --mc-button-active-background: var(--p-button-outlined-danger-active-background, var(--mc-button-themed-none, --theme(--color-button-danger-soft-active)));
+  --mc-button-ring-color: var(--p-button-danger-focus-ring-color, --theme(--color-button-danger));
+  --mc-button-ring-shadow: var(--p-button-danger-focus-ring-shadow, var(--p-focus-ring-shadow, none));
 }
 
 /* Only the text. */

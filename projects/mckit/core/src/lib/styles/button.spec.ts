@@ -13,6 +13,8 @@ const LIGHT: Looks = {
   'danger': ['#ef4444 #ef4444 #ffffff', '#dc2626 #dc2626 #ffffff', '#b91c1c #b91c1c #ffffff', '#ef4444'],
   'outlined-primary': ['none #a7f3d0 #10b981', '#ecfdf5 #a7f3d0 #10b981', '#d1fae5 #a7f3d0 #10b981', '#10b981'],
   'outlined-secondary': ['none #e2e8f0 #64748b', '#f8fafc #e2e8f0 #64748b', '#f1f5f9 #e2e8f0 #64748b', '#475569'],
+  'outlined-success': ['none #bbf7d0 #22c55e', '#f0fdf4 #bbf7d0 #22c55e', '#dcfce7 #bbf7d0 #22c55e', '#22c55e'],
+  'outlined-danger': ['none #fecaca #ef4444', '#fef2f2 #fecaca #ef4444', '#fee2e2 #fecaca #ef4444', '#ef4444'],
   'text-primary': ['none none #10b981', '#ecfdf5 none #10b981', '#d1fae5 none #10b981', '#10b981'],
   'text-secondary': ['none none #64748b', '#f8fafc none #64748b', '#f1f5f9 none #64748b', '#475569'],
   'text-info': ['none none #0ea5e9', '#f0f9ff none #0ea5e9', '#e0f2fe none #0ea5e9', '#0ea5e9'],
@@ -29,6 +31,8 @@ const DARK: Looks = {
   'danger': ['#f87171 #f87171 #450a0a', '#fca5a5 #fca5a5 #450a0a', '#fecaca #fecaca #450a0a', '#f87171'],
   'outlined-primary': ['none #047857 #34d399', '#34d399/4 #047857 #34d399', '#34d399/16 #047857 #34d399', '#34d399'],
   'outlined-secondary': ['none #3f3f46 #a1a1aa', '#ffffff/4 #3f3f46 #a1a1aa', '#ffffff/16 #3f3f46 #a1a1aa', '#d4d4d8'],
+  'outlined-success': ['none #15803d #4ade80', '#4ade80/4 #15803d #4ade80', '#4ade80/16 #15803d #4ade80', '#4ade80'],
+  'outlined-danger': ['none #b91c1c #f87171', '#f87171/4 #b91c1c #f87171', '#f87171/16 #b91c1c #f87171', '#f87171'],
   'text-primary': ['none none #34d399', '#34d399/4 none #34d399', '#34d399/16 none #34d399', '#34d399'],
   'text-secondary': ['none none #a1a1aa', '#27272a none #a1a1aa', '#3f3f46 none #a1a1aa', '#d4d4d8'],
   'text-info': ['none none #38bdf8', '#38bdf8/4 none #38bdf8', '#38bdf8/16 none #38bdf8', '#38bdf8'],
@@ -65,6 +69,8 @@ const VARIABLES: Looks = {
   'danger': filled('danger'),
   'outlined-primary': outlined('primary'),
   'outlined-secondary': outlined('secondary'),
+  'outlined-success': outlined('success'),
+  'outlined-danger': outlined('danger'),
   'text-primary': text('primary'),
   'text-secondary': text('secondary'),
   'text-info': text('info'),
@@ -77,7 +83,7 @@ const VARIABLES: Looks = {
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     @import "./button.css";
-    @source inline("mc-button mc-button-{primary,secondary,success,info,danger,outlined-primary,outlined-secondary}");
+    @source inline("mc-button mc-button-{primary,secondary,success,info,danger,outlined-primary,outlined-secondary,outlined-success,outlined-danger}");
     @source inline("mc-button-{text-primary,text-secondary,text-info,text-warn,text-danger,link,icon,icon-right}");
   `,
   template: `
@@ -151,6 +157,95 @@ describe('button.css', () => {
     expect(looks(toName)).toEqual(VARIABLES);
   });
 
+  /** The backgrounds of the outlined danger look, under the mouse and pressed. */
+  const dangerBackgrounds = (): string[] => {
+    const danger: HTMLButtonElement = fixture.nativeElement.querySelector('.look.mc-button-outlined-danger');
+    return ['hover', 'active'].map((state) => {
+      danger.classList.add(state);
+      const background = hexadecimal(getComputedStyle(danger).backgroundColor);
+      danger.classList.remove(state);
+      return background;
+    });
+  };
+
+  it('should leave the outlined danger look without a background under the mouse when the theme gives it colors but not that one, as the Lara preset does', () => {
+    expect(dangerBackgrounds()).toEqual(['#fef2f2', '#fee2e2']);
+
+    // PrimeNG publishes the colors of all its buttons together: the one of this border and the one of the main button are two of them.
+    fixture.nativeElement.style.setProperty('--p-button-primary-background', 'rgb(16, 185, 129)');
+    fixture.nativeElement.style.setProperty('--p-button-outlined-danger-border-color', 'rgb(254, 202, 202)');
+    expect(dangerBackgrounds()).toEqual(['none', 'none']);
+
+    fixture.nativeElement.style.setProperty('--p-button-outlined-danger-hover-background', 'rgb(1, 2, 3)');
+    fixture.nativeElement.style.setProperty('--p-button-outlined-danger-active-background', 'rgb(4, 5, 6)');
+    expect(dangerBackgrounds()).toEqual(['#010203', '#040506']);
+  });
+
+  it('should keep the backgrounds of the outlined danger look when an application sets by hand only one of the colors of the theme', () => {
+    ['--p-button-outlined-danger-border-color', '--p-button-primary-background'].forEach((name) => {
+      fixture.nativeElement.style.setProperty(name, 'rgb(7, 8, 9)');
+      expect(dangerBackgrounds()).withContext(name).toEqual(['#fef2f2', '#fee2e2']);
+      fixture.nativeElement.style.removeProperty(name);
+    });
+  });
+
+  it('should show the focus of the keyboard as a Material preset does, with the rule of the README', () => {
+    const ofTheReadme = document.head.appendChild(document.createElement('style'));
+    ofTheReadme.textContent = `button.mc-button:focus-visible {
+      background: var(--mc-button-active-background, color-mix(in srgb, var(--p-primary-color), transparent 84%));
+      border-color: var(--mc-button-focus-border-color, var(--mc-button-active-border-color, var(--mc-button-border-color, transparent)));
+    }`;
+    const names = [...new Set(Object.values(VARIABLES).flat().flatMap((colors) => colors.split(' ')))];
+    names.forEach((name, index) => fixture.nativeElement.style.setProperty(`--p-button-${name}`, `rgb(0, 0, ${index + 1})`));
+    fixture.nativeElement.style.setProperty('--p-primary-color', 'rgb(0, 0, 200)');
+    const toName = (color: string): string => color.includes('/') ? 'primary 16%' : names[Number(color.match(/\d+/g)![2]) - 1] ?? 'none';
+    const focused = Object.fromEntries(Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button.look')).map((button, index) => {
+      button.focus({ focusVisible: true } as FocusOptions);
+      const { backgroundColor, borderTopColor } = getComputedStyle(button);
+      return [fixture.componentInstance.looks[index], [backgroundColor, borderTopColor].map(toName).join(' ')];
+    }));
+    ofTheReadme.remove();
+
+    expect(focused).toEqual({
+      'primary': 'primary-active-background primary-active-border-color',
+      'secondary': 'secondary-active-background secondary-active-border-color',
+      'success': 'success-active-background success-active-border-color',
+      'info': 'info-active-background info-active-border-color',
+      'danger': 'danger-active-background danger-active-border-color',
+      'outlined-primary': 'outlined-primary-active-background primary-active-border-color',
+      'outlined-secondary': 'outlined-secondary-active-background outlined-secondary-border-color',
+      'outlined-success': 'outlined-success-active-background success-active-border-color',
+      'outlined-danger': 'outlined-danger-active-background danger-active-border-color',
+      'text-primary': 'text-primary-active-background none',
+      'text-secondary': 'text-secondary-active-background none',
+      'text-info': 'text-info-active-background none',
+      'text-warn': 'text-warn-active-background none',
+      'text-danger': 'text-danger-active-background none',
+      'link': 'primary 16% none'
+    });
+  });
+
+  it('should take the shadow of the ring from the theme: the one of each kind of button or, without it, the one of the whole theme', () => {
+    const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button.look'));
+    const kinds = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
+    const kindOf = (look: string): string => look === 'link' ? 'primary' : look.split('-').at(-1)!;
+    const shadows = (): Record<string, string> => Object.fromEntries(buttons.map((button, index) => {
+      button.focus({ focusVisible: true } as FocusOptions);
+      return [fixture.componentInstance.looks[index], getComputedStyle(button).boxShadow];
+    }));
+    const all = (shadow: string): Record<string, string> => Object.fromEntries(fixture.componentInstance.looks.map((look) => [look, shadow]));
+
+    expect(shadows()).toEqual(all('none'));
+
+    fixture.nativeElement.style.setProperty('--p-focus-ring-shadow', '0 0 0 9px rgb(0, 0, 99)');
+    expect(shadows()).toEqual(all('rgb(0, 0, 99) 0px 0px 0px 9px'));
+
+    kinds.forEach((kind, index) => fixture.nativeElement.style.setProperty(`--p-button-${kind}-focus-ring-shadow`, `0 0 0 ${index + 1}px rgb(0, 0, 0)`));
+    expect(shadows()).toEqual(Object.fromEntries(fixture.componentInstance.looks.map((look) => [
+      look, `rgb(0, 0, 0) 0px 0px 0px ${kinds.indexOf(kindOf(look)) + 1}px`
+    ])));
+  });
+
   it('should not react to the mouse while they are disabled', () => {
     fixture.nativeElement.querySelectorAll('button').forEach((button: HTMLButtonElement) => (button.disabled = true));
 
@@ -169,7 +264,7 @@ describe('button.css', () => {
     const [text, background] = [keeping('color'), keeping('backgroundColor')];
     ofTheApplication.remove();
 
-    expect(text).toEqual(['outlined-secondary', 'text-secondary', 'text-info', 'text-warn', 'text-danger']);
+    expect(text).toEqual(['outlined-secondary', 'outlined-success', 'outlined-danger', 'text-secondary', 'text-info', 'text-warn', 'text-danger']);
     expect(background).toEqual(['text-secondary', 'text-info', 'text-warn', 'text-danger']);
   });
 

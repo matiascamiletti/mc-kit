@@ -173,6 +173,19 @@ describe('MCOdataPage & Table Base Components', () => {
       expect([outlineStyle, outlineWidth, outlineOffset, outlineColor]).toEqual(['solid', '1px', '2px', 'rgb(16, 185, 129)']);
     });
 
+    it('should have the shared styles of the buttons, so the rule of the README for the Material presets shows its focus too', () => {
+      const rule = document.head.appendChild(document.createElement('style'));
+      rule.textContent = 'button.mc-button:focus-visible { background: var(--mc-button-active-background, color-mix(in srgb, var(--p-primary-color), transparent 84%)); border-color: var(--mc-button-focus-border-color, var(--mc-button-active-border-color, var(--mc-button-border-color, transparent))); }';
+      fixture.nativeElement.style.cssText = '--p-button-transition-duration: 0s; --p-primary-color: rgb(16, 185, 129)';
+      const more = button()!;
+      more.focus({ focusVisible: true });
+      const { backgroundColor } = getComputedStyle(more);
+      rule.remove();
+
+      expect(more.className).toBe('mc-button mc-button-link w-full');
+      expect(backgroundColor).toMatch(/ \/ 0\.16\)$/);
+    });
+
     it('should follow the theme of the application', () => {
       const color = () => getComputedStyle(button()!).color;
       fixture.nativeElement.style.setProperty('--p-button-transition-duration', '0s');
