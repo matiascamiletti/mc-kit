@@ -32,4 +32,10 @@ describe('MCSpinnerFullScreenComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.full-screen-container')).not.toBeNull();
   });
+
+  it('should show the spinner of MC Kit, without PrimeNG', () => {
+    const spinner = fixture.nativeElement.querySelector('.full-screen-container > mc-spinner');
+    expect(spinner.getAttribute('aria-label')).toBe('loading');
+    expect(fixture.nativeElement.querySelector('p-progressspinner')).toBeNull();
+  });
 });
