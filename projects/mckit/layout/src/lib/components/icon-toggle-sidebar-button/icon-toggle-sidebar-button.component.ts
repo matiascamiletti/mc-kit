@@ -2,12 +2,10 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent, MCCoreComponent } from '@mckit/core';
 import { MCSidebarService, MCNavigationService } from '@mckit/layout-core';
-import { ButtonModule } from 'primeng/button';
 
 
 @Component({
     selector: 'mc-icon-toggle-sidebar-button',
-    imports: [ButtonModule],
     templateUrl: './icon-toggle-sidebar-button.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './icon-toggle-sidebar-button.component.css'

@@ -77,6 +77,17 @@ describe('MCAxisLayoutComponent', () => {
       expect(ids).toHaveLength(5);
     });
 
+    it('should give the color of the sidebar only to the text buttons inside it', () => {
+      const colorOf = (classes: string): string => {
+        sidebarElement().insertAdjacentHTML('beforeend', `<div style="color: red"><button class="${classes}"></button></div>`);
+        return getComputedStyle(sidebarElement().lastElementChild!.firstElementChild!).color;
+      };
+      const sidebarColor = 'var(--mc-axis-sidebar-text)';
+
+      expect(['p-button p-button-text', 'mc-button mc-button-text-primary', 'mc-button mc-button-text-secondary', 'mc-button mc-button-primary'].map(colorOf))
+        .toEqual([sidebarColor, sidebarColor, sidebarColor, 'rgb(255, 0, 0)']);
+    });
+
     it('should render a router outlet for the child pages', () => {
       expect(fixture.nativeElement.querySelector('router-outlet')).not.toBeNull();
     });

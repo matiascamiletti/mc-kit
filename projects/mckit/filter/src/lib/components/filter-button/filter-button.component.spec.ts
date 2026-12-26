@@ -139,6 +139,24 @@ describe('MCFilterButton', () => {
       expect(colors(badge()!)).toEqual(['rgb(5, 5, 5)', 'rgb(6, 6, 6)']);
     });
 
+    it('should take the colors that the application gives to all its buttons only when it is the primary one', () => {
+      const application = document.createElement('style');
+      application.textContent = '.application button { transition: none; border-color: red; background: yellow; color: red; }';
+      document.head.prepend(application);
+      fixture.nativeElement.classList.add('application');
+      const looks = [0, 3].map((total) => {
+        setTotal(total);
+        const { backgroundColor, borderTopColor, color } = getComputedStyle(button());
+        return [borderTopColor, backgroundColor, color];
+      });
+      application.remove();
+
+      expect(looks).toEqual([
+        ['rgb(226, 232, 240)', 'rgb(255, 255, 0)', 'rgb(100, 116, 139)'],
+        ['rgb(255, 0, 0)', 'rgb(255, 255, 0)', 'rgb(255, 0, 0)']
+      ]);
+    });
+
     it('should have a round badge with one digit and a longer one with more', () => {
       const look = (): string[] => {
         const { backgroundColor, color, height, borderRadius, paddingLeft } = getComputedStyle(badge()!);

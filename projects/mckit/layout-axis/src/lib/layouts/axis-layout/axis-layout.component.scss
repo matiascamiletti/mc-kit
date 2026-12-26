@@ -121,7 +121,8 @@
     padding: 1.25rem 1.5rem 0.5rem;
   }
 
-  .p-button.p-button-text {
+  .p-button.p-button-text,
+  .mc-button[class*='mc-button-text-'] {
     color: var(--mc-axis-sidebar-text);
   }
 }

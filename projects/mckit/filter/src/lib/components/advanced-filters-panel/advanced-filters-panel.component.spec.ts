@@ -111,6 +111,21 @@ describe('AdvancedFiltersPanelComponent', () => {
       expect(buttonWith('Switch to quick filters')).toBeUndefined();
     });
 
+    it('should keep the colors of the ones with only text when the application gives others to all its buttons', () => {
+      const application = document.createElement('style');
+      application.textContent = '.application button { transition: none; border-color: red; background: yellow; color: red; }';
+      document.head.prepend(application);
+      element().classList.add('application');
+      const looks = ['Clear all', '+ New Filter'].map((text) => {
+        const { backgroundColor, borderTopColor, color } = getComputedStyle(buttonWith(text)!);
+        return [borderTopColor, backgroundColor, color];
+      });
+      application.remove();
+
+      const transparent = 'rgba(0, 0, 0, 0)';
+      expect(looks).toEqual([[transparent, transparent, 'rgb(100, 116, 139)'], [transparent, transparent, 'rgb(14, 165, 233)']]);
+    });
+
     it('should have their look without the theme and the Tailwind of the application', () => {
       const looks = texts.map((text) => {
         const { backgroundColor, color, height, opacity } = getComputedStyle(buttonWith(text)!);
