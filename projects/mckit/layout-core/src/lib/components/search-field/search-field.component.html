@@ -1,9 +1,9 @@
 <div class="mc-search-field-container w-full md:w-auto">
   <div class="relative">
     <!-- `ng-primary` has no styles: it is there for the applications that use it in their CSS. -->
-    <input type="text" [placeholder]="placeholder()" [formControl]="input" [class.border-active]="inputActive()" [class.ng-primary]="inputActive()"
-      class="w-full md:w-auto icon-room appearance-none rounded-field border border-field-border bg-field py-field-y pe-field-x font-inherit text-field-size leading-normal font-field text-field-text outline-transparent field-shadow transition placeholder:text-field-placeholder enabled:hover:border-field-hover-border enabled:focus:border-field-focus-border enabled:focus:field-focus-ring disabled:bg-field-disabled disabled:text-field-disabled-text disabled:opacity-100" />
+    <input type="text" [placeholder]="placeholder()" [formControl]="input" [class.search-field-border-active]="inputActive()" [class.ng-primary]="inputActive()"
+      class="w-full md:w-auto search-field-icon-room appearance-none rounded-search-field border border-search-field-border bg-search-field py-search-field-y pe-search-field-x text-search-field-size leading-normal font-search-field text-search-field-text outline-transparent search-field-shadow transition placeholder:text-search-field-placeholder enabled:hover:border-search-field-hover-border enabled:focus:border-search-field-focus-border enabled:focus:search-field-focus-ring disabled:bg-search-field-disabled disabled:text-search-field-disabled-text disabled:opacity-100" />
     <span aria-hidden="true" [class]="isLoading() ? 'pi-spin pi-spinner' : 'pi-search'"
-      class="pi pointer-events-none absolute start-icon-x top-1/2 -mt-half-icon text-icon-size leading-none text-field-icon"></span>
+      class="pi pointer-events-none absolute start-search-field-icon-x top-1/2 -mt-search-field-half-icon text-search-field-icon-size leading-none text-search-field-icon"></span>
   </div>
 </div>

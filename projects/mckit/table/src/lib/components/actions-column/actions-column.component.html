@@ -2,14 +2,14 @@
   <ng-content></ng-content>
   @if (hasEdit()) {
     <button type="button" aria-label="Edit" mcTooltip="Edit" (click)="onClickEdit()"
-      class="mr-2 inline-flex size-action cursor-pointer items-center justify-center rounded-full border border-edit-border bg-transparent p-0 text-edit outline-transparent transition select-none hover:bg-edit-hover focus-visible:focus-ring focus-visible:shadow-edit-ring focus-visible:outline-edit-ring active:bg-edit-active">
-      <span class="pi pi-pencil text-icon"></span>
+      class="mr-2 inline-flex size-actions-button cursor-pointer items-center justify-center rounded-full border border-actions-edit-border bg-transparent p-0 text-actions-edit outline-transparent transition select-none hover:bg-actions-edit-hover focus-visible:actions-focus-ring focus-visible:shadow-actions-edit-ring focus-visible:outline-actions-edit-ring active:bg-actions-edit-active">
+      <span class="pi pi-pencil text-actions-icon"></span>
     </button>
   }
   @if (hasRemove()) {
     <button type="button" aria-label="Remove" mcTooltip="Remove" (click)="onClickRemove()"
-      class="inline-flex size-action cursor-pointer items-center justify-center rounded-full border border-remove-border bg-transparent p-0 text-remove outline-transparent transition select-none hover:bg-remove-hover focus-visible:focus-ring focus-visible:shadow-remove-ring focus-visible:outline-remove-ring active:bg-remove-active">
-      <span class="pi pi-trash text-icon"></span>
+      class="inline-flex size-actions-button cursor-pointer items-center justify-center rounded-full border border-actions-remove-border bg-transparent p-0 text-actions-remove outline-transparent transition select-none hover:bg-actions-remove-hover focus-visible:actions-focus-ring focus-visible:shadow-actions-remove-ring focus-visible:outline-actions-remove-ring active:bg-actions-remove-active">
+      <span class="pi pi-trash text-actions-icon"></span>
     </button>
   }
 </div>

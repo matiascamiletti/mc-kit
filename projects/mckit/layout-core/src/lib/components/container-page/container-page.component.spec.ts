@@ -115,6 +115,13 @@ describe('MCContainerPageComponent', () => {
       expect(color()).toBe('rgb(4, 5, 6)');
     });
 
+    it('should not be reached by the classes that an application has for its own things', () => {
+      const style = document.createElement('style');
+      style.textContent = '.rounded-link, .px-link-x, .py-link-y, .font-inherit, .text-link-size, .font-link, .text-link { visibility: hidden }';
+      fixture.nativeElement.append(style);
+      expect(getComputedStyle(buttonOf(fixture.nativeElement)!).visibility).toBe('visible');
+    });
+
     it('should leave the layout of the page to the Tailwind of the application', () => {
       const button = buttonOf(fixture.nativeElement)!;
       const container = button.parentElement!;

@@ -5,6 +5,9 @@
  *
  * Classes with brackets, like `w-[10px]`, do not work: Angular breaks them when it limits the styles to the component.
  * Add a token to the `@theme` of the component instead.
+ *
+ * The names of those tokens and utilities say which component they are for (`columns`, `actions`), because the classes
+ * that an application has with the same name would reach it.
  */
 @import "tailwindcss/theme" theme(inline reference);
 @import "tailwindcss/utilities" source(none);

@@ -2,25 +2,25 @@
 @source "./actions-column.component.html";
 
 @theme inline reference {
-  --spacing-action: var(--p-button-icon-only-width, 2.25rem);
-  --text-icon: var(--p-icon-size, 0.875rem);
+  --spacing-actions-button: var(--p-button-icon-only-width, 2.25rem);
+  --text-actions-icon: var(--p-icon-size, 0.875rem);
 
-  --color-edit: var(--p-button-outlined-success-color, light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80)));
-  --color-edit-border: var(--p-button-outlined-success-border-color, light-dark(var(--p-green-200, #bbf7d0), var(--p-green-700, #15803d)));
-  --color-edit-hover: var(--p-button-outlined-success-hover-background, light-dark(var(--p-green-50, #f0fdf4), color-mix(in srgb, var(--p-green-400, #4ade80), transparent 96%)));
-  --color-edit-active: var(--p-button-outlined-success-active-background, light-dark(var(--p-green-100, #dcfce7), color-mix(in srgb, var(--p-green-400, #4ade80), transparent 84%)));
-  --color-edit-ring: var(--p-button-success-focus-ring-color, light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80)));
-  --shadow-edit-ring: var(--p-button-success-focus-ring-shadow, none);
+  --color-actions-edit: var(--p-button-outlined-success-color, light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80)));
+  --color-actions-edit-border: var(--p-button-outlined-success-border-color, light-dark(var(--p-green-200, #bbf7d0), var(--p-green-700, #15803d)));
+  --color-actions-edit-hover: var(--p-button-outlined-success-hover-background, light-dark(var(--p-green-50, #f0fdf4), color-mix(in srgb, var(--p-green-400, #4ade80), transparent 96%)));
+  --color-actions-edit-active: var(--p-button-outlined-success-active-background, light-dark(var(--p-green-100, #dcfce7), color-mix(in srgb, var(--p-green-400, #4ade80), transparent 84%)));
+  --color-actions-edit-ring: var(--p-button-success-focus-ring-color, light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80)));
+  --shadow-actions-edit-ring: var(--p-button-success-focus-ring-shadow, none);
 
-  --color-remove: var(--p-button-outlined-danger-color, light-dark(var(--p-red-500, #ef4444), var(--p-red-400, #f87171)));
-  --color-remove-border: var(--p-button-outlined-danger-border-color, light-dark(var(--p-red-200, #fecaca), var(--p-red-700, #b91c1c)));
-  --color-remove-hover: var(--p-button-outlined-danger-hover-background, light-dark(var(--p-red-50, #fef2f2), color-mix(in srgb, var(--p-red-400, #f87171), transparent 96%)));
-  --color-remove-active: var(--p-button-outlined-danger-active-background, light-dark(var(--p-red-100, #fee2e2), color-mix(in srgb, var(--p-red-400, #f87171), transparent 84%)));
-  --color-remove-ring: var(--p-button-danger-focus-ring-color, light-dark(var(--p-red-500, #ef4444), var(--p-red-400, #f87171)));
-  --shadow-remove-ring: var(--p-button-danger-focus-ring-shadow, none);
+  --color-actions-remove: var(--p-button-outlined-danger-color, light-dark(var(--p-red-500, #ef4444), var(--p-red-400, #f87171)));
+  --color-actions-remove-border: var(--p-button-outlined-danger-border-color, light-dark(var(--p-red-200, #fecaca), var(--p-red-700, #b91c1c)));
+  --color-actions-remove-hover: var(--p-button-outlined-danger-hover-background, light-dark(var(--p-red-50, #fef2f2), color-mix(in srgb, var(--p-red-400, #f87171), transparent 96%)));
+  --color-actions-remove-active: var(--p-button-outlined-danger-active-background, light-dark(var(--p-red-100, #fee2e2), color-mix(in srgb, var(--p-red-400, #f87171), transparent 84%)));
+  --color-actions-remove-ring: var(--p-button-danger-focus-ring-color, light-dark(var(--p-red-500, #ef4444), var(--p-red-400, #f87171)));
+  --shadow-actions-remove-ring: var(--p-button-danger-focus-ring-shadow, none);
 }
 
-@utility focus-ring {
+@utility actions-focus-ring {
   outline-style: var(--p-button-focus-ring-style, var(--p-focus-ring-style, solid));
   outline-width: var(--p-button-focus-ring-width, var(--p-focus-ring-width, 1px));
   outline-offset: var(--p-button-focus-ring-offset, var(--p-focus-ring-offset, 2px));

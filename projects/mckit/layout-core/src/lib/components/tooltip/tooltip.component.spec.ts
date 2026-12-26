@@ -54,6 +54,13 @@ describe('MCTooltipComponent', () => {
     expect([backgroundColor, color]).toEqual(['rgb(1, 2, 3)', 'rgb(4, 5, 6)']);
   });
 
+  it('should not be reached by the classes that an application has for its own things', () => {
+    const style = scroller.appendChild(document.createElement('style'));
+    style.textContent = '.m-arrow, .border-arrow, .arrow { visibility: hidden }';
+    show();
+    expect([tooltip(), tooltip().lastElementChild!].map(part => getComputedStyle(part).visibility)).toEqual(['visible', 'visible']);
+  });
+
   it('should keep the line breaks of the text and wrap the lines that are too long', () => {
     const lines = () => (tooltip().offsetHeight - 12) / 18;
     show('One\nTwo');

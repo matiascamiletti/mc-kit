@@ -1,25 +1,25 @@
 <div data-mc-table
-  class="flex flex-auto cursor-pointer rounded-field border border-field-border bg-field leading-normal shadow-field outline-transparent transition select-none hover:border-field-hover-border has-focus:border-field-focus-border has-focus:field-focus-ring">
+  class="flex flex-auto cursor-pointer rounded-columns-field border border-columns-field-border bg-columns-field leading-normal shadow-columns-field outline-transparent transition select-none hover:border-columns-field-hover-border has-focus:border-columns-field-focus-border has-focus:columns-field-focus-ring">
   <div #combobox role="combobox" tabindex="0" aria-haspopup="listbox" [attr.aria-label]="placeholder()"
     [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? id + '_list' : null"
     [attr.aria-activedescendant]="activeId()" (keydown)="onKeyDown($event)"
-    class="flex-auto truncate px-field-x py-field-y text-field-size font-field outline-none"
-    [class]="value().length > 0 ? 'text-field-text' : 'text-field-placeholder'">{{ label() }}</div>
-  <div class="flex w-field-arrow shrink-0 items-center justify-center text-field-icon">
-    <svg class="size-icon" mcTableIcon="chevron-down"></svg>
+    class="flex-auto truncate px-columns-field-x py-columns-field-y text-columns-field-size font-columns-field outline-none"
+    [class]="value().length > 0 ? 'text-columns-field-text' : 'text-columns-field-placeholder'">{{ label() }}</div>
+  <div class="flex w-columns-field-arrow shrink-0 items-center justify-center text-columns-field-icon">
+    <svg class="size-columns-icon" mcTableIcon="chevron-down"></svg>
   </div>
 </div>
 
 @if (open()) {
   <!-- Pressing the mouse on the list does not take the focus away from the field, and its clicks go no further, because
        a panel that contains the field would take them as clicks outside of it. -->
-  <div #overlay data-mc-table animate.leave="pointer-events-none motion-safe:animate-list-out"
-    class="absolute top-0 left-0 box-border rounded-overlay border border-overlay-border bg-overlay leading-normal text-overlay-text shadow-overlay will-change-transform motion-safe:animate-list-in"
-    [class]="position()?.placement === 'top' ? '-mt-gutter' : 'mt-gutter'" [style.min-width.px]="minWidth()"
+  <div #overlay data-mc-table animate.leave="pointer-events-none motion-safe:animate-columns-list-out"
+    class="absolute top-0 left-0 box-border rounded-columns-overlay border border-columns-overlay-border bg-columns-overlay leading-normal text-columns-overlay-text shadow-columns-overlay will-change-transform motion-safe:animate-columns-list-in"
+    [class]="position()?.placement === 'top' ? '-mt-columns-gutter' : 'mt-columns-gutter'" [style.min-width.px]="minWidth()"
     [style.top.px]="position()?.top" [style.left.px]="position()?.left" [style.z-index]="zIndex()"
     (mousedown)="$event.preventDefault()" (click)="$event.stopPropagation()">
-    <div class="flex p-header-padding">
-      <div class="group/check relative size-check">
+    <div class="flex p-columns-header-padding">
+      <div class="group/columns-check relative size-columns-check">
         <input #selectAll type="checkbox" [checked]="allMarked()"
           class="absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0"
           [attr.aria-label]="allMarked() ? 'All items selected' : 'All items unselected'"
@@ -27,38 +27,38 @@
         <ng-container [ngTemplateOutlet]="box" [ngTemplateOutletContext]="{ $implicit: allMarked() }" />
       </div>
     </div>
-    <div #scroller class="max-h-list-height overflow-auto">
+    <div #scroller class="max-h-columns-list-height overflow-auto">
       <ul role="listbox" aria-label="Option List" aria-multiselectable="true" [id]="id + '_list'"
-        class="m-0 flex list-none flex-col gap-list-gap p-list-padding">
+        class="m-0 flex list-none flex-col gap-columns-list-gap p-columns-list-padding">
         @for (option of options(); track $index; let index = $index) {
           @let isMarked = marked()[index];
           <li role="option" [id]="id + '_' + index" [attr.aria-label]="option.title"
             [attr.aria-setsize]="options().length" [attr.aria-posinset]="index + 1" [attr.aria-selected]="isMarked"
             [attr.aria-checked]="isMarked" [attr.data-active]="index === activeIndex() || null"
             (click)="toggle($event, index)" (mouseenter)="activate(index)"
-            class="relative flex cursor-pointer items-center gap-option-gap overflow-hidden rounded-option p-option-padding text-option-size font-normal whitespace-nowrap text-option-text select-none aria-selected:bg-option-selected aria-selected:font-option-selected aria-selected:text-option-selected-text data-active:bg-option-active data-active:text-option-active-text aria-selected:data-active:bg-option-selected-active aria-selected:data-active:text-option-selected-active-text">
-            <div class="group/check size-check shrink-0">
+            class="relative flex cursor-pointer items-center gap-columns-option-gap overflow-hidden rounded-columns-option p-columns-option-padding text-columns-option-size font-normal whitespace-nowrap text-columns-option-text select-none aria-selected:bg-columns-option-selected aria-selected:font-columns-option-selected aria-selected:text-columns-option-selected-text data-active:bg-columns-option-active data-active:text-columns-option-active-text aria-selected:data-active:bg-columns-option-selected-active aria-selected:data-active:text-columns-option-selected-active-text">
+            <div class="group/columns-check size-columns-check shrink-0">
               <ng-container [ngTemplateOutlet]="box" [ngTemplateOutletContext]="{ $implicit: isMarked }" />
             </div>
             <span>{{ option.title }}</span>
           </li>
         } @empty {
-          <li role="option" class="p-empty-padding">No results found</li>
+          <li role="option" class="p-columns-empty-padding">No results found</li>
         }
       </ul>
     </div>
   </div>
 }
 
-<!-- Box with a tick. What the user interacts with is the element around it, which is a `group/check`. -->
+<!-- Box with a tick. What the user interacts with is the element around it, which is a `group/columns-check`. -->
 <ng-template #box let-checked>
   <span
-    class="box-border flex size-full items-center justify-center rounded-check border shadow-check outline-transparent transition group-has-focus-visible/check:check-focus-ring"
+    class="box-border flex size-full items-center justify-center rounded-columns-check border shadow-columns-check outline-transparent transition group-has-focus-visible/columns-check:columns-check-focus-ring"
     [class]="checked
-      ? 'border-checked-border bg-checked text-checked-text group-hover/check:border-checked-hover-border group-hover/check:bg-checked-hover group-hover/check:text-checked-hover-text group-has-focus-visible/check:border-checked-focus-border'
-      : 'border-check-border bg-check group-hover/check:border-check-hover-border group-has-focus-visible/check:border-check-focus-border'">
+      ? 'border-columns-checked-border bg-columns-checked text-columns-checked-text group-hover/columns-check:border-columns-checked-hover-border group-hover/columns-check:bg-columns-checked-hover group-hover/columns-check:text-columns-checked-hover-text group-has-focus-visible/columns-check:border-columns-checked-focus-border'
+      : 'border-columns-check-border bg-columns-check group-hover/columns-check:border-columns-check-hover-border group-has-focus-visible/columns-check:border-columns-check-focus-border'">
     @if (checked) {
-      <svg class="size-check-icon" mcTableIcon="check"></svg>
+      <svg class="size-columns-check-icon" mcTableIcon="check"></svg>
     }
   </span>
 </ng-template>

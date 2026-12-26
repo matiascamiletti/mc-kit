@@ -172,6 +172,26 @@ describe('ColumnsSelect', () => {
         .toEqual([['18px', 'rgb(16, 185, 129)'], ['18px', 'rgb(255, 255, 255)']]);
     });
 
+    it('should not be reached by the classes that an application has for its own things', () => {
+      const style = document.createElement('style');
+      style.textContent = `
+        .rounded-field, .border-field-border, .bg-field, .shadow-field, .px-field-x, .py-field-y, .text-field-size, .font-field, .text-field-text,
+        .text-field-placeholder, .w-field-arrow, .text-field-icon, .size-icon, .rounded-overlay, .border-overlay-border, .bg-overlay, .text-overlay-text, .shadow-overlay,
+        .mt-gutter, .-mt-gutter, .p-header-padding, .max-h-list-height, .gap-list-gap, .p-list-padding, .gap-option-gap, .rounded-option,
+        .p-option-padding, .text-option-size, .text-option-text, .size-check, .rounded-check, .shadow-check, .border-check-border, .bg-check,
+        .border-checked-border, .bg-checked, .text-checked-text, .size-check-icon, .p-empty-padding { visibility: hidden }`;
+      host.append(style);
+      const hidden = () => [host, overlay()!].flatMap(element => Array.from(element.querySelectorAll('div, ul, li, span, svg')))
+        .filter(part => styleOf(part, 'visibility')[0] !== 'visible');
+      click(host);
+      expect(hidden()).toEqual([]);
+
+      fixture.componentRef.setInput('options', []);
+      select();
+      expect(options().length).toBe(1);
+      expect(hidden()).toEqual([]);
+    });
+
     it('should highlight the active column, unless it is selected', () => {
       click(host);
       press('End');

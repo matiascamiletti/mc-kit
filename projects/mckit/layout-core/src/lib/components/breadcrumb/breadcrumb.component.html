@@ -1,10 +1,10 @@
-@let linkClasses = 'group/link flex items-center gap-level rounded-level text-level-size font-level text-level no-underline outline-transparent transition hover:text-level-hover focus-visible:focus-ring';
+@let linkClasses = 'group/breadcrumb-level flex items-center gap-breadcrumb-level rounded-breadcrumb-level text-breadcrumb-level-size font-breadcrumb-level text-breadcrumb-level no-underline outline-transparent transition hover:text-breadcrumb-level-hover focus-visible:breadcrumb-focus-ring';
 
-<nav aria-label="Breadcrumb" class="hide-scrollbar overflow-x-auto bg-bar p-bar leading-normal">
-  <ol class="m-0 flex list-none items-center gap-levels p-0">
+<nav aria-label="Breadcrumb" class="breadcrumb-hide-scrollbar overflow-x-auto bg-breadcrumb p-breadcrumb-padding leading-normal">
+  <ol class="m-0 flex list-none items-center gap-breadcrumb-levels p-0">
     @for (item of visibleItems(); track $index) {
       @let tooltip = item.tooltipOptions?.tooltipLabel;
-      <li class="{{ item.disabled ? 'pointer-events-none opacity-disabled select-none' : '' }} {{ item.styleClass }}"
+      <li class="{{ item.disabled ? 'pointer-events-none opacity-breadcrumb-disabled select-none' : '' }} {{ item.styleClass }}"
         [style]="item.style" [attr.id]="item.id"
         [mcTooltip]="typeof tooltip === 'string' ? tooltip : null" [tooltipPosition]="item.tooltipOptions?.tooltipPosition ?? 'right'">
 
@@ -35,8 +35,8 @@
       </li>
 
       @if (!$last) {
-        <li aria-hidden="true" class="flex items-center text-arrow">
-          <svg viewBox="0 0 20 20" class="size-arrow shrink-0 fill-none stroke-current" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <li aria-hidden="true" class="flex items-center text-breadcrumb-arrow">
+          <svg viewBox="0 0 20 20" class="size-breadcrumb-arrow shrink-0 fill-none stroke-current" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7.5 5l5 5-5 5" />
           </svg>
         </li>
@@ -47,7 +47,7 @@
 
 <ng-template #content let-item>
   @if (item.icon) {
-    <span aria-hidden="true" class="size-level-icon text-level-icon transition group-hover/link:text-level-icon-hover {{ item.icon }} {{ item.iconClass }}" [style]="item.iconStyle"></span>
+    <span aria-hidden="true" class="size-breadcrumb-level-icon text-breadcrumb-level-icon transition group-hover/breadcrumb-level:text-breadcrumb-level-icon-hover {{ item.icon }} {{ item.iconClass }}" [style]="item.iconStyle"></span>
   }
   @if (item.label && item.escape === false) {
     <span class="{{ item.labelClass }}" [style]="item.labelStyle" [innerHTML]="item.label"></span>

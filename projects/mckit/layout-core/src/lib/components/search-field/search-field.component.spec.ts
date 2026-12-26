@@ -225,6 +225,13 @@ describe('MCSearchField', () => {
       expect(styles(input, 'background-color', 'padding-top')).toEqual(['rgb(7, 8, 9)', '1px']);
     });
 
+    it('should not be reached by the classes that an application has for its own things', fakeAsync(() => {
+      appStyles.append(`.icon-room, .rounded-field, .border-field-border, .bg-field, .py-field-y, .pe-field-x, .font-inherit, .text-field-size, .font-field,
+        .text-field-text, .field-shadow, .border-active, .start-icon-x, .-mt-half-icon, .text-icon-size, .text-field-icon { visibility: hidden }`);
+      search('laptop');
+      expect([input, icons()[0]].map(part => styles(part, 'visibility')[0])).toEqual(['visible', 'visible']);
+    }));
+
     it('should let the application change it, but not lose the room of the icon nor the colors of its states', fakeAsync(() => {
       element.classList.add('page');
       element.style.setProperty('--p-inputtext-focus-border-color', 'rgb(2, 2, 2)');

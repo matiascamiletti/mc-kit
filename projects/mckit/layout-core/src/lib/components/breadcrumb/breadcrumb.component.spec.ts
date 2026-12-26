@@ -243,6 +243,16 @@ describe('MCBreadcrumbComponent', () => {
       expect(kept).toEqual(['0px', 'none', '400']);
     });
 
+    it('should not be reached by the classes that an application has for its own things', () => {
+      const style = document.createElement('style');
+      style.textContent = `.p-breadcrumb, .bg-bar, .p-bar, .hide-scrollbar, .gap-levels, .opacity-disabled, .gap-level, .rounded-level, .text-level-size, .font-level,
+        .text-level, .size-level-icon, .text-level-icon, .text-arrow, .size-arrow { visibility: hidden }`;
+      fixture.nativeElement.append(style);
+      show({ label: 'Home', icon: 'pi pi-home' }, { label: 'Users', disabled: true });
+      const parts = Array.from(element.querySelectorAll('nav, ol, li, a, span, svg'));
+      expect(parts.map(part => styles(part, 'visibility')[0])).toEqual(Array(11).fill('visible'));
+    });
+
     it('should not make the page wider, nor show a scroll bar, when there are too many levels', () => {
       element.style.width = '200px';
       show(...Array.from({ length: 20 }, () => ({ label: 'Level' })));

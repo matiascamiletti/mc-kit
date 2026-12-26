@@ -79,6 +79,14 @@ describe('MCActionsColumn', () => {
     expect(colors).toEqual(['rgb(1, 2, 3)', 'rgb(4, 5, 6)']);
   });
 
+  it('should not be reached by the classes that an application has for its own things', () => {
+    const style = document.createElement('style');
+    style.textContent = '.size-action, .border-edit-border, .text-edit, .border-remove-border, .text-remove, .text-icon { visibility: hidden }';
+    fixture.nativeElement.append(style);
+    const parts = buttons().flatMap(button => [button, button.firstElementChild!]);
+    expect(parts.map(part => getComputedStyle(part).visibility)).toEqual(Array(4).fill('visible'));
+  });
+
   it('should show the name of the action while the pointer is over its button', () => {
     const tooltip = () => document.querySelector('[role="tooltip"]')?.textContent;
     buttons().forEach(button => {

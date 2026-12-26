@@ -17,29 +17,33 @@
   }
 }
 
-/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+/*
+ * Each value is the one of the theme of the application (`--p-*`) or a default one. The names say `breadcrumb`, because
+ * the classes that an application has with the same name would reach the breadcrumb.
+ */
 @theme inline reference {
-  --color-bar: var(--p-breadcrumb-background, var(--p-content-background, light-dark(#fff, #18181b)));
-  --color-level: var(--p-breadcrumb-item-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
-  --color-level-hover: var(--p-breadcrumb-item-hover-color, var(--p-text-color, light-dark(#334155, #fff)));
-  --color-level-icon: var(--p-breadcrumb-item-icon-color, var(--p-navigation-item-icon-color, light-dark(#94a3b8, #71717a)));
-  --color-level-icon-hover: var(--p-breadcrumb-item-icon-hover-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
-  --color-arrow: var(--p-breadcrumb-separator-color, var(--p-navigation-item-icon-color, light-dark(#94a3b8, #71717a)));
-  --radius-level: var(--p-breadcrumb-item-border-radius, var(--p-content-border-radius, 6px));
-  --spacing-bar: var(--p-breadcrumb-padding, 0.875rem);
-  --spacing-levels: var(--p-breadcrumb-gap, 0.5rem);
-  --spacing-level: var(--p-breadcrumb-item-gap, var(--p-navigation-item-gap, 0.5rem));
-  --spacing-level-icon: var(--p-breadcrumb-item-icon-size, var(--p-icon-size, 0.875rem));
-  --spacing-arrow: var(--p-icon-size, 0.875rem);
-  --text-level-size: var(--p-breadcrumb-item-label-font-size, var(--p-typography-font-size, 0.875rem));
-  --font-weight-level: var(--p-breadcrumb-item-label-font-weight, var(--p-typography-font-weight, 400));
+  --color-breadcrumb: var(--p-breadcrumb-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  --color-breadcrumb-level: var(--p-breadcrumb-item-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --color-breadcrumb-level-hover: var(--p-breadcrumb-item-hover-color, var(--p-text-color, light-dark(#334155, #fff)));
+  --color-breadcrumb-level-icon: var(--p-breadcrumb-item-icon-color, var(--p-navigation-item-icon-color, light-dark(#94a3b8, #71717a)));
+  --color-breadcrumb-level-icon-hover: var(--p-breadcrumb-item-icon-hover-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --color-breadcrumb-arrow: var(--p-breadcrumb-separator-color, var(--p-navigation-item-icon-color, light-dark(#94a3b8, #71717a)));
+  --radius-breadcrumb-level: var(--p-breadcrumb-item-border-radius, var(--p-content-border-radius, 6px));
+  /* Its class cannot be `p-breadcrumb`, which is the one of PrimeNG: the CSS that an application has for it would come here. */
+  --spacing-breadcrumb-padding: var(--p-breadcrumb-padding, 0.875rem);
+  --spacing-breadcrumb-levels: var(--p-breadcrumb-gap, 0.5rem);
+  --spacing-breadcrumb-level: var(--p-breadcrumb-item-gap, var(--p-navigation-item-gap, 0.5rem));
+  --spacing-breadcrumb-level-icon: var(--p-breadcrumb-item-icon-size, var(--p-icon-size, 0.875rem));
+  --spacing-breadcrumb-arrow: var(--p-icon-size, 0.875rem);
+  --text-breadcrumb-level-size: var(--p-breadcrumb-item-label-font-size, var(--p-typography-font-size, 0.875rem));
+  --font-weight-breadcrumb-level: var(--p-breadcrumb-item-label-font-weight, var(--p-typography-font-weight, 400));
   --leading-normal: var(--p-typography-line-height, 1.5);
-  --opacity-disabled: var(--p-disabled-opacity, 0.6);
+  --opacity-breadcrumb-disabled: var(--p-disabled-opacity, 0.6);
   --default-transition-duration: var(--p-breadcrumb-transition-duration, var(--p-transition-duration, 0.2s));
   --default-transition-timing-function: ease;
 }
 
-@utility focus-ring {
+@utility breadcrumb-focus-ring {
   outline-color: var(--p-breadcrumb-item-focus-ring-color, var(--p-focus-ring-color, light-dark(#10b981, #34d399)));
   outline-offset: var(--p-breadcrumb-item-focus-ring-offset, var(--p-focus-ring-offset, 2px));
   outline-style: var(--p-breadcrumb-item-focus-ring-style, var(--p-focus-ring-style, solid));
@@ -48,7 +52,7 @@
 }
 
 /* It can still be scrolled with the pointer, a finger or the keyboard. */
-@utility hide-scrollbar {
+@utility breadcrumb-hide-scrollbar {
   &::-webkit-scrollbar {
     display: none;
   }

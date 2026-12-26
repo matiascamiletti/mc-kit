@@ -9,7 +9,10 @@
 @import "tailwindcss/utilities" source(none);
 @source "./tooltip.component.html";
 
-/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+/*
+ * Each value is the one of the theme of the application (`--p-*`) or a default one. The names say `tooltip`, because
+ * the classes that an application has with the same name would reach the tooltip.
+ */
 @theme inline reference {
   --color-tooltip: var(--p-tooltip-background, var(--p-surface-700, light-dark(#334155, #3f3f46)));
   --color-tooltip-text: var(--p-tooltip-color, var(--p-surface-0, #fff));
@@ -21,8 +24,8 @@
   --text-tooltip-size: var(--p-tooltip-font-size, 0.75rem);
   --font-weight-tooltip: var(--p-tooltip-font-weight, var(--p-typography-font-weight, 400));
   --leading-normal: var(--p-typography-line-height, 1.5);
-  --spacing-arrow: var(--p-tooltip-gutter, 0.25rem);
-  --border-width-arrow: var(--p-tooltip-gutter, 0.25rem);
+  --spacing-tooltip-arrow: var(--p-tooltip-gutter, 0.25rem);
+  --border-width-tooltip-arrow: var(--p-tooltip-gutter, 0.25rem);
 }
 
 /* The tooltip is placed on the page as if this element was not there. */
