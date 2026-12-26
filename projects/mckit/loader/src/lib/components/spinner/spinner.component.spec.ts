@@ -106,4 +106,13 @@ describe('MCSpinnerComponent', () => {
     expect(styles(custom, 'width', 'height')).toEqual(['40px', '40px']);
     expect(styles(custom.querySelector('svg')!, 'width', 'height')).toEqual(['40px', '40px']);
   });
+
+  it('should not be reached by the classes that an application has for its own things', () => {
+    appStyles.append('.stroke-track, .stroke-one, .animate-line, .animate-turn, .track, .line, .turn { opacity: 0 }');
+    const parts = Array.from(spinner.querySelectorAll('svg, circle'));
+    expect(parts.map(part => styles(part, 'opacity')[0])).toEqual(['1', '1', '1']);
+
+    const names = parts.flatMap(({ classList }) => Array.from(classList));
+    expect(names.filter(name => !name.includes('spinner'))).withContext('only those of Tailwind can be generic').toEqual(['size-full']);
+  });
 });
