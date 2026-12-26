@@ -13,11 +13,7 @@
 
             @if (!disablePhoto()) {
             <div class="relative">
-                @if (conversation.user?.photo) {
-                <p-avatar [image]="conversation.user!.photo" shape="circle" size="large" class="mr-3" />
-                } @else {
-                <p-avatar [label]="getInitials(conversation)" shape="circle" size="large" class="mr-3" />
-                }
+                <mc-avatar [image]="conversation.user?.photo" [label]="getInitials(conversation)" shape="circle" size="large" class="mr-3" />
 
                 @if (conversation.user?.online) {
                 <span

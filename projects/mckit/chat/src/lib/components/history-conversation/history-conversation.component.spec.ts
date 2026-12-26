@@ -111,6 +111,29 @@ describe('MCHistoryConversationComponent', () => {
     expect(footerEl.nativeElement.textContent).toContain('Directive Footer Content');
   });
 
+  it('should show a large round avatar of each user: the photo or, when there is none, the initials', () => {
+    fixture.componentRef.setInput('conversations', [
+      { id: '1', messages: [], user: { firstname: 'Jane', lastname: 'Doe', photo: 'data:,photo' } },
+      { id: '2', messages: [], user: { firstname: 'John', lastname: 'Smith', photo: '' } },
+      { id: '3', messages: [] }
+    ]);
+    fixture.detectChanges();
+
+    const avatars: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('mc-avatar'));
+    expect(avatars.map(avatar => avatar.textContent!.trim())).toEqual(['', 'JS', 'C']);
+    expect(avatars.map(avatar => avatar.querySelector('img')?.getAttribute('src'))).toEqual(['data:,photo', undefined, undefined]);
+    expect(avatars[0].querySelector('img')!.getAttribute('alt')).toBe('JD');
+    avatars.forEach(avatar => {
+      const { width, borderRadius } = getComputedStyle(avatar.firstElementChild!);
+      expect([width, borderRadius]).toEqual(['42px', '50%']);
+      expect(avatar).toHaveClass('mr-3');
+    });
+
+    fixture.componentRef.setInput('disablePhoto', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('mc-avatar')).toBeNull();
+  });
+
   it('should compute initials and titles and emit chat events', () => {
     expect(component.getInitials({ messages: [], user: { firstname: 'john', lastname: 'doe' } })).toBe('JD');
     expect(component.getInitials({ messages: [], user: {} })).toBe('U');

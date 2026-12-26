@@ -25,7 +25,6 @@ import {
 } from '@mckit/layout-core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { AvatarModule } from 'primeng/avatar';
 import { BadgeModule } from 'primeng/badge';
 import { TooltipModule } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
@@ -46,7 +45,6 @@ export interface MCLayoutAIMessage {
     PrintServiceComponent,
     ButtonModule,
     InputTextModule,
-    AvatarModule,
     BadgeModule,
     TooltipModule,
     FormsModule
