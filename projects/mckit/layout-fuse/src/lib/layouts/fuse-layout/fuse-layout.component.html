@@ -4,7 +4,8 @@
     class="layout-sidebar fixed inset-y-0 left-0 z-30 w-full h-full md:relative md:border-r-1 border-gray-800 flex-shrink-0 bg-white dark:bg-gray-900 overflow-y-auto"
     [ngClass]="{'open': isOpen()}">
     <div class="layout-sidebar-close-button absolute right-1 top-1 md:hidden z-10">
-      <p-button icon="pi pi-times" [rounded]="true" [text]="true" (onClick)="closeSidebar()" />
+      <button type="button" (click)="closeSidebar()" aria-label="Close menu"
+        class="mc-button mc-button-text-primary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-times" aria-hidden="true"></span></button>
     </div>
     <div class="w-full min-h-full">
       <mc-print-service [id]="sidebarId"></mc-print-service>

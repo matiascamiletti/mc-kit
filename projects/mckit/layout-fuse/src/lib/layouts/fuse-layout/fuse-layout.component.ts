@@ -4,11 +4,10 @@ import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Rout
 import { PrintServiceComponent } from '@mckit/core';
 import { ID_FOOTER_MC_COMPONENT, ID_SIDEBAR_MC_COMPONENT, ID_TOPBAR_MC_COMPONENT, MCSidebarService } from '@mckit/layout-core';
 import { MCSpinnerComponent } from '@mckit/loader';
-import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'mc-fuse-layout',
-  imports: [CommonModule, RouterModule, PrintServiceComponent, ButtonModule, MCSpinnerComponent],
+  imports: [CommonModule, RouterModule, PrintServiceComponent, MCSpinnerComponent],
   templateUrl: './fuse-layout.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fuse-layout.component.scss'
