@@ -9,7 +9,17 @@
   @tailwind utilities source(none);
 }
 
-/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+/* As a tag, it is where the avatar is. In a layer, so that the classes of the application work: `<mc-avatar class="hidden" />`. */
+@layer base {
+  .mc-avatar-tag {
+    display: inline-flex;
+  }
+}
+
+/*
+ * Each value is the one of the theme of the application (`--p-*`) or a default one. The names say `avatar`, because
+ * the classes that an application has with the same name would reach the avatar.
+ */
 @theme inline reference {
   --color-avatar-text: var(--p-avatar-color, var(--p-content-color, light-dark(#334155, #fff)));
   --radius-avatar: var(--p-avatar-border-radius, var(--p-content-border-radius, 6px));

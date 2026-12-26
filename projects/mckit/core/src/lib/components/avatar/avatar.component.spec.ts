@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MCComponent } from '../../entities/mc-component';
 import { PrintComponent } from '../print/print.component';
@@ -8,6 +8,15 @@ import { AvatarComponent, MCAvatar } from './avatar.component';
 class Page {
   avatar!: MCComponent;
 }
+
+@Component({ imports: [AvatarComponent], template: '<mc-avatar class="outside" styleClass="inside" [label]="label()" [image]="image()" /><mc-avatar label="XL" size="xlarge" shape="circle" /><i></i>' })
+class TagPage {
+  readonly label = signal<string | null | undefined>('MC');
+  readonly image = signal<string | null | undefined>(undefined);
+}
+
+/** An image that is not square. */
+const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'/%3E";
 
 describe('AvatarComponent', () => {
   let page: ComponentFixture<Page>;
@@ -37,10 +46,33 @@ describe('AvatarComponent', () => {
     });
   });
 
-  it('should show nothing when there is an image', () => {
-    show(new MCAvatar({ label: 'MC', image: 'https://example.com/avatar.png' }));
-    expect(element.childElementCount).toBe(0);
-    expect(element.textContent).toBe('');
+  it('should show its image instead of its label, which is then the alternative text', () => {
+    const box = show(new MCAvatar({ label: 'MC', image: photo }));
+    expect(Array.from(box.children, ({ tagName }) => tagName)).toEqual(['IMG']);
+    expect(box.firstElementChild!.getAttribute('src')).toBe(photo);
+    expect(box.firstElementChild!.getAttribute('alt')).toBe('MC');
+    expect(box.textContent!.trim()).toBe('');
+  });
+
+  it('should have an empty alternative text without a label, so that nobody hears the address of the image', () => {
+    const box = show(new MCAvatar({ image: photo }));
+    expect(box.querySelector('img')!.getAttribute('alt')).toBe('');
+  });
+
+  it('should show its label while there is no image', () => {
+    const avatar = new MCAvatar({ label: 'MC', image: '' });
+    const box = show(avatar);
+    expect(box.innerHTML).toContain('<span>MC</span>');
+
+    avatar.config = { ...avatar.config, image: photo };
+    page.detectChanges();
+    expect(box.querySelector('span')).toBeNull();
+    expect(box.querySelector('img')).not.toBeNull();
+
+    avatar.config = { ...avatar.config, image: null };
+    page.detectChanges();
+    expect(box.querySelector('img')).toBeNull();
+    expect(box.textContent).toContain('MC');
   });
 
   it('should have the classes that the application gives it, also when they change', () => {
@@ -157,6 +189,33 @@ describe('AvatarComponent', () => {
         --p-avatar-xl-width: 30px; --p-avatar-xl-font-size: 31px`)).toEqual([['10px', '10px', '11px'], ['20px', '20px', '21px'], ['30px', '30px', '31px']]);
     });
 
+    it('should have its image all over the box, with the same shape and nothing behind', () => {
+      const look = (config: object) => {
+        const box = show(new MCAvatar({ image: photo, ...config }));
+        page.nativeElement.style.setProperty('--p-avatar-background', 'red');
+        return [...styles(box, 'width', 'height', 'background-color'), ...styles(box.querySelector('img')!, 'width', 'height', 'border-radius')];
+      };
+      expect(look({ shape: 'circle' })).toEqual(['42px', '42px', 'rgba(0, 0, 0, 0)', '42px', '42px', '50%']);
+      expect(look({ size: 'xlarge' })).toEqual(['56px', '56px', 'rgba(0, 0, 0, 0)', '56px', '56px', '6px']);
+
+      appStyles.append('mc-avatar .my-avatar { border-radius: 9px } .my-avatar { background: red }');
+      expect(look({ class: 'my-avatar' })).toEqual(['42px', '42px', 'rgba(0, 0, 0, 0)', '42px', '42px', '9px']);
+    });
+
+    it('should crop an image that is not square instead of stretching it', () => {
+      const box = show(new MCAvatar({ image: photo }));
+      expect(styles(box.querySelector('img')!, 'object-fit')).toEqual(['cover']);
+    });
+
+    it('should take the same place with an image as with a label', () => {
+      const place = (config: object) => {
+        const box = show(new MCAvatar({ label: 'MC', ...config })).getBoundingClientRect();
+        const around = page.nativeElement.getBoundingClientRect();
+        return [box.top - around.top, around.height];
+      };
+      expect(place({ image: photo })).toEqual(place({}));
+    });
+
     it('should let the application change it with a selector like `mc-avatar .my-avatar`, but not by accident', () => {
       const box = show(new MCAvatar({ label: 'MC', class: 'my-avatar' }));
       page.nativeElement.style.cssText = 'font-family: serif; font-feature-settings: normal';
@@ -174,6 +233,64 @@ describe('AvatarComponent', () => {
       const box = show(new MCAvatar({ label: 'MC' }));
       const copy = page.nativeElement.appendChild(box.cloneNode(true)) as HTMLElement;
       expect(styles(copy, 'display', 'background-color', 'border-radius')).toEqual(['block', 'rgba(0, 0, 0, 0)', '0px']);
+    });
+  });
+
+  describe('as a tag', () => {
+    let tags: ComponentFixture<TagPage>;
+    let tag: HTMLElement;
+    let box: HTMLElement;
+
+    const rect = (target: Element) => target.getBoundingClientRect().toJSON();
+    const styles = (target: Element, ...names: string[]) => names.map(name => getComputedStyle(target).getPropertyValue(name));
+
+    beforeEach(() => {
+      tags = TestBed.createComponent(TagPage);
+      tags.detectChanges();
+      tag = tags.nativeElement.querySelector('mc-avatar');
+      box = tag.firstElementChild as HTMLElement;
+    });
+
+    it('should take the same options as MCAvatar', () => {
+      expect(tag.textContent).toBe('MC');
+      expect(styles(box, 'width', 'border-radius', 'background-color')).toEqual(['42px', '6px', 'rgb(226, 232, 240)']);
+      expect(styles(tag.nextElementSibling!.firstElementChild!, 'width', 'border-radius')).toEqual(['56px', '50%']);
+
+      tags.componentInstance.image.set(photo);
+      tags.componentInstance.label.set('AB');
+      tags.detectChanges();
+      expect(box.querySelector('img')!.getAttribute('src')).toBe(photo);
+      expect(box.querySelector('img')!.getAttribute('alt')).toBe('AB');
+
+      tags.componentInstance.image.set(null);
+      tags.detectChanges();
+      expect(tag.textContent).toBe('AB');
+    });
+
+    it('should have the classes of `styleClass` in the box, and the ones of `class` around it', () => {
+      expect(box).toHaveClass('inside');
+      expect(box).not.toHaveClass('outside');
+      expect(tag).toHaveClass('outside');
+      expect(tag).not.toHaveClass('inside');
+    });
+
+    it('should be where its box is, so that a menu can open next to it', () => {
+      expect(rect(tag)).toEqual(rect(box));
+    });
+
+    it('should not stretch nor shrink next to other elements', () => {
+      tags.nativeElement.style.cssText = 'display: flex; align-items: center; width: 120px; font-size: 40px; line-height: 3';
+      tags.nativeElement.querySelector('i').textContent = 'A long name next to it';
+      expect(rect(tag)).toEqual(rect(box));
+      expect(styles(box, 'width', 'height')).toEqual(['42px', '42px']);
+    });
+
+    it('should let the classes of the application hide it', () => {
+      const style = document.head.appendChild(document.createElement('style'));
+      style.textContent = '@layer utilities { .outside { display: none } }';
+      expect(styles(tag, 'display')).toEqual(['none']);
+      style.remove();
+      expect(styles(tag, 'display')).toEqual(['inline-flex']);
     });
   });
 });

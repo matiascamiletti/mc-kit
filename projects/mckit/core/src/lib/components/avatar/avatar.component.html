@@ -1,10 +1,10 @@
-@if (component.config.image == undefined) {
-  @let size = component.config.size;
-  @let sizeClass = size === 'xlarge' ? 'size-avatar-xl text-avatar-xl' : size === 'large' ? 'size-avatar-lg text-avatar-lg' : 'size-avatar text-avatar';
-  @let shapeClass = component.config.shape === 'circle' ? 'rounded-avatar-circle' : 'rounded-avatar';
-  <div class="inline-flex items-center justify-center bg-avatar font-avatar text-avatar-text {{ sizeClass }} {{ shapeClass }} {{ component.config.class }}">
-    @if (component.config.label) {
-      <span>{{ component.config.label }}</span>
-    }
-  </div>
-}
+@let avatar = component ? component.config : { label: label(), image: image(), size: size(), shape: shape(), class: styleClass() };
+@let sizeClass = avatar.size === 'xlarge' ? 'size-avatar-xl text-avatar-xl' : avatar.size === 'large' ? 'size-avatar-lg text-avatar-lg' : 'size-avatar text-avatar';
+@let shapeClass = avatar.shape === 'circle' ? 'rounded-avatar-circle' : 'rounded-avatar';
+<div class="inline-flex items-center justify-center font-avatar text-avatar-text {{ avatar.image ? 'bg-transparent align-middle' : 'bg-avatar' }} {{ sizeClass }} {{ shapeClass }} {{ avatar.class }}">
+  @if (avatar.image) {
+    <img class="size-full rounded-[inherit] object-cover" [src]="avatar.image" [attr.alt]="avatar.label ?? ''" />
+  } @else if (avatar.label) {
+    <span>{{ avatar.label }}</span>
+  }
+</div>
