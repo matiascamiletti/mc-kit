@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideGcloudStorage } from '../../../../../mckit/file/src/public-api';
 
 import { ProductEditPageComponent } from './product-edit-page.component';
 
@@ -8,7 +9,8 @@ describe('ProductEditPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductEditPageComponent]
+      imports: [ProductEditPageComponent],
+      providers: [provideGcloudStorage({ bucket: 'my-test-bucket' })]
     })
     .compileComponents();
 
