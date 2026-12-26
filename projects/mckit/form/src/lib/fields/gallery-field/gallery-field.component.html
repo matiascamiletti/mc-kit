@@ -37,8 +37,10 @@
                 </div>
 
                 <div class="flex shrink-0 flex-row gap-1 sm:flex-col">
-                    <p-button [icon]="isPrimary(row) ? 'pi pi-star-fill' : 'pi pi-star'" [severity]="isPrimary(row) ? 'warn' : 'secondary'" [text]="true" size="small" [ariaLabel]="isPrimary(row) ? 'Primary image' : 'Set as primary image'" (onClick)="setPrimary($index)" />
-                    <p-button icon="pi pi-trash" severity="danger" [text]="true" size="small" ariaLabel="Remove image" (onClick)="onClickRemove($index)" />
+                    <button type="button" (click)="setPrimary($index)" [attr.aria-label]="isPrimary(row) ? 'Primary image' : 'Set as primary image'"
+                        class="mc-button mc-button-sm mc-button-icon-only shrink-0" [class]="isPrimary(row) ? 'mc-button-text-warn' : 'mc-button-text-secondary'"><span class="mc-button-icon pi" [class]="isPrimary(row) ? 'pi-star-fill' : 'pi-star'" aria-hidden="true"></span></button>
+                    <button type="button" (click)="onClickRemove($index)" aria-label="Remove image"
+                        class="mc-button mc-button-text-danger mc-button-sm mc-button-icon-only shrink-0"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
                 </div>
             </div>
         }

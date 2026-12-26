@@ -1,0 +1,3 @@
+@import "../../../../../core/src/lib/styles/button.css";
+/* `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the application: the buttons keep their width when the form is very narrow. */
+@source inline("mc-button mc-button-primary mc-button-secondary mc-button-icon mc-button-icon-right mc-button-spinner shrink-0");

@@ -6,11 +6,17 @@
           <input pInputText id="{{field().key}}_{{i}}" class="w-full" [formControl]="row" />
           <label for="{{field().key}}_{{i}}">Param {{(i+1)}}</label>
         </p-iftalabel>
-        <p-button icon="pi pi-trash" severity="danger" rounded text (onClick)="onClickRemove(i)" styleClass="ml-3" />
+        <button type="button" (click)="onClickRemove(i)" aria-label="Remove"
+          class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round ml-3 shrink-0"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
       </div>
     </div>
   }
 </div>
 
-<p-button [label]="field().config?.labelAddButton ?? 'Add row'" [link]="true" icon="pi pi-plus-circle"
-  (onClick)="onClickAdd()" />
+@let addLabel = field().config?.labelAddButton ?? 'Add row';
+<button type="button" (click)="onClickAdd()" [attr.aria-label]="addLabel ? null : 'Add row'" class="mc-button mc-button-link" [class.mc-button-icon-only]="!addLabel">
+  <span class="mc-button-icon pi pi-plus-circle" aria-hidden="true"></span>
+  @if (addLabel) {
+    <span class="mc-button-label">{{ addLabel }}</span>
+  }
+</button>

@@ -2,14 +2,12 @@ import { Component, inject, OnDestroy, OnInit, signal, WritableSignal, ChangeDet
 import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { MCFormModal } from '../form-modal/form-modal.component';
 
-import { ButtonModule } from 'primeng/button';
 import { UntypedFormGroup } from '@angular/forms';
 import { Subject, Subscription, take } from 'rxjs';
 import { MCEventModalForm } from '../../entities/mc-event-modal-form';
 
 @Component({
   selector: 'mc-footer-modal-form',
-  imports: [ButtonModule],
   templateUrl: './footer-modal-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer-modal-form.component.css'

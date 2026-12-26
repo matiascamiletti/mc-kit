@@ -10,11 +10,14 @@ const LIGHT: Looks = {
   'secondary': ['#f1f5f9 #f1f5f9 #475569', '#e2e8f0 #e2e8f0 #334155', '#cbd5e1 #cbd5e1 #1e293b', '#475569'],
   'success': ['#22c55e #22c55e #ffffff', '#16a34a #16a34a #ffffff', '#15803d #15803d #ffffff', '#22c55e'],
   'info': ['#0ea5e9 #0ea5e9 #ffffff', '#0284c7 #0284c7 #ffffff', '#0369a1 #0369a1 #ffffff', '#0ea5e9'],
+  'danger': ['#ef4444 #ef4444 #ffffff', '#dc2626 #dc2626 #ffffff', '#b91c1c #b91c1c #ffffff', '#ef4444'],
   'outlined-primary': ['none #a7f3d0 #10b981', '#ecfdf5 #a7f3d0 #10b981', '#d1fae5 #a7f3d0 #10b981', '#10b981'],
   'outlined-secondary': ['none #e2e8f0 #64748b', '#f8fafc #e2e8f0 #64748b', '#f1f5f9 #e2e8f0 #64748b', '#475569'],
   'text-primary': ['none none #10b981', '#ecfdf5 none #10b981', '#d1fae5 none #10b981', '#10b981'],
   'text-secondary': ['none none #64748b', '#f8fafc none #64748b', '#f1f5f9 none #64748b', '#475569'],
   'text-info': ['none none #0ea5e9', '#f0f9ff none #0ea5e9', '#e0f2fe none #0ea5e9', '#0ea5e9'],
+  'text-warn': ['none none #f97316', '#fff7ed none #f97316', '#ffedd5 none #f97316', '#f97316'],
+  'text-danger': ['none none #ef4444', '#fef2f2 none #ef4444', '#fee2e2 none #ef4444', '#ef4444'],
   'link': ['none none #10b981', 'none none #10b981', 'none none #10b981', '#10b981']
 };
 
@@ -23,11 +26,14 @@ const DARK: Looks = {
   'secondary': ['#27272a #27272a #d4d4d8', '#3f3f46 #3f3f46 #e4e4e7', '#52525b #52525b #f4f4f5', '#d4d4d8'],
   'success': ['#4ade80 #4ade80 #052e16', '#86efac #86efac #052e16', '#bbf7d0 #bbf7d0 #052e16', '#4ade80'],
   'info': ['#38bdf8 #38bdf8 #082f49', '#7dd3fc #7dd3fc #082f49', '#bae6fd #bae6fd #082f49', '#38bdf8'],
+  'danger': ['#f87171 #f87171 #450a0a', '#fca5a5 #fca5a5 #450a0a', '#fecaca #fecaca #450a0a', '#f87171'],
   'outlined-primary': ['none #047857 #34d399', '#34d399/4 #047857 #34d399', '#34d399/16 #047857 #34d399', '#34d399'],
   'outlined-secondary': ['none #3f3f46 #a1a1aa', '#ffffff/4 #3f3f46 #a1a1aa', '#ffffff/16 #3f3f46 #a1a1aa', '#d4d4d8'],
   'text-primary': ['none none #34d399', '#34d399/4 none #34d399', '#34d399/16 none #34d399', '#34d399'],
   'text-secondary': ['none none #a1a1aa', '#27272a none #a1a1aa', '#3f3f46 none #a1a1aa', '#d4d4d8'],
   'text-info': ['none none #38bdf8', '#38bdf8/4 none #38bdf8', '#38bdf8/16 none #38bdf8', '#38bdf8'],
+  'text-warn': ['none none #fb923c', '#fb923c/4 none #fb923c', '#fb923c/16 none #fb923c', '#fb923c'],
+  'text-danger': ['none none #f87171', '#f87171/4 none #f87171', '#f87171/16 none #f87171', '#f87171'],
   'link': ['none none #34d399', 'none none #34d399', 'none none #34d399', '#34d399']
 };
 
@@ -56,11 +62,14 @@ const VARIABLES: Looks = {
   'secondary': filled('secondary'),
   'success': filled('success'),
   'info': filled('info'),
+  'danger': filled('danger'),
   'outlined-primary': outlined('primary'),
   'outlined-secondary': outlined('secondary'),
   'text-primary': text('primary'),
   'text-secondary': text('secondary'),
   'text-info': text('info'),
+  'text-warn': text('warn'),
+  'text-danger': text('danger'),
   'link': ['none none link-color', 'none none link-hover-color', 'none none link-active-color', 'primary-focus-ring-color']
 };
 
@@ -68,9 +77,13 @@ const VARIABLES: Looks = {
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     @import "./button.css";
-    @source inline("mc-button mc-button-{primary,secondary,success,info,outlined-primary,outlined-secondary,text-primary,text-secondary,text-info,link}");
+    @source inline("mc-button mc-button-{primary,secondary,success,info,danger,outlined-primary,outlined-secondary}");
+    @source inline("mc-button-{text-primary,text-secondary,text-info,text-warn,text-danger,link,icon,icon-right}");
   `,
-  template: `@for (look of looks; track look) { <button type="button" [class]="'mc-button mc-button-' + look">Button</button> }`
+  template: `
+    @for (look of looks; track look) { <button type="button" [class]="'look mc-button mc-button-' + look">Button</button> }
+    <button type="button" id="next" class="mc-button mc-button-primary"><span class="mc-button-icon-right"></span>Next</button>
+    <button type="button" id="add" class="mc-button mc-button-link"><span class="mc-button-icon"></span><span class="mc-button-label">Add</span></button>`
 })
 class ButtonsPage {
   readonly looks = Object.keys(LIGHT);
@@ -99,7 +112,7 @@ describe('button.css', () => {
 
   /** The colors of all the looks, each one with the name that `toName` gives it. */
   const looks = (toName: (color: string) => string): Looks => {
-    const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button'));
+    const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button.look'));
     const colors = (button: HTMLButtonElement, state: string): string => {
       button.classList.add(state);
       const { backgroundColor, borderTopColor, color } = getComputedStyle(button);
@@ -144,5 +157,40 @@ describe('button.css', () => {
     Object.entries(looks(hexadecimal)).forEach(([look, [rest, hover, active]]) => {
       expect([hover, active]).withContext(look).toEqual([rest, rest]);
     });
+  });
+
+  it('should keep the text color of the outlined and text looks that are not primary, and the background of the text ones, when CSS of one class changes them', () => {
+    const ofTheApplication = document.head.appendChild(document.createElement('style'));
+    ofTheApplication.textContent = '.one-class { background-color: rgb(1, 2, 3); color: rgb(1, 2, 3); }';
+    const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button.look'));
+    buttons.forEach((button) => button.classList.add('one-class'));
+    const keeping = (property: 'backgroundColor' | 'color'): string[] => fixture.componentInstance.looks
+      .filter((_, index) => getComputedStyle(buttons[index])[property] !== 'rgb(1, 2, 3)');
+    const [text, background] = [keeping('color'), keeping('backgroundColor')];
+    ofTheApplication.remove();
+
+    expect(text).toEqual(['outlined-secondary', 'text-secondary', 'text-info', 'text-warn', 'text-danger']);
+    expect(background).toEqual(['text-secondary', 'text-info', 'text-warn', 'text-danger']);
+  });
+
+  it('should underline a link under the mouse, and only its text when it has an icon too', () => {
+    const plain: HTMLButtonElement = fixture.nativeElement.querySelector('.look.mc-button-link');
+    const withIcon: HTMLButtonElement = fixture.nativeElement.querySelector('#add');
+    const lines = (): string[] => [plain, withIcon, withIcon.querySelector('.mc-button-label')!].map((element) => getComputedStyle(element).textDecorationLine);
+    expect(lines()).toEqual(['none', 'none', 'none']);
+
+    [plain, withIcon].forEach((button) => button.classList.add('hover'));
+    expect(lines()).toEqual(['underline', 'none', 'underline']);
+
+    [plain, withIcon].forEach((button) => (button.disabled = true));
+    expect(lines()).toEqual(['none', 'none', 'none']);
+  });
+
+  it('should keep each icon on its side of the text when the page goes from right to left', () => {
+    const orders = (): string[] => ['.mc-button-icon', '.mc-button-icon-right'].map((icon) => getComputedStyle(fixture.nativeElement.querySelector(icon)).order);
+    expect(orders()).toEqual(['0', '1']);
+
+    fixture.nativeElement.dir = 'rtl';
+    expect(orders()).toEqual(['1', '-1']);
   });
 });

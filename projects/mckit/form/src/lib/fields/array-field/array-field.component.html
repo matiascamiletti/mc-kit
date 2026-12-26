@@ -5,12 +5,13 @@
         <ng-template #icons>
           <div class="flex gap-2">
             @if(field().config.allow_order) {
-              <p-button icon="pi pi-arrow-up" severity="secondary" rounded text (onClick)="moveItem(i, -1)"
-                [disabled]="i === 0" />
-              <p-button icon="pi pi-arrow-down" severity="secondary" rounded text (onClick)="moveItem(i, 1)"
-                [disabled]="i === formArray().length - 1" />
+              <button type="button" (click)="moveItem(i, -1)" [disabled]="i === 0" aria-label="Move up"
+                class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-arrow-up" aria-hidden="true"></span></button>
+              <button type="button" (click)="moveItem(i, 1)" [disabled]="i === formArray().length - 1" aria-label="Move down"
+                class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-arrow-down" aria-hidden="true"></span></button>
             }
-            <p-button icon="pi pi-trash" severity="danger" rounded text (onClick)="onClickRemove(i)" />
+            <button type="button" (click)="onClickRemove(i)" aria-label="Remove"
+              class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
           </div>
         </ng-template>
         <div [formGroup]="row" class="mc-array-group-form flex flex-col gap-2 w-full">
@@ -26,6 +27,11 @@
 </div>
 
 @if(field().config.allow_add) {
-  <p-button [label]="field().config?.labelAddButton ?? 'Add row'" [link]="true" icon="pi pi-plus-circle"
-    (onClick)="onClickAdd()" />
+  @let addLabel = field().config?.labelAddButton ?? 'Add row';
+  <button type="button" (click)="onClickAdd()" [attr.aria-label]="addLabel ? null : 'Add row'" class="mc-button mc-button-link" [class.mc-button-icon-only]="!addLabel">
+    <span class="mc-button-icon pi pi-plus-circle" aria-hidden="true"></span>
+    @if (addLabel) {
+      <span class="mc-button-label">{{ addLabel }}</span>
+    }
+  </button>
 }

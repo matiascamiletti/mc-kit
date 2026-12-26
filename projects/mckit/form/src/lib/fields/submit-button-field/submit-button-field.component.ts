@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
-import { ButtonModule } from 'primeng/button';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 import { MCEventForm } from '../../entities/mc-event-form';
@@ -9,7 +8,6 @@ import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'mc-submit-button-field',
-  imports: [ButtonModule],
   templateUrl: './submit-button-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './submit-button-field.component.css'

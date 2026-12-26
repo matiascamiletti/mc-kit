@@ -81,4 +81,74 @@ describe('GalleryFieldComponent', () => {
     expect(group.get('gallery') instanceof FormArray).toBeTrue();
     expect((group.get('gallery') as FormArray).length).toBe(1);
   });
+
+  describe('buttons of an image', () => {
+    /** The ones of MC Kit: the one that uploads images is still inside the component of PrimeNG. */
+    const buttons = (): HTMLButtonElement[] => Array.from(fixture.nativeElement.querySelectorAll('button.mc-button'));
+    const names = (): (string | null)[] => buttons().map((button) => button.getAttribute('aria-label'));
+    const icons = (): (string | undefined)[] => buttons().map((button) => button.querySelector('.pi')?.className.match(/pi-\S+/)?.[0]);
+    const urls = (): string[] => component.formArray().controls.map((row) => row.get('url')?.value);
+
+    beforeEach(() => {
+      ['one', 'two', 'three'].forEach((name, id) => component.onAddFile({ id, name, url: `https://example.com/${name}.jpg`, size: 1, mime_type: 'image/jpeg' }));
+      component.setPrimary(0);
+      fixture.detectChanges();
+    });
+
+    it('should be plain HTML, each one with its name, and not send the form that contains them', () => {
+      const ofTheOthers = ['Set as primary image', 'Remove image'];
+
+      expect(Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('p-button')).filter((button) => !button.closest('p-fileupload'))).toEqual([]);
+      expect(names()).toEqual(['Primary image', 'Remove image', ...ofTheOthers, ...ofTheOthers]);
+      expect(icons()).toEqual(['pi-star-fill', 'pi-trash', 'pi-star', 'pi-trash', 'pi-star', 'pi-trash']);
+      expect(buttons().every((button) => button.type === 'button' && button.querySelector('.pi')?.getAttribute('aria-hidden') === 'true')).toBeTrue();
+    });
+
+    it('should make its image the primary one, and show it with a full star', () => {
+      expect(icons().filter((icon) => icon?.startsWith('pi-star'))).toEqual(['pi-star-fill', 'pi-star', 'pi-star']);
+
+      buttons()[4].click();
+      fixture.detectChanges();
+
+      expect(component.formArray().controls.map((row) => component.isPrimary(row))).toEqual([false, false, true]);
+      expect(names().filter((name) => name?.includes('rimary'))).toEqual(['Set as primary image', 'Set as primary image', 'Primary image']);
+      expect(icons().filter((icon) => icon?.startsWith('pi-star'))).toEqual(['pi-star', 'pi-star', 'pi-star-fill']);
+    });
+
+    it('should remove its image', () => {
+      buttons()[3].click();
+      fixture.detectChanges();
+
+      expect(urls()).toEqual(['https://example.com/one.jpg', 'https://example.com/three.jpg']);
+      expect(buttons().length).toBe(4);
+    });
+
+    it('should keep their width when their row is too narrow, also without the Tailwind of the application', () => {
+      buttons()[0].parentElement!.style.cssText = 'display: flex; width: 10px';
+
+      expect(buttons().slice(0, 2).map((button) => getComputedStyle(button).width)).toEqual(['28px', '28px']);
+    });
+
+    it('should be small, with their look without the theme and the Tailwind of the application', () => {
+      const look = (button: HTMLButtonElement): string[] => {
+        const { backgroundColor, color, height, width } = getComputedStyle(button);
+        return [backgroundColor, color, width, height, getComputedStyle(button.querySelector('.pi')!).fontSize];
+      };
+
+      expect(buttons().slice(0, 3).map(look)).toEqual([
+        ['rgba(0, 0, 0, 0)', 'rgb(249, 115, 22)', '28px', '28px', '12px'],
+        ['rgba(0, 0, 0, 0)', 'rgb(239, 68, 68)', '28px', '28px', '12px'],
+        ['rgba(0, 0, 0, 0)', 'rgb(100, 116, 139)', '28px', '28px', '12px']
+      ]);
+    });
+
+    it('should follow the theme of the application', () => {
+      fixture.nativeElement.style.cssText = `
+        --p-button-transition-duration: 0s; --p-button-text-warn-color: rgb(1, 1, 1); --p-button-text-danger-color: rgb(2, 2, 2);
+        --p-button-text-secondary-color: rgb(3, 3, 3); --p-button-sm-icon-only-width: 30px;`;
+
+      expect(buttons().slice(0, 3).map((button) => [getComputedStyle(button).color, getComputedStyle(button).width]))
+        .toEqual([['rgb(1, 1, 1)', '30px'], ['rgb(2, 2, 2)', '30px'], ['rgb(3, 3, 3)', '30px']]);
+    });
+  });
 });

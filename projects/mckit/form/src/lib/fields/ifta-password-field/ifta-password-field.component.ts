@@ -2,7 +2,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { PasswordModule } from 'primeng/password';
-import { ButtonModule } from 'primeng/button';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
@@ -10,7 +9,7 @@ import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 
 @Component({
     selector: 'mc-ifta-password-field',
-    imports: [ReactiveFormsModule, IftaLabelModule, PasswordModule, ButtonModule],
+    imports: [ReactiveFormsModule, IftaLabelModule, PasswordModule],
     templateUrl: './ifta-password-field.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './ifta-password-field.component.css'
