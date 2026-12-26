@@ -31,14 +31,29 @@ export class StepButtonsFieldComponent extends MCFieldComponent implements OnIni
   }
 
   onClickBack() {
+    // The buttons are off while the form is sent, and a click can arrive before the page shows it.
+    if (this.isLoading()) {
+      return;
+    }
+
     this.eventObs()?.next(MCEventForm.init('step-back', this.field().config.index));
   }
 
   onClickNext() {
+    // The buttons are off while the form is sent, and a click can arrive before the page shows it.
+    if (this.isLoading()) {
+      return;
+    }
+
     this.eventObs()?.next(MCEventForm.init('step-next', this.field().config.index));
   }
 
   onClickFinal() {
+    // A second click can arrive before the page turns the button off: the form is sent only once.
+    if (this.isLoading()) {
+      return;
+    }
+
     this.isLoading.set(true);
     this.eventObs()?.next(MCEventForm.init('submit', this.group()?.value));
   }

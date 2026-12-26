@@ -100,6 +100,14 @@ describe('MCFooterWithDeleteModalForm', () => {
       expect(dialogRefMock.close).toHaveBeenCalledTimes(1);
     });
 
+    it('should send the form once when it is clicked twice before the page shows that it loads, and still let it be deleted', () => {
+      named('Submit').click();
+      named('Submit').click();
+      named('Delete').click();
+
+      expect(events.map(([key]) => key)).toEqual(['submit', 'delete']);
+    });
+
     it('should hide the icon and the ring from screen readers, and draw the ring as big as the icon', () => {
       const drawn = (): Element => named('Submit').querySelector('.pi, svg')!;
       expect([drawn().localName, drawn().getAttribute('aria-hidden')]).toEqual(['span', 'true']);

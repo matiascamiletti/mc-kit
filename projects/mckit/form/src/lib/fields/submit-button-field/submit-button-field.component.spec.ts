@@ -118,6 +118,19 @@ describe('SubmitButtonFieldComponent', () => {
       expect(state()).toEqual([false, 'pi-save']);
     });
 
+    it('should send the form once when it is clicked twice before the page shows that it loads, and again after the application answers', () => {
+      const keys: string[] = [];
+      eventObs.subscribe(({ key }) => keys.push(key));
+
+      button().click();
+      button().click();
+      expect(keys).toEqual(['save-btn']);
+
+      eventObs.next(MCEventForm.init('stop-loading'));
+      button().click();
+      expect(keys).toEqual(['save-btn', 'stop-loading', 'save-btn']);
+    });
+
     it('should hide the icon and the ring from screen readers, and draw the ring as big as the icon', () => {
       const drawn = (): Element => button().querySelector('.pi, svg')!;
       expect([drawn().localName, drawn().getAttribute('aria-hidden')]).toEqual(['span', 'true']);

@@ -154,6 +154,16 @@ describe('MCFooterModalForm', () => {
       expect(state()).toEqual([false, 'pi-send']);
     });
 
+    it('should send the form once when it is clicked twice before the page shows that it loads, and again after the application answers', () => {
+      named('Submit').click();
+      named('Submit').click();
+      expect(keys).toEqual(['submit']);
+
+      eventSubject.next(MCEventModalForm.init('stop-loading'));
+      named('Submit').click();
+      expect(keys).toEqual(['submit', 'stop-loading', 'submit']);
+    });
+
     it('should hide the icon and the ring from screen readers, and draw the ring as big as the icon', () => {
       const drawn = (): Element => named('Submit').querySelector('.pi, svg')!;
       expect([drawn().localName, drawn().getAttribute('aria-hidden')]).toEqual(['span', 'true']);

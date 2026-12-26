@@ -39,6 +39,11 @@ export class MCFooterModalForm implements OnInit, OnDestroy {
   }
 
   onClickSubmit() {
+    // A second click can arrive before the page turns the button off: the form is sent only once.
+    if (this.isLoading()) {
+      return;
+    }
+
     this.isLoading.set(true);
 
     let event = new MCEventModalForm();

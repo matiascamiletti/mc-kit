@@ -31,6 +31,11 @@ export class SubmitButtonFieldComponent extends MCFieldComponent implements OnIn
   }
 
   onClick() {
+    // A second click can arrive before the page turns the button off: the form is sent only once.
+    if (this.isLoading()) {
+      return;
+    }
+
     this.isLoading.set(true);
     this.eventObs()?.next(MCEventForm.init(this.field().key ?? 'submit', this.group()?.value));
   }

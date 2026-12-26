@@ -162,6 +162,28 @@ describe('StepButtonsFieldComponent', () => {
       });
     });
 
+    it('should send the form once, and stay in its step, when the buttons are clicked before the page shows that it loads', () => {
+      goTo(2);
+      fixture.detectChanges();
+
+      named('Confirm').click();
+      named('Confirm').click();
+      named('Back').click();
+
+      expect(events).toEqual([['submit', { stepVal: 'ok' }]]);
+    });
+
+    it('should not go to another step while it loads, also before the page turns the buttons off', () => {
+      goTo(1);
+      fixture.detectChanges();
+      component.isLoading.set(true);
+
+      named('Next').click();
+      named('Back').click();
+
+      expect(events).toEqual([]);
+    });
+
     it('should show the ring in every button, and turn them off, whenever it loads', () => {
       goTo(1);
       component.isLoading.set(true);

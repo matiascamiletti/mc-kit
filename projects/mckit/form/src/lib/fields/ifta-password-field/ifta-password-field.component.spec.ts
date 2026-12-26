@@ -48,6 +48,10 @@ describe('IftaPasswordFieldComponent', () => {
       expect([button().firstElementChild?.className, button().firstElementChild?.getAttribute('aria-hidden')]).toEqual(['mc-button-icon pi pi-sync', 'true']);
     });
 
+    it('should say what it does under the mouse', () => {
+      expect(button().title).toBe('Generate password');
+    });
+
     it('should write a new password in the field each time', () => {
       button().click();
       const first: string = control.value;
