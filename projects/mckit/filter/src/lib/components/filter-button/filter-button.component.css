@@ -1,0 +1,2 @@
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-outlined-{primary,secondary} mc-button-icon mc-button-badge mc-button-badge-wide");

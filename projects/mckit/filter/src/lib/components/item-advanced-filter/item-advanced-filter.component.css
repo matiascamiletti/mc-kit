@@ -1,0 +1,24 @@
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-text-info mc-button-text-primary mc-button-outlined-primary mc-button-icon mc-button-icon-only");
+
+.mc-filter-group {
+  background-color: #f9f9f9;
+}
+
+::ng-deep .p-multiselect-option span {
+  white-space: normal !important;
+  overflow: visible;
+  text-overflow: unset;
+  line-height: 1.2;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+::ng-deep .p-multiselect-label {
+  display: inline-block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 23ch;
+  vertical-align: middle;
+}

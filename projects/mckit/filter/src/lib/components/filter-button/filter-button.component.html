@@ -1,4 +1,9 @@
-<p-button label="Filters" [outlined]="true" icon="pi pi-filter" iconPos="left" [severity]="severity()"
-    (onClick)="panel.toggle($event)" [badge]="total()" />
+<button type="button" (click)="panel.toggle($event)" class="mc-button" [class]="'mc-button-outlined-' + severity()">
+  <span class="mc-button-icon pi pi-filter" aria-hidden="true"></span>
+  Filters
+  @if (total()) {
+  <span class="mc-button-badge" [class.mc-button-badge-wide]="total().length > 1">{{ total() }}</span>
+  }
+</button>
 <mc-filter-panel #panel [config]="config()" [storageKey]="storageKey()" (onUpdateActive)="updateTotal($event)"
     (onChange)="onChange($event)" />

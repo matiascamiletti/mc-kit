@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject, input, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 
-import { ButtonModule } from 'primeng/button';
 import { ScrollerModule } from 'primeng/scroller';
 import { ItemQuickFilterComponent } from '../item-quick-filter/item-quick-filter.component';
 import { DividerModule } from 'primeng/divider';
@@ -14,7 +13,7 @@ import { tap } from 'rxjs';
 
 @Component({
   selector: 'mc-quick-filter-panel',
-  imports: [ButtonModule, ScrollerModule, ItemQuickFilterComponent, DividerModule],
+  imports: [ScrollerModule, ItemQuickFilterComponent, DividerModule],
   templateUrl: './quick-filter-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './quick-filter-panel.component.css'

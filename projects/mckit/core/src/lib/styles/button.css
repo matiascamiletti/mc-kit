@@ -23,6 +23,22 @@
   --color-button-primary-hover: var(--p-primary-hover-color, light-dark(#059669, #6ee7b7));
   --color-button-primary-active: var(--p-primary-active-color, light-dark(#047857, #a7f3d0));
   --color-button-primary-contrast: var(--p-primary-contrast-color, light-dark(#fff, #18181b));
+  --color-button-primary-border: light-dark(var(--p-primary-200, #a7f3d0), var(--p-primary-700, #047857));
+  --color-button-primary-soft: light-dark(var(--p-primary-50, #ecfdf5), color-mix(in srgb, var(--p-primary-color, #34d399), transparent 96%));
+  --color-button-primary-soft-active: light-dark(var(--p-primary-100, #d1fae5), color-mix(in srgb, var(--p-primary-color, #34d399), transparent 84%));
+
+  --color-button-success: light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80));
+  --color-button-success-hover: light-dark(var(--p-green-600, #16a34a), var(--p-green-300, #86efac));
+  --color-button-success-active: light-dark(var(--p-green-700, #15803d), var(--p-green-200, #bbf7d0));
+  --color-button-success-contrast: light-dark(#fff, var(--p-green-950, #052e16));
+
+  --color-button-info: light-dark(var(--p-sky-500, #0ea5e9), var(--p-sky-400, #38bdf8));
+  --color-button-info-soft: light-dark(var(--p-sky-50, #f0f9ff), color-mix(in srgb, var(--p-sky-400, #38bdf8), transparent 96%));
+  --color-button-info-soft-active: light-dark(var(--p-sky-100, #e0f2fe), color-mix(in srgb, var(--p-sky-400, #38bdf8), transparent 84%));
+
+  --color-button-secondary-ring: light-dark(var(--p-surface-600, #475569), var(--p-surface-300, #d4d4d8));
+  --color-button-secondary-border: light-dark(var(--p-surface-200, #e2e8f0), var(--p-surface-700, #3f3f46));
+  --color-button-secondary-label: light-dark(var(--p-surface-500, #64748b), var(--p-surface-400, #a1a1aa));
 }
 
 /* What all the buttons have. The next classes only give it the values that change (`--mc-button-*`). */
@@ -30,8 +46,9 @@
   *:where(&) {
     @apply relative inline-flex cursor-pointer items-center justify-center overflow-hidden outline-transparent select-none;
 
-    gap: var(--p-button-gap, 0.5rem);
-    padding: var(--mc-button-padding, var(--p-button-padding-y, var(--p-form-field-padding-y, 0.375rem)) var(--p-button-padding-x, var(--p-form-field-padding-x, 0.625rem)));
+    gap: var(--mc-button-gap, var(--p-button-gap, 0.5rem));
+    padding-block: var(--mc-button-padding-y, var(--p-button-padding-y, var(--p-form-field-padding-y, 0.375rem)));
+    padding-inline: var(--mc-button-padding-x, var(--p-button-padding-x, var(--p-form-field-padding-x, 0.625rem)));
     border: 1px solid var(--mc-button-border-color, transparent);
     border-radius: var(--p-button-border-radius, var(--p-form-field-border-radius, 6px));
     background: var(--mc-button-background, transparent);
@@ -45,15 +62,15 @@
     transition-property: background, color, border-color, outline-color, box-shadow;
 
     &:enabled:hover {
-      border-color: var(--mc-button-hover-border-color, transparent);
-      background: var(--mc-button-hover-background, transparent);
-      color: var(--mc-button-hover-color);
+      border-color: var(--mc-button-hover-border-color, var(--mc-button-border-color, transparent));
+      background: var(--mc-button-hover-background, var(--mc-button-background, transparent));
+      color: var(--mc-button-hover-color, var(--mc-button-color));
     }
 
     &:enabled:active {
-      border-color: var(--mc-button-active-border-color, transparent);
-      background: var(--mc-button-active-background, transparent);
-      color: var(--mc-button-active-color);
+      border-color: var(--mc-button-active-border-color, var(--mc-button-border-color, transparent));
+      background: var(--mc-button-active-background, var(--mc-button-background, transparent));
+      color: var(--mc-button-active-color, var(--mc-button-color));
     }
 
     &:focus-visible {
@@ -69,36 +86,33 @@
   }
 }
 
-@utility mc-button-primary {
-  --mc-button-background: var(--p-button-primary-background, --theme(--color-button-primary));
-  --mc-button-border-color: var(--p-button-primary-border-color, --theme(--color-button-primary));
-  --mc-button-color: var(--p-button-primary-color, --theme(--color-button-primary-contrast));
-  --mc-button-hover-background: var(--p-button-primary-hover-background, --theme(--color-button-primary-hover));
-  --mc-button-hover-border-color: var(--p-button-primary-hover-border-color, --theme(--color-button-primary-hover));
-  --mc-button-hover-color: var(--p-button-primary-hover-color, --theme(--color-button-primary-contrast));
-  --mc-button-active-background: var(--p-button-primary-active-background, --theme(--color-button-primary-active));
-  --mc-button-active-border-color: var(--p-button-primary-active-border-color, --theme(--color-button-primary-active));
-  --mc-button-active-color: var(--p-button-primary-active-color, --theme(--color-button-primary-contrast));
-  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
-  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+@utility mc-button-lg {
+  --mc-button-padding-y: var(--p-button-lg-padding-y, var(--p-form-field-lg-padding-y, 0.5rem));
+  --mc-button-padding-x: var(--p-button-lg-padding-x, var(--p-form-field-lg-padding-x, 0.75rem));
+  --mc-button-font-size: var(--p-button-lg-font-size, var(--p-form-field-lg-font-size, 1rem));
 }
 
-/* It looks like a link. */
-@utility mc-button-link {
-  --mc-button-color: var(--p-button-link-color, --theme(--color-button-primary));
-  --mc-button-hover-color: var(--p-button-link-hover-color, var(--mc-button-color));
-  --mc-button-active-color: var(--p-button-link-active-color, var(--mc-button-color));
-  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
-  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
-
-  *:where(&):enabled:hover {
-    text-decoration: underline;
+/* The icon of a button. It is at the left of the text, also when the page goes from right to left. */
+@utility mc-button-icon {
+  *:where(&):dir(rtl) {
+    order: 1;
   }
 }
 
-@utility mc-button-lg {
-  --mc-button-padding: var(--p-button-lg-padding-y, var(--p-form-field-lg-padding-y, 0.5rem)) var(--p-button-lg-padding-x, var(--p-form-field-lg-padding-x, 0.75rem));
-  --mc-button-font-size: var(--p-button-lg-font-size, var(--p-form-field-lg-font-size, 1rem));
+/* Only an icon. The hidden character keeps the button as high as the ones with text. */
+@utility mc-button-icon-only {
+  --mc-button-gap: 0;
+  --mc-button-padding-x: 0;
+
+  *:where(&) {
+    width: var(--p-button-icon-only-width, 2.25rem);
+
+    &::after {
+      content: "\200b";
+      width: 0;
+      visibility: hidden;
+    }
+  }
 }
 
 /* A ring that turns while something is loading: `<svg class="mc-button-spinner" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" /></svg>`. */
@@ -119,5 +133,112 @@
 @keyframes mc-button-turn {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* A number at the end of the button, round when it has one digit. */
+@utility mc-button-badge {
+  *:where(&) {
+    @apply box-border flex items-center justify-center;
+
+    min-width: var(--p-button-badge-size, 1rem);
+    padding: var(--mc-button-badge-padding, 0);
+    border-radius: var(--mc-button-badge-radius, 50%);
+    background: var(--p-badge-secondary-background, light-dark(var(--p-surface-100, #f1f5f9), var(--p-surface-800, #27272a)));
+    color: var(--p-badge-secondary-color, light-dark(var(--p-surface-600, #475569), var(--p-surface-300, #d4d4d8)));
+    font-size: var(--p-badge-font-size, 0.625rem);
+    font-weight: var(--p-badge-font-weight, 700);
+    line-height: var(--p-button-badge-size, 1rem);
+  }
+}
+
+/* The same number with more digits. */
+@utility mc-button-badge-wide {
+  --mc-button-badge-padding: var(--p-badge-padding, 0 0.375rem);
+  --mc-button-badge-radius: var(--p-badge-border-radius, var(--p-border-radius-md, 6px));
+}
+
+@utility mc-button-primary {
+  --mc-button-background: var(--p-button-primary-background, --theme(--color-button-primary));
+  --mc-button-border-color: var(--p-button-primary-border-color, --theme(--color-button-primary));
+  --mc-button-color: var(--p-button-primary-color, --theme(--color-button-primary-contrast));
+  --mc-button-hover-background: var(--p-button-primary-hover-background, --theme(--color-button-primary-hover));
+  --mc-button-hover-border-color: var(--p-button-primary-hover-border-color, --theme(--color-button-primary-hover));
+  --mc-button-hover-color: var(--p-button-primary-hover-color, --theme(--color-button-primary-contrast));
+  --mc-button-active-background: var(--p-button-primary-active-background, --theme(--color-button-primary-active));
+  --mc-button-active-border-color: var(--p-button-primary-active-border-color, --theme(--color-button-primary-active));
+  --mc-button-active-color: var(--p-button-primary-active-color, --theme(--color-button-primary-contrast));
+  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
+  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+@utility mc-button-success {
+  --mc-button-background: var(--p-button-success-background, --theme(--color-button-success));
+  --mc-button-border-color: var(--p-button-success-border-color, --theme(--color-button-success));
+  --mc-button-color: var(--p-button-success-color, --theme(--color-button-success-contrast));
+  --mc-button-hover-background: var(--p-button-success-hover-background, --theme(--color-button-success-hover));
+  --mc-button-hover-border-color: var(--p-button-success-hover-border-color, --theme(--color-button-success-hover));
+  --mc-button-hover-color: var(--p-button-success-hover-color, --theme(--color-button-success-contrast));
+  --mc-button-active-background: var(--p-button-success-active-background, --theme(--color-button-success-active));
+  --mc-button-active-border-color: var(--p-button-success-active-border-color, --theme(--color-button-success-active));
+  --mc-button-active-color: var(--p-button-success-active-color, --theme(--color-button-success-contrast));
+  --mc-button-ring-color: var(--p-button-success-focus-ring-color, --theme(--color-button-success));
+  --mc-button-ring-shadow: var(--p-button-success-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+/* Only with a border. */
+@utility mc-button-outlined-primary {
+  --mc-button-border-color: var(--p-button-outlined-primary-border-color, --theme(--color-button-primary-border));
+  --mc-button-color: var(--p-button-outlined-primary-color, --theme(--color-button-primary));
+  --mc-button-hover-background: var(--p-button-outlined-primary-hover-background, --theme(--color-button-primary-soft));
+  --mc-button-active-background: var(--p-button-outlined-primary-active-background, --theme(--color-button-primary-soft-active));
+  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
+  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+@utility mc-button-outlined-secondary {
+  --mc-button-border-color: var(--p-button-outlined-secondary-border-color, --theme(--color-button-secondary-border));
+  --mc-button-color: var(--p-button-outlined-secondary-color, --theme(--color-button-secondary-label));
+  --mc-button-hover-background: var(--p-button-outlined-secondary-hover-background, light-dark(var(--p-surface-50, #f8fafc), rgb(255 255 255 / 4%)));
+  --mc-button-active-background: var(--p-button-outlined-secondary-active-background, light-dark(var(--p-surface-100, #f1f5f9), rgb(255 255 255 / 16%)));
+  --mc-button-ring-color: var(--p-button-secondary-focus-ring-color, --theme(--color-button-secondary-ring));
+  --mc-button-ring-shadow: var(--p-button-secondary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+/* Only the text. */
+@utility mc-button-text-primary {
+  --mc-button-color: var(--p-button-text-primary-color, --theme(--color-button-primary));
+  --mc-button-hover-background: var(--p-button-text-primary-hover-background, --theme(--color-button-primary-soft));
+  --mc-button-active-background: var(--p-button-text-primary-active-background, --theme(--color-button-primary-soft-active));
+  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
+  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+@utility mc-button-text-secondary {
+  --mc-button-color: var(--p-button-text-secondary-color, --theme(--color-button-secondary-label));
+  --mc-button-hover-background: var(--p-button-text-secondary-hover-background, light-dark(var(--p-surface-50, #f8fafc), var(--p-surface-800, #27272a)));
+  --mc-button-active-background: var(--p-button-text-secondary-active-background, light-dark(var(--p-surface-100, #f1f5f9), var(--p-surface-700, #3f3f46)));
+  --mc-button-ring-color: var(--p-button-secondary-focus-ring-color, --theme(--color-button-secondary-ring));
+  --mc-button-ring-shadow: var(--p-button-secondary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+@utility mc-button-text-info {
+  --mc-button-color: var(--p-button-text-info-color, --theme(--color-button-info));
+  --mc-button-hover-background: var(--p-button-text-info-hover-background, --theme(--color-button-info-soft));
+  --mc-button-active-background: var(--p-button-text-info-active-background, --theme(--color-button-info-soft-active));
+  --mc-button-ring-color: var(--p-button-info-focus-ring-color, --theme(--color-button-info));
+  --mc-button-ring-shadow: var(--p-button-info-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+/* It looks like a link. */
+@utility mc-button-link {
+  --mc-button-color: var(--p-button-link-color, --theme(--color-button-primary));
+  --mc-button-hover-color: var(--p-button-link-hover-color);
+  --mc-button-active-color: var(--p-button-link-active-color);
+  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
+  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+
+  *:where(&):enabled:hover {
+    text-decoration: underline;
   }
 }
