@@ -1,0 +1,123 @@
+/*
+ * The buttons of the libraries, as plain HTML: `<button type="button" class="mc-button mc-button-primary">`.
+ *
+ * Each component that has one imports this file in its stylesheet and says which of these classes its template uses:
+ *
+ *   @import "../../../../../core/src/lib/styles/button.css";
+ *   @source inline("mc-button mc-button-primary");
+ *
+ * Only those are compiled, along with the package, and they only reach that component, so applications have nothing to
+ * configure. The rest of the classes of the template, like `w-full`, come from the Tailwind of the application. The
+ * library needs the same `.postcssrc.json` as `core`: without it, its tests pass but its build leaves these styles out.
+ * A change here reaches the applications when each library that imports this file is published again.
+ *
+ * `*:where(&)` keeps a rule as strong as one class. Without it, the encapsulation of Angular makes the rule stronger, and
+ * the CSS that an application has for these buttons, like `.login button`, stops working.
+ */
+@import "tailwindcss/theme" theme(inline reference);
+@import "tailwindcss/utilities" source(none);
+
+/* Here and below, each value is the one of the theme of the application (`--p-*`) or a default one. */
+@theme inline reference {
+  --color-button-primary: var(--p-primary-color, light-dark(#10b981, #34d399));
+  --color-button-primary-hover: var(--p-primary-hover-color, light-dark(#059669, #6ee7b7));
+  --color-button-primary-active: var(--p-primary-active-color, light-dark(#047857, #a7f3d0));
+  --color-button-primary-contrast: var(--p-primary-contrast-color, light-dark(#fff, #18181b));
+}
+
+/* What all the buttons have. The next classes only give it the values that change (`--mc-button-*`). */
+@utility mc-button {
+  *:where(&) {
+    @apply relative inline-flex cursor-pointer items-center justify-center overflow-hidden outline-transparent select-none;
+
+    gap: var(--p-button-gap, 0.5rem);
+    padding: var(--mc-button-padding, var(--p-button-padding-y, var(--p-form-field-padding-y, 0.375rem)) var(--p-button-padding-x, var(--p-form-field-padding-x, 0.625rem)));
+    border: 1px solid var(--mc-button-border-color, transparent);
+    border-radius: var(--p-button-border-radius, var(--p-form-field-border-radius, 6px));
+    background: var(--mc-button-background, transparent);
+    color: var(--mc-button-color);
+    font-family: inherit;
+    font-feature-settings: inherit;
+    font-size: var(--mc-button-font-size, var(--p-button-font-size, var(--p-form-field-font-size, 0.875rem)));
+    font-weight: var(--p-button-label-font-weight, 500);
+    line-height: var(--p-typography-line-height, 1.5);
+    transition: var(--p-button-transition-duration, var(--p-form-field-transition-duration, 0.2s)) ease;
+    transition-property: background, color, border-color, outline-color, box-shadow;
+
+    &:enabled:hover {
+      border-color: var(--mc-button-hover-border-color, transparent);
+      background: var(--mc-button-hover-background, transparent);
+      color: var(--mc-button-hover-color);
+    }
+
+    &:enabled:active {
+      border-color: var(--mc-button-active-border-color, transparent);
+      background: var(--mc-button-active-background, transparent);
+      color: var(--mc-button-active-color);
+    }
+
+    &:focus-visible {
+      outline: var(--p-button-focus-ring-width, var(--p-focus-ring-width, 1px)) var(--p-button-focus-ring-style, var(--p-focus-ring-style, solid)) var(--mc-button-ring-color);
+      outline-offset: var(--p-button-focus-ring-offset, var(--p-focus-ring-offset, 2px));
+      box-shadow: var(--mc-button-ring-shadow);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: var(--p-disabled-opacity, 0.6);
+    }
+  }
+}
+
+@utility mc-button-primary {
+  --mc-button-background: var(--p-button-primary-background, --theme(--color-button-primary));
+  --mc-button-border-color: var(--p-button-primary-border-color, --theme(--color-button-primary));
+  --mc-button-color: var(--p-button-primary-color, --theme(--color-button-primary-contrast));
+  --mc-button-hover-background: var(--p-button-primary-hover-background, --theme(--color-button-primary-hover));
+  --mc-button-hover-border-color: var(--p-button-primary-hover-border-color, --theme(--color-button-primary-hover));
+  --mc-button-hover-color: var(--p-button-primary-hover-color, --theme(--color-button-primary-contrast));
+  --mc-button-active-background: var(--p-button-primary-active-background, --theme(--color-button-primary-active));
+  --mc-button-active-border-color: var(--p-button-primary-active-border-color, --theme(--color-button-primary-active));
+  --mc-button-active-color: var(--p-button-primary-active-color, --theme(--color-button-primary-contrast));
+  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
+  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+/* It looks like a link. */
+@utility mc-button-link {
+  --mc-button-color: var(--p-button-link-color, --theme(--color-button-primary));
+  --mc-button-hover-color: var(--p-button-link-hover-color, var(--mc-button-color));
+  --mc-button-active-color: var(--p-button-link-active-color, var(--mc-button-color));
+  --mc-button-ring-color: var(--p-button-primary-focus-ring-color, --theme(--color-button-primary));
+  --mc-button-ring-shadow: var(--p-button-primary-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+
+  *:where(&):enabled:hover {
+    text-decoration: underline;
+  }
+}
+
+@utility mc-button-lg {
+  --mc-button-padding: var(--p-button-lg-padding-y, var(--p-form-field-lg-padding-y, 0.5rem)) var(--p-button-lg-padding-x, var(--p-form-field-lg-padding-x, 0.75rem));
+  --mc-button-font-size: var(--p-button-lg-font-size, var(--p-form-field-lg-font-size, 1rem));
+}
+
+/* A ring that turns while something is loading: `<svg class="mc-button-spinner" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" /></svg>`. */
+@utility mc-button-spinner {
+  *:where(&) {
+    @apply shrink-0 fill-none stroke-current;
+
+    width: var(--p-icon-size, 0.875rem);
+    height: var(--p-icon-size, 0.875rem);
+    animation: mc-button-turn 2s linear infinite;
+    /* The circle is about 52 long, and an eighth of it is left open. */
+    stroke-dasharray: 45 52;
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+}
+
+@keyframes mc-button-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

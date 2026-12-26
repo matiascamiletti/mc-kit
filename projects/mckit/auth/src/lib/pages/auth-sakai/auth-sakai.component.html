@@ -19,7 +19,7 @@
                     <label for="password1" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">Password</label>
                     @if (config().resetPassword != undefined) {
                       <div class="more-actions">
-                        <p-button [label]="config().resetPassword ?? 'Reset Password'" [link]="true" (onClick)="onAction('forgot-password')" styleClass="button-forgot-password" />
+                        <button type="button" (click)="onAction('forgot-password')" class="button-forgot-password mc-button mc-button-link">{{ config().resetPassword ?? 'Reset Password' }}</button>
                       </div>
                     }
                   </div>
@@ -38,7 +38,12 @@
                     <p-message [severity]="message.severity ?? 'info'" [ngClass]="{ 'mt-4': !first }">{{ message.text }}</p-message>
                   }
 
-                  <p-button pRipple [label]="config().submitButton ?? 'Log in'" [loading]="isSending()" size="large" [style]="{ width: '100%' }" (click)="onClickSubmit()" [disabled]="group.invalid || isSending()" />
+                  <button type="button" (click)="onClickSubmit()" [disabled]="group.invalid || isSending()" class="mc-button mc-button-primary mc-button-lg" style="width: 100%">
+                    @if (isSending()) {
+                      <svg class="mc-button-spinner" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" /></svg>
+                    }
+                    {{ config().submitButton ?? 'Log in' }}
+                  </button>
 
                 </div>
               </form>

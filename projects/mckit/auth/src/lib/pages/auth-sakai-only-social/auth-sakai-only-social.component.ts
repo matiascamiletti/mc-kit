@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { CheckboxModule } from 'primeng/checkbox';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -15,7 +14,7 @@ import { MCAuthSakaiConfig } from '../auth-sakai/auth-sakai.component';
 
 @Component({
     selector: 'mc-auth-sakai-social',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonModule, CardModule, IconFieldModule, InputIconModule, InputTextModule, PasswordModule, CheckboxModule, MessageModule],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, CardModule, IconFieldModule, InputIconModule, InputTextModule, PasswordModule, CheckboxModule, MessageModule],
 
     templateUrl: './auth-sakai-only-social.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

@@ -17,7 +17,7 @@
 
       @if (config().resetPasswordLink != undefined) {
         <div class="more-actions">
-          <p-button [routerLink]="config().resetPasswordLink" [label]="config().resetPassword ?? 'Reset Password'" [link]="true" />
+          <button type="button" [routerLink]="config().resetPasswordLink" class="mc-button mc-button-link">{{ config().resetPassword ?? 'Reset Password' }}</button>
         </div>
       }
 
@@ -28,12 +28,17 @@
 
     <ng-template #footer>
       <div class="mt-1 w-full">
-        <p-button [label]="config().submitButton ?? 'Log in'" [loading]="isSending()" (click)="onClickSubmit()" [disabled]="group.invalid || isSending()" styleClass="w-full" />
+        <button type="button" (click)="onClickSubmit()" [disabled]="group.invalid || isSending()" class="mc-button mc-button-primary w-full">
+          @if (isSending()) {
+            <svg class="mc-button-spinner" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" /></svg>
+          }
+          {{ config().submitButton ?? 'Log in' }}
+        </button>
       </div>
 
       @if (config().registerLink != undefined) {
         <div class="more-actions-footer mt-3">
-          <p-button [routerLink]="config().registerLink" [label]="config().register ?? 'Don’t have an account? Register'" [link]="true" />
+          <button type="button" [routerLink]="config().registerLink" class="mc-button mc-button-link">{{ config().register ?? 'Don’t have an account? Register' }}</button>
         </div>
       }
     </ng-template>
