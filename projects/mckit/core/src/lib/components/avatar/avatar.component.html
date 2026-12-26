@@ -1,5 +1,10 @@
-@if (component.config.image != undefined ) {
-
-} @else {
-  <p-avatar label="{{component.config.label}}" class="{{component.config.class}}" [size]="component.config.size" [shape]="component.config.shape" />
+@if (component.config.image == undefined) {
+  @let size = component.config.size;
+  @let sizeClass = size === 'xlarge' ? 'size-avatar-xl text-avatar-xl' : size === 'large' ? 'size-avatar-lg text-avatar-lg' : 'size-avatar text-avatar';
+  @let shapeClass = component.config.shape === 'circle' ? 'rounded-avatar-circle' : 'rounded-avatar';
+  <div class="inline-flex items-center justify-center bg-avatar font-avatar text-avatar-text {{ sizeClass }} {{ shapeClass }} {{ component.config.class }}">
+    @if (component.config.label) {
+      <span>{{ component.config.label }}</span>
+    }
+  </div>
 }
