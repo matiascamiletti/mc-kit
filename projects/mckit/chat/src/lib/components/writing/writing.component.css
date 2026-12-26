@@ -1,0 +1,7 @@
+/*
+ * The shared styles of the buttons, compiled here along with the package, so the button that sends the message looks
+ * right in every application. `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the
+ * application: the button keeps its width when the field leaves no room.
+ */
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-primary mc-button-icon-only mc-button-round mc-button-icon shrink-0");

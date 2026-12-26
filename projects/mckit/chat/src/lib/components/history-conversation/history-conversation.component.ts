@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, contentChild, inject, input, output, signal, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { AvatarComponent } from '@mckit/core';
-import { ButtonModule } from 'primeng/button';
 import { MCConversation } from '../../entities/conversation';
 import { MCChatService } from '../../services/chat.service';
 import { MCEventChatType } from '../../entities/event';
@@ -12,8 +11,7 @@ import { MCHistoryEmptyDirective } from '../../directives/history-empty.directiv
   selector: 'mc-history-conversation',
   imports: [
     CommonModule,
-    AvatarComponent,
-    ButtonModule
+    AvatarComponent
   ],
   templateUrl: './history-conversation.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,

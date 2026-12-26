@@ -1,3 +1,12 @@
+/*
+ * The shared styles of the buttons, compiled here along with the package, so the button of a new chat looks right in
+ * every application. `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the application:
+ * the button keeps its width when the title leaves no room. The classes that lay out the list come from the Tailwind
+ * of the application, as always.
+ */
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-text-primary mc-button-icon-only mc-button-round mc-button-icon shrink-0");
+
 :host {
     display: flex;
     flex-direction: column;
