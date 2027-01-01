@@ -16,7 +16,7 @@ import {
   NavigationEnd,
   ActivatedRoute,
 } from '@angular/router';
-import { PrintServiceComponent } from '@mckit/core';
+import { MCTooltipDirective, PrintServiceComponent } from '@mckit/core';
 import {
   ID_FOOTER_MC_COMPONENT,
   ID_SIDEBAR_MC_COMPONENT,
@@ -26,7 +26,6 @@ import {
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { BadgeModule } from 'primeng/badge';
-import { TooltipModule } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
 import { filter } from 'rxjs/operators';
 
@@ -46,7 +45,7 @@ export interface MCLayoutAIMessage {
     ButtonModule,
     InputTextModule,
     BadgeModule,
-    TooltipModule,
+    MCTooltipDirective,
     FormsModule
 ],
   templateUrl: './layout-ai.component.html',
