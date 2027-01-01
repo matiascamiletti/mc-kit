@@ -48,6 +48,15 @@ describe('MCSimplePage', () => {
     expect(fixture.nativeElement.querySelector('.subtitle-mc-simple-page')?.textContent).toBe('Simple Page Subtitle');
   });
 
+  it('should show its heading and its content in the card of MC Kit', () => {
+    const page = TestBed.createComponent(PageWithTwoBreadcrumbs);
+    page.detectChanges();
+    const el: HTMLElement = page.nativeElement;
+
+    expect(el.querySelector('p-card')).toBeNull();
+    expect(el.querySelectorAll('.mc-card .mc-card-content mc-breadcrumb').length).toBe(2);
+  });
+
   describe('space around the breadcrumb', () => {
     /** The one of the page and then the one of its content. */
     const paddings = (): string[] => {

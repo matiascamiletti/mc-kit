@@ -1,0 +1,35 @@
+/*
+ * The Tailwind classes of the template are compiled here, along with the package, and only reach the card, so
+ * applications have nothing to configure.
+ */
+@import "tailwindcss/theme" theme(inline reference);
+@import "tailwindcss/utilities" source(none);
+@source "./card.component.html";
+
+/* Here and below, each value is the one of the theme of the application (`--p-*`) or a default one. */
+:host {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--p-card-border-radius, var(--p-border-radius-xl, 12px));
+  background: var(--p-card-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  box-shadow: var(--p-card-shadow, 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%));
+  color: var(--p-card-color, var(--p-content-color, light-dark(#334155, #fff)));
+  font-family: var(--p-typography-font-family, inherit);
+  line-height: var(--p-typography-line-height, 1.5);
+}
+
+@utility card-body {
+  gap: var(--p-card-body-gap, 0.5rem);
+  padding: var(--p-card-body-padding, 1.125rem);
+}
+
+@utility card-title {
+  font-size: var(--p-card-title-font-size, 1.125rem);
+  font-weight: var(--p-card-title-font-weight, 500);
+}
+
+@utility card-subtitle {
+  color: var(--p-card-subtitle-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  font-size: var(--p-card-subtitle-font-size, 1rem);
+  font-weight: var(--p-card-subtitle-font-weight, var(--p-typography-font-weight, 400));
+}

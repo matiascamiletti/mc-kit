@@ -1,0 +1,9 @@
+<div class="mc-card-body card-body flex flex-col">
+  @if (header()) {
+    <div class="mc-card-title card-title">{{ header() }}</div>
+  }
+  @if (subheader()) {
+    <div class="mc-card-subtitle card-subtitle">{{ subheader() }}</div>
+  }
+  <div class="mc-card-content"><ng-content /></div>
+</div>

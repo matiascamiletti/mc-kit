@@ -92,6 +92,11 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your preset customizes the `image` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these images are not in that layer, so your CSS has to be stronger.
   - Only if you use the `translation` option of PrimeNG: it no longer reaches the names that screen readers say for the buttons of the image, which are in English.
+- **Done:** the card is now the `<mc-card>` component of `@mckit/core`, and any application can use it. `@mckit/auth` (`<mc-auth-basic>`) and `@mckit/layout` (`<mc-simple-page>` and `<mc-mini-resume-card>`) use it instead of `p-card`. It works and looks the same, so no changes are needed when updating. Update `@mckit/core` together with `@mckit/auth` and `@mckit/layout`.
+  - To use it on your own, add `MCCardComponent` to the `imports` of your component and write `<mc-card header="Title" subheader="Subtitle">Content</mc-card>`. The title and the subtitle are optional. It does not have the templates of `p-card`, such as `#header` or `#footer`: write that content inside the card.
+  - Only if your CSS changes the look of these cards: CSS for `p-card` or `.p-card` no longer reaches them. Use `.mc-card`, `.mc-card-body`, `.mc-card-title`, `.mc-card-subtitle` and `.mc-card-content` instead, for example `.my-login .mc-card { border-radius: 0; }`, or the variables of the theme, for example `mc-simple-page { --p-card-body-padding: 2rem; }`. `<mc-auth-basic>` still has its own padding: to change it there, write `.my-login .mc-card { --p-card-body-padding: 20px; }`.
+  - Only if your preset customizes the `card` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: these cards are not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -103,7 +108,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, the `mcTooltip` directive, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, the `mcTooltip` directive, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |

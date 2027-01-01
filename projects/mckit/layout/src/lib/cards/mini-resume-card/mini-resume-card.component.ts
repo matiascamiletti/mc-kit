@@ -1,9 +1,9 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { CardModule } from 'primeng/card';
+import { MCCardComponent } from '@mckit/core';
 
 @Component({
     selector: 'mc-mini-resume-card',
-    imports: [CardModule],
+    imports: [MCCardComponent],
     templateUrl: './mini-resume-card.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './mini-resume-card.component.scss'
