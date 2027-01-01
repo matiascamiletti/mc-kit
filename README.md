@@ -73,6 +73,12 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
 - **Done:** the top bar of `<mc-basic-layout>`, of `@mckit/layout`, is now plain HTML. It works and looks the same, so no changes are needed when updating.
   - Only if your CSS changes the look of this bar: CSS for `p-toolbar` or `.p-toolbar` no longer reaches it. Use `.mc-topbar` instead, or the variables of the theme, for example `mc-basic-layout { --p-toolbar-gap: 1rem; }`. The sections keep their classes: `.p-toolbar-group-start`, `.p-toolbar-group-center` and `.p-toolbar-group-end`.
   - Only if your preset customizes the `toolbar` component: declare the variables you need in your CSS, as explained above.
+- **Done:** the panel that `<mc-filter-button>`, of `@mckit/filter`, opens next to the button is now the `<mc-popover>` component of `@mckit/core`, and any application can use it. It works and looks the same, so no changes are needed when updating, with two small improvements: when it goes above the button it no longer covers it, and when it closes, the focus of the keyboard goes back to the button.
+  - `@mckit/filter` now needs `@mckit/core`: if your application does not have it, add it, and update both together.
+  - Only if you use the `overlayPanel` of `MCFilterPanelComponent`: it is now an `MCPopoverComponent`, which has `toggle(event)` and `hide()`, but not the other options of `p-popover`.
+  - Only if your CSS changes the look of this panel: CSS for `.p-popover` no longer reaches it. Use `.mc-popover` and `.mc-popover-arrow` instead, or the variables of the theme, for example `:root { --p-popover-border-radius: 0; }`.
+  - Only if your preset customizes the `popover` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this panel is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -84,7 +90,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, the `mcTooltip` directive, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, the `mcTooltip` directive, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |

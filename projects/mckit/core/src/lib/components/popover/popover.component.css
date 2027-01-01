@@ -1,0 +1,83 @@
+/*
+ * The Tailwind classes of the template are compiled here, along with the package, and only reach the popover, so
+ * applications have nothing to configure.
+ *
+ * Classes with brackets, like `w-[10px]`, do not work: Angular breaks them when it limits the styles to the component.
+ */
+@import "tailwindcss/theme" theme(inline reference);
+@import "tailwindcss/utilities" source(none);
+@source "./popover.component.html";
+
+@theme inline reference {
+  --leading-normal: var(--p-typography-line-height, 1.5);
+}
+
+/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+@utility popover-box {
+  --mc-popover-background: var(--p-popover-background, var(--p-overlay-popover-background, light-dark(var(--p-surface-0, #fff), var(--p-surface-900, #18181b))));
+  --mc-popover-border-color: var(--p-popover-border-color, var(--p-overlay-popover-border-color, light-dark(var(--p-surface-200, #e2e8f0), var(--p-surface-700, #3f3f46))));
+  --mc-popover-gutter: var(--p-popover-gutter, 10px);
+
+  margin-block: var(--mc-popover-gutter);
+  padding: var(--p-popover-content-padding, var(--p-overlay-popover-padding, 0.625rem));
+  border: 1px solid var(--mc-popover-border-color);
+  border-radius: var(--p-popover-border-radius, var(--p-overlay-popover-border-radius, 6px));
+  background: var(--mc-popover-background);
+  box-shadow: var(--p-popover-shadow, var(--p-overlay-popover-shadow, 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)));
+  color: var(--p-popover-color, var(--p-overlay-popover-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff))));
+}
+
+/* Two triangles, one with the color of the border and another with the one of the background, which covers its base. */
+@utility popover-arrow {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: min(var(--mc-popover-arrow-left, 0px) + var(--p-popover-arrow-offset, 1.125rem), 100% - var(--p-popover-arrow-offset, 1.125rem));
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(-1 * var(--mc-popover-arrow-size));
+    border: var(--mc-popover-arrow-size) solid transparent;
+    border-bottom-color: var(--mc-popover-arrow-color);
+  }
+
+  &::before {
+    --mc-popover-arrow-size: var(--mc-popover-gutter);
+    --mc-popover-arrow-color: var(--mc-popover-border-color);
+  }
+
+  &::after {
+    --mc-popover-arrow-size: calc(var(--mc-popover-gutter) - 2px);
+    --mc-popover-arrow-color: var(--mc-popover-background);
+  }
+
+  [data-bottom] > & {
+    display: block;
+  }
+
+  [data-top] > & {
+    display: block;
+    top: 100%;
+    bottom: auto;
+    rotate: 180deg;
+  }
+}
+
+/* Where it comes from, and where it goes. */
+@utility popover-away {
+  scale: 0.93;
+  opacity: 0;
+}
+
+@utility popover-transition {
+  transition: scale 300ms cubic-bezier(0.19, 1, 0.22, 1), opacity 300ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* The page is laid out as if this element was not there. */
+:host {
+  display: contents;
+}

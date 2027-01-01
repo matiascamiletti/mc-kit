@@ -1,17 +1,11 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { MCTooltipPosition } from '../../entities/tooltip-position';
+import { onMovedInPage } from '../../helpers/page-position.helper';
 import { tooltipPlacement } from '../../helpers/tooltip-placement.helper';
 import { zIndexAbove } from '../../helpers/z-index.helper';
 
 const MIN_Z_INDEX = 1102;
 const SIDES: readonly MCTooltipPosition[] = ['right', 'left', 'top', 'bottom'];
-
-/** Where the element is in the page. It does not change when the page is scrolled, unless the element is fixed. */
-function positionInPage(element: Element): { readonly left: number; readonly top: number } {
-  const { left, top } = element.getBoundingClientRect();
-  const { scrollLeft, scrollTop } = element.ownerDocument.documentElement;
-  return { left: left + scrollLeft, top: top + scrollTop };
-}
 
 /**
  * The tooltip of an element, shown by `MCTooltipDirective`. It is filled in by hand, without bindings, so moving the
@@ -68,15 +62,10 @@ export class MCTooltipComponent {
   /** The tooltip belongs to the page, so it goes away when a scroll moves its host to another place of the page. */
   private hideWithPage(host: HTMLElement, signal: AbortSignal): void {
     const document = host.ownerDocument;
-    const { left, top } = positionInPage(host);
     document.addEventListener('keydown', event => {
       if (event.code === 'Escape') this.hide();
     }, { signal });
-    document.addEventListener('scroll', () => {
-      const now = positionInPage(host);
-      // Less than a pixel is just rounding.
-      if (Math.hypot(now.left - left, now.top - top) > 1) this.hide();
-    }, { signal, capture: true });
+    onMovedInPage(host, () => this.hide(), signal);
     document.defaultView?.addEventListener('resize', () => this.hide(), { signal });
   }
 }

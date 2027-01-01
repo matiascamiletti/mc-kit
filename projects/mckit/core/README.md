@@ -9,6 +9,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [2. Add Styles](#2-add-styles)
 - [Components](#components)
   - [Loaded Object](#loaded-object)
+  - [Popover](#popover)
   - [Toast](#toast)
   - [Tooltip](#tooltip)
 
@@ -129,6 +130,33 @@ onLoaded(item: any) {
 
 </mc-loaded-object>
 ```
+
+### Popover
+
+Panel flotante que se abre al lado de un elemento, por ejemplo un botón. Va debajo del elemento o, si no hay lugar, arriba. Se cierra con Escape, con un click afuera, al cambiar el tamaño de la ventana y cuando un scroll lo separa del elemento.
+
+#### - Import component
+
+```ts
+imports: [MCPopoverComponent],
+```
+
+#### - HTML
+
+```html
+<button type="button" (click)="popover.toggle($event)">Options</button>
+
+<mc-popover #popover ariaLabel="Options">
+  <p>Content</p>
+  <button type="button" (click)="popover.hide()">Close</button>
+</mc-popover>
+```
+
+- `ariaLabel`: nombre del panel para los lectores de pantalla.
+- `toggle(event)`: abre el panel al lado del elemento del evento, o lo cierra si ya está ahí.
+- `hide()`: lo cierra.
+
+Las listas que el contenido abre en el `body`, como las de un select, son parte del panel: un click en ellas no lo cierra.
 
 ### Toast
 

@@ -1,0 +1,7 @@
+@if (target()) {
+  <div #panel role="dialog" [attr.aria-label]="ariaLabel()" animate.leave="popover-away pointer-events-none"
+    class="mc-popover popover-box absolute top-0 left-0 box-border w-max origin-center data-bottom:origin-top data-top:origin-bottom leading-normal motion-safe:popover-transition motion-safe:starting:popover-away">
+    <span class="mc-popover-arrow popover-arrow" aria-hidden="true"></span>
+    <ng-content />
+  </div>
+}
