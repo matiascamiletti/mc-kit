@@ -13,16 +13,19 @@
         [appendTo]="'body'" 
         [fluid]="true"
         class="w-full mc-avatar-multiselect" 
+        [pt]="multiSelectPt()"
         [loading]="isLoading()">
 
         <!-- Selected Items: Overlapping circular avatar stack (+ remainder count badge) -->
         <ng-template #selecteditems let-selected>
             @if (selected && selected.length > 0) {
-                <div class="mc-avatar-stack">
+                <div class="mc-avatar-stack" [id]="selectedId()">
                     @for (user of getVisibleUsers(selected); track $index; let i = $index) {
                         <div class="mc-avatar-item" 
                              [style.zIndex]="i + 1"
-                             [pTooltip]="getUserLabel(user)" 
+                             role="img"
+                             [attr.aria-label]="getUserLabel(user)"
+                             [mcTooltip]="getUserLabel(user)"
                              tooltipPosition="top">
                             @if (getUserImage(user); as imgUrl) {
                                 @if (!hasImgError(imgUrl)) {
@@ -46,7 +49,9 @@
                     @if (getRemainingCount(selected) > 0) {
                         <div class="mc-avatar-item mc-avatar-badge" 
                              [style.zIndex]="getVisibleUsers(selected).length + 1"
-                             [pTooltip]="getRemainingUsersTooltip(selected)" 
+                             role="img"
+                             [attr.aria-label]="getRemainingUsersTooltip(selected)"
+                             [mcTooltip]="getRemainingUsersTooltip(selected)"
                              tooltipPosition="top">
                             +{{ getRemainingCount(selected) }}
                         </div>
