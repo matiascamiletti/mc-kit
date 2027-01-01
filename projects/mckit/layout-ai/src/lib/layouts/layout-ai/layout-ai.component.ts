@@ -23,9 +23,7 @@ import {
   ID_TOPBAR_MC_COMPONENT,
   MCSidebarService,
 } from '@mckit/layout-core';
-import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { BadgeModule } from 'primeng/badge';
 import { FormsModule } from '@angular/forms';
 import { filter } from 'rxjs/operators';
 
@@ -42,9 +40,7 @@ export interface MCLayoutAIMessage {
   imports: [
     RouterModule,
     PrintServiceComponent,
-    ButtonModule,
     InputTextModule,
-    BadgeModule,
     MCTooltipDirective,
     FormsModule
 ],

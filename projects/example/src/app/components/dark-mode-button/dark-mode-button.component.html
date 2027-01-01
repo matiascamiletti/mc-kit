@@ -1,1 +1,2 @@
-<p-button mcDarkModeClick [darkClassName]="darkModeClass" [icon]="isDarkModeActive() ? 'pi pi-moon' : 'pi pi-sun'" [rounded]="true" [outlined]="true" class="mr-3" (onClick)="verifyIsDarkModeActive()" />
+<button type="button" mcDarkModeClick [darkClassName]="darkModeClass" (click)="verifyIsDarkModeActive()" aria-label="Toggle dark mode"
+  class="mc-button mc-button-outlined-primary mc-button-icon-only mc-button-round mr-3"><span class="mc-button-icon pi" [class]="isDarkModeActive() ? 'pi-moon' : 'pi-sun'" aria-hidden="true"></span></button>
