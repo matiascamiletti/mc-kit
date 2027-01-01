@@ -1,7 +1,6 @@
 import { Component, DestroyRef, inject, input, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { ItemQuickFilterComponent } from '../item-quick-filter/item-quick-filter.component';
-import { DividerModule } from 'primeng/divider';
 import { MCItemFilter } from '../../entities/item-filter';
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCResultFilter } from '../../entities/result';
@@ -12,7 +11,7 @@ import { tap } from 'rxjs';
 
 @Component({
   selector: 'mc-quick-filter-panel',
-  imports: [ItemQuickFilterComponent, DividerModule],
+  imports: [ItemQuickFilterComponent],
   templateUrl: './quick-filter-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './quick-filter-panel.component.css'

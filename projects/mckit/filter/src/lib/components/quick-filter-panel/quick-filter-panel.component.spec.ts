@@ -72,6 +72,16 @@ describe('QuickFilterPanelComponent', () => {
     expect(navService.getTypePanel()).toBe(MCFilterTypePanel.ADVANCED);
   });
 
+  it('should have a line above the button of the advanced filters, as plain HTML', () => {
+    const divider: HTMLElement = fixture.nativeElement.querySelector('.mc-divider');
+    const { borderTopColor, borderTopStyle, borderTopWidth } = getComputedStyle(divider, '::before');
+
+    expect(fixture.nativeElement.querySelector('p-divider')).toBeNull();
+    expect(divider.getAttribute('role')).toBe('separator');
+    expect([borderTopColor, borderTopStyle, borderTopWidth]).toEqual(['rgb(226, 232, 240)', 'solid', '1px']);
+    expect([getComputedStyle(divider).margin, divider.offsetHeight]).toEqual(['14px 0px', 0]);
+  });
+
   describe('options', () => {
     const list = (): HTMLElement => fixture.nativeElement.querySelector('.mc-quick-filter-options');
     const options = (): HTMLElement[] => Array.from(list().querySelectorAll<HTMLElement>('.subitem-quickfilter'));
