@@ -1,12 +1,10 @@
 
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { DividerModule } from 'primeng/divider';
 import { MCField } from '../../entities/mc-field';
 import { MCFieldComponent } from '../mc-field.component';
 
 @Component({
   selector: 'mc-divider-field',
-  imports: [DividerModule],
   templateUrl: './divider-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './divider-field.component.css'
