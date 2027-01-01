@@ -142,4 +142,14 @@ describe('ArrayIftaTextFieldComponent', () => {
       expect([named('Remove')[0], named('Add Param')[0]].map((button) => getComputedStyle(button).color)).toEqual(['rgb(1, 1, 1)', 'rgb(2, 2, 2)']);
     });
   });
+
+  it('should have the text field of MC Kit, with room for its label', () => {
+    component.onClickAdd();
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input.mc-input-text');
+    const { borderTopWidth, paddingTop, paddingBottom } = getComputedStyle(input);
+
+    expect(fixture.nativeElement.querySelector('.p-inputtext')).toBeNull();
+    expect([borderTopWidth, paddingTop, paddingBottom]).toEqual(['1px', '18px', '6px']);
+  });
 });

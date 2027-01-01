@@ -7,7 +7,7 @@
     <form class="" [formGroup]="group" (ngSubmit)="onClickSubmit()">
       <p-iconfield iconPosition="left" class="mb-3 w-full">
         <p-inputicon class="pi pi-envelope" />
-        <input type="text" pInputText [placeholder]="config().emailPlaceholder ?? 'Email'" formControlName="email" name="email" (keyup.enter)="onClickSubmit()" class="w-full" />
+        <input type="text" [placeholder]="config().emailPlaceholder ?? 'Email'" formControlName="email" name="email" (keyup.enter)="onClickSubmit()" class="mc-input-text mc-input-text-icon w-full" />
       </p-iconfield>
 
       <p-iconfield iconPosition="left" class="w-full">

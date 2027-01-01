@@ -3,14 +3,13 @@ import { MCFieldComponent } from '../mc-field.component';
 
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { IftaLabelModule } from 'primeng/iftalabel';
-import { InputTextModule } from 'primeng/inputtext';
 import { identity, Subscription } from 'rxjs';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 import { MCField } from '../../entities/mc-field';
 
 @Component({
   selector: 'mc-ifta-text-conditional-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, InputTextModule],
+  imports: [ReactiveFormsModule, IftaLabelModule],
   templateUrl: './ifta-text-conditional-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-text-conditional-field.component.css'

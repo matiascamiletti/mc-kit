@@ -4,4 +4,5 @@
  * application: the button keeps its width when the field leaves no room.
  */
 @import "../../../../../core/src/lib/styles/button.css";
+@import "../../../../../core/src/lib/styles/input-text.css";
 @source inline("mc-button mc-button-primary mc-button-icon-only mc-button-round mc-button-icon shrink-0");

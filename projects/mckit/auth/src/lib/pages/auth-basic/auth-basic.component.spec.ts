@@ -246,4 +246,12 @@ describe('MCAuthBasicComponent', () => {
       expect(withCss('.login button { border-radius: 20px; }', () => styleOf('Sign In').borderRadius)).toBe('20px');
     });
   });
+
+  it('should have the text field of MC Kit for the email, with room for its icon', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[name="email"]');
+    const { borderTopWidth, paddingLeft } = getComputedStyle(input);
+
+    expect([input.classList.contains('mc-input-text'), input.classList.contains('p-inputtext')]).toEqual([true, false]);
+    expect([borderTopWidth, paddingLeft]).toEqual(['1px', '34px']);
+  });
 });

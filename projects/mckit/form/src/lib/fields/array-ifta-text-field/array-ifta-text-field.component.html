@@ -3,7 +3,7 @@
     <div>
       <div class="flex flex-row justify-between mc-array-group-form">
         <p-iftalabel class="w-full">
-          <input pInputText id="{{field().key}}_{{i}}" class="w-full" [formControl]="row" />
+          <input id="{{field().key}}_{{i}}" class="mc-input-text mc-input-text-ifta w-full" [formControl]="row" />
           <label for="{{field().key}}_{{i}}">Param {{(i+1)}}</label>
         </p-iftalabel>
         <button type="button" (click)="onClickRemove(i)" aria-label="Remove"

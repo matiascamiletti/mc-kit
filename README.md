@@ -113,6 +113,12 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of these messages: CSS for `p-message` or `.p-message` no longer reaches them. Use `.mc-message`, `.mc-message-error` (or the one of another severity) and `.mc-message-text` instead, for example `.my-login .mc-message { border-radius: 0; }`, or the variables of the theme, for example `:root { --p-message-error-background: #fee2e2; }`.
   - Only if your preset customizes the `message` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these messages are not in that layer, so your CSS has to be stronger.
+- **Done:** the text fields of `@mckit/form` (`IftaTextField`, `IftaTextConditionalField` and `ArrayIftaTextField`), `@mckit/auth` (the email of `<mc-auth-basic>` and `<mc-auth-sakai>`), `@mckit/chat` (the message of `<mc-writing-conversation>`), `@mckit/filter` (the value of the advanced filters) and `@mckit/layout-ai` (the message of the chat) are now plain HTML, without the `pInputText` directive. They work and look the same, so no changes are needed when updating. The label, the icon, the password, the number and the date fields are still the ones of PrimeNG.
+  - Only if your CSS changes the look of these fields: CSS for `.p-inputtext` no longer reaches them. Use `.mc-input-text` instead, or the variables of the theme, for example `mc-auth-basic { --p-inputtext-border-radius: 0; }`.
+  - Only if your preset customizes the `inputtext` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `.mc-input-text { --p-inputtext-background: var(--p-form-field-filled-background); }`.
+  - Only if you use the `cssLayer` option of PrimeNG: these fields are not in that layer, so your CSS has to be stronger.
+  - Only if you have your own HTML fields with just the `p-inputtext` class: add the `pInputText` directive to them, as explained above.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 

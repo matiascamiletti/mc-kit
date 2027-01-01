@@ -5,7 +5,6 @@ import { MCMessageComponent } from '@mckit/core';
 import { CheckboxModule } from 'primeng/checkbox';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { MCBaseAuthPage } from '../base-auth-page.component';
 import { MCAuthModel } from '../../entities/mc-auth-model';
@@ -13,7 +12,7 @@ import { MCAuthSakaiConfig } from '../auth-sakai/auth-sakai.component';
 
 @Component({
     selector: 'mc-auth-sakai-social',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, IconFieldModule, InputIconModule, InputTextModule, PasswordModule, CheckboxModule, MCMessageComponent],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, IconFieldModule, InputIconModule, PasswordModule, CheckboxModule, MCMessageComponent],
 
     templateUrl: './auth-sakai-only-social.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

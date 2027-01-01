@@ -32,4 +32,16 @@ describe('IftaTextFieldComponent', () => {
     expect(component.field().config.label).toBe('Full Name');
     expect(fixture.nativeElement.textContent).toContain('Full Name');
   });
+
+  it('should have the text field of MC Kit, with room for its label', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input.mc-input-text');
+    const { borderTopWidth, paddingTop, paddingBottom } = getComputedStyle(input);
+
+    expect(fixture.nativeElement.querySelector('.p-inputtext')).toBeNull();
+    expect([borderTopWidth, paddingTop, paddingBottom]).toEqual(['1px', '18px', '6px']);
+    expect(input.value).toBe('John Doe');
+
+    component.control()!.disable();
+    expect(input.disabled).toBeTrue();
+  });
 });

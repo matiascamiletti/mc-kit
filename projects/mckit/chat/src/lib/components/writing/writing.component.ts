@@ -1,13 +1,12 @@
 
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
 import { MCChatService } from '../../services/chat.service';
 import { MCEventChatType } from '../../entities/event';
 
 @Component({
   selector: 'mc-writing-conversation',
-  imports: [FormsModule, ReactiveFormsModule, InputTextModule],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './writing.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './writing.component.css'

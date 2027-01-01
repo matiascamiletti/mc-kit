@@ -4,11 +4,10 @@ import { FormArray, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 import { IftaLabelModule } from 'primeng/iftalabel';
-import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'mc-array-ifta-text-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, InputTextModule],
+  imports: [ReactiveFormsModule, IftaLabelModule],
   templateUrl: './array-ifta-text-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './array-ifta-text-field.component.css'

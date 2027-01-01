@@ -29,6 +29,14 @@ describe('MCAuthSakaiComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should have the text field of MC Kit for the email', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[name="email"]');
+    const { borderTopWidth, paddingLeft } = getComputedStyle(input);
+
+    expect([input.classList.contains('mc-input-text'), input.classList.contains('p-inputtext')]).toEqual([true, false]);
+    expect([borderTopWidth, paddingLeft]).toEqual(['1px', '10px']);
+  });
+
   it('should emit submit when form is valid', () => {
     const submitSpy = spyOn(component.submit, 'emit');
     component.setEmailValue('sakai@example.com');
