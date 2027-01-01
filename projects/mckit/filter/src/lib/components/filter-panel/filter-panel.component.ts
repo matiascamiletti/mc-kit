@@ -23,8 +23,7 @@ import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCResultFilter } from '../../entities/result';
 import { MCConfigFilter } from '../../entities/config';
 import { MCItemFilter } from '../../entities/item-filter';
-import { MCPopoverComponent } from '@mckit/core';
-import { Dialog, DialogModule } from 'primeng/dialog';
+import { MCDialogComponent, MCPopoverComponent } from '@mckit/core';
 import { FilterStore, MCFilterStore } from '../../stores/filter.store';
 import { MCFilterTypePanel } from '../../entities/type-panel';
 import { MCFilterNavigationService } from '../../services/filter-navigation.service';
@@ -38,7 +37,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
   imports: [
     CommonModule,
     MCPopoverComponent,
-    DialogModule,
+    MCDialogComponent,
     AdvancedFiltersPanelComponent,
     QuickFilterPanelComponent,
   ],
@@ -49,7 +48,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
 export class MCFilterPanelComponent implements OnInit {
 
   overlayPanel: Signal<MCPopoverComponent> = viewChild.required('overlayPanel');
-  dialog: Signal<Dialog> = viewChild.required('dialog');
+  dialog: Signal<MCDialogComponent> = viewChild.required('dialog');
 
   filterNavigationService = inject(MCFilterNavigationService);
   storageService = inject(StorageMap);
@@ -150,6 +149,9 @@ export class MCFilterPanelComponent implements OnInit {
 
   toggle($event: any): void {
     if (this.isMobile()) {
+      // Safari does not focus the buttons that are clicked, and the dialog gives the focus back to what has it now.
+      const button = $event.currentTarget ?? $event.target;
+      if (button instanceof HTMLElement) button.focus({ preventScroll: true });
       this.dialogVisible.set(true);
     } else {
       this.overlayPanel().toggle($event);

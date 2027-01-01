@@ -1,0 +1,23 @@
+@if (visible()) {
+  <div #mask class="mc-dialog-mask" [attr.data-position]="position()" (mousedown)="onMaskPress($event)" animate.leave="mc-dialog-leave">
+    <span tabindex="0" aria-hidden="true" (focus)="onEdgeFocus($event, 'start')"></span>
+    <div #panel role="dialog" aria-modal="true" tabindex="-1" class="mc-dialog" [style.width]="width()"
+      [attr.aria-labelledby]="header() ? titleId : null" [attr.aria-label]="header() ? null : ariaLabel()">
+      @if (header() || closable()) {
+        <div class="mc-dialog-header">
+          <span class="mc-dialog-title" [id]="titleId">{{ header() }}</span>
+          @if (closable()) {
+            <button type="button" aria-label="Close" (click)="close()"
+              class="mc-dialog-close mc-button mc-button-icon-only mc-button-round mc-button-text-secondary">
+              <svg viewBox="0 0 14 14" stroke="currentColor" stroke-linecap="round" aria-hidden="true" class="mc-dialog-close-icon">
+                <path d="M3.25 3.25l7.5 7.5M10.75 3.25l-7.5 7.5" />
+              </svg>
+            </button>
+          }
+        </div>
+      }
+      <div #content class="mc-dialog-content"><ng-content /></div>
+    </div>
+    <span tabindex="0" aria-hidden="true" (focus)="onEdgeFocus($event, 'end')"></span>
+  </div>
+}

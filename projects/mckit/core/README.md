@@ -9,6 +9,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [2. Add Styles](#2-add-styles)
 - [Components](#components)
   - [Card](#card)
+  - [Dialog](#dialog)
   - [Loaded Object](#loaded-object)
   - [Message](#message)
   - [Popover](#popover)
@@ -122,6 +123,36 @@ imports: [MCCardComponent],
 
 - `header`: título.
 - `subheader`: subtítulo, debajo del título.
+
+### Dialog
+
+Ventana modal. El resto de la página queda detrás de un fondo oscuro, sin scroll, hasta que se cierra. El foco queda adentro y, al cerrarla, vuelve al elemento que la abrió.
+
+#### - Import component
+
+```ts
+imports: [MCDialogComponent],
+```
+
+#### - HTML
+
+```html
+<button type="button" (click)="visible.set(true)">Open</button>
+
+<mc-dialog header="Title" width="90vw" [(visible)]="visible">
+  <p>Content</p>
+</mc-dialog>
+```
+
+- `visible`: si está abierta.
+- `header`: título. Si no tiene, usar `ariaLabel` para darle un nombre para los lectores de pantalla.
+- `width`: cualquier ancho de CSS. Por defecto, el de su contenido.
+- `position`: `center` (por defecto), `top`, `bottom`, `left`, `right`, `topleft`, `topright`, `bottomleft` o `bottomright`.
+- `closable`: si se puede cerrar con la X y con Escape. Por defecto, `true`.
+- `dismissableMask`: si también se cierra con un click afuera. Por defecto, `false`.
+- `close()`: la cierra.
+
+Las listas que el contenido abre en el `body`, como las de un select, se ven por encima. Por eso no es un `<dialog>` nativo: el navegador las dejaría detrás.
 
 ### Loaded Object
 

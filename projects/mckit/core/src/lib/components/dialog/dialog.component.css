@@ -1,0 +1,135 @@
+@import "../../styles/button.css";
+@source inline("mc-button mc-button-icon-only mc-button-round mc-button-text-secondary");
+
+/* The page is laid out as if this element was not there. */
+:host {
+  display: contents;
+}
+
+/* Here and below, each value is the one of the theme of the application (`--p-*`) or a default one. */
+.mc-dialog-mask {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--p-mask-background, light-dark(rgb(0 0 0 / 40%), rgb(0 0 0 / 60%)));
+  line-height: var(--p-typography-line-height, 1.5);
+
+  &[data-position^="top"] {
+    align-items: flex-start;
+  }
+
+  &[data-position^="bottom"] {
+    align-items: flex-end;
+  }
+
+  &[data-position$="left"] {
+    justify-content: flex-start;
+  }
+
+  &[data-position$="right"] {
+    justify-content: flex-end;
+  }
+
+  &:not([data-position="center"]) > .mc-dialog {
+    margin: 1rem;
+  }
+}
+
+.mc-dialog {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  max-height: 90%;
+  border: 1px solid var(--p-dialog-border-color, var(--p-overlay-modal-border-color, light-dark(var(--p-surface-200, #e2e8f0), var(--p-surface-700, #3f3f46))));
+  border-radius: var(--p-dialog-border-radius, var(--p-overlay-modal-border-radius, 12px));
+  outline: none;
+  background: var(--p-dialog-background, var(--p-overlay-modal-background, light-dark(var(--p-surface-0, #fff), var(--p-surface-900, #18181b))));
+  box-shadow: var(--p-dialog-shadow, var(--p-overlay-modal-shadow, 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%)));
+  color: var(--p-dialog-color, var(--p-overlay-modal-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff))));
+}
+
+.mc-dialog-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-dialog-header-gap, 0.5rem);
+  padding: var(--p-dialog-header-padding, var(--p-overlay-modal-padding, 1.125rem));
+}
+
+.mc-dialog-title {
+  font-size: var(--p-dialog-title-font-size, 1.125rem);
+  font-weight: var(--p-dialog-title-font-weight, 600);
+}
+
+.mc-dialog-close {
+  flex-shrink: 0;
+}
+
+.mc-dialog-close-icon {
+  width: var(--p-icon-size, 0.875rem);
+  height: var(--p-icon-size, 0.875rem);
+}
+
+.mc-dialog-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--p-dialog-content-padding, 0 var(--p-overlay-modal-padding, 1.125rem) var(--p-overlay-modal-padding, 1.125rem));
+
+  /* Without a header above. */
+  &:first-child {
+    padding-top: var(--p-overlay-modal-padding, 1.125rem);
+  }
+}
+
+.mc-dialog-leave,
+.mc-dialog-leave > .mc-dialog {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mc-dialog-mask {
+    animation: dialog-mask-enter var(--p-mask-transition-duration, 0.3s) ease;
+  }
+
+  .mc-dialog {
+    animation: dialog-enter 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .mc-dialog-leave {
+    animation: dialog-mask-leave var(--p-mask-transition-duration, 0.3s) ease forwards;
+  }
+
+  .mc-dialog-leave > .mc-dialog {
+    animation: dialog-leave 0.3s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+}
+
+@keyframes dialog-mask-enter {
+  from {
+    background: transparent;
+  }
+}
+
+@keyframes dialog-mask-leave {
+  to {
+    background: transparent;
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    scale: 0.93;
+  }
+}
+
+@keyframes dialog-leave {
+  to {
+    opacity: 0;
+    scale: 0.93;
+  }
+}
