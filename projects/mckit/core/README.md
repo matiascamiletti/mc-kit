@@ -9,6 +9,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [2. Add Styles](#2-add-styles)
 - [Components](#components)
   - [Loaded Object](#loaded-object)
+  - [Toast](#toast)
 
 ## Installation
 
@@ -127,3 +128,36 @@ onLoaded(item: any) {
 
 </mc-loaded-object>
 ```
+
+### Toast
+
+Muestra mensajes por unos segundos en la esquina superior derecha de la pantalla, por encima de todo, incluso de las ventanas modales. Con el mouse o el foco encima, los mensajes se despliegan y esperan.
+
+#### - Import component
+
+```ts
+imports: [MCToastComponent],
+```
+
+#### - HTML
+
+Una sola vez por página, o en el componente principal de la aplicación:
+
+```html
+<mc-toast />
+```
+
+#### - Show a message
+
+```ts
+toastService = inject(MCToastService);
+
+onSaved() {
+  this.toastService.add({ severity: 'success', summary: 'Saved', detail: 'The item was saved.' });
+}
+```
+
+- `severity`: `success`, `info` (por defecto), `warn` o `error`.
+- `life`: cuánto dura, en milisegundos. Por defecto, 3000.
+
+El servicio es el mismo para toda la aplicación y no hace falta agregarlo en `providers`. Si un componente tiene su propio `<mc-toast />` y sus mensajes no tienen que verse en el de la aplicación, agregar `providers: [MCToastService]` en ese componente.

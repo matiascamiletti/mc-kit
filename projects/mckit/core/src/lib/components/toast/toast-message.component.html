@@ -1,0 +1,17 @@
+<div class="h-full overflow-hidden">
+  <div #content class="flex items-start gap-toast-content p-toast-padding">
+    <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" class="mt-px size-toast-icon shrink-0">
+      <path fill-rule="evenodd" clip-rule="evenodd" [attr.d]="look().icon" />
+    </svg>
+    <!-- Just the text, so that screen readers do not read the button each time. -->
+    <div role="alert" aria-atomic="true" class="me-toast-content flex flex-auto flex-col gap-toast-text">
+      <div class="text-toast-summary font-toast-summary">{{ message().summary }}</div>
+      <div class="text-toast-detail font-toast-detail text-toast-detail-color">{{ message().detail }}</div>
+    </div>
+  </div>
+</div>
+<button type="button" aria-label="Close" class="toast-close" (click)="closed.emit()">
+  <svg viewBox="0 0 14 14" stroke="currentColor" stroke-linecap="round" aria-hidden="true" class="size-toast-close-icon">
+    <path d="M3.25 3.25l7.5 7.5M10.75 3.25l-7.5 7.5" />
+  </svg>
+</button>
