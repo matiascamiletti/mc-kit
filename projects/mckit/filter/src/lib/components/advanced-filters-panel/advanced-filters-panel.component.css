@@ -1,2 +1,3 @@
 @import "../../../../../core/src/lib/styles/button.css";
+@import "../../../../../core/src/lib/styles/divider.css";
 @source inline("mc-button mc-button-success mc-button-text-secondary mc-button-text-info");
