@@ -103,6 +103,11 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of these cards: CSS for `p-card` or `.p-card` no longer reaches them. Use `.mc-card`, `.mc-card-body`, `.mc-card-title`, `.mc-card-subtitle` and `.mc-card-content` instead, for example `.my-login .mc-card { border-radius: 0; }`, or the variables of the theme, for example `mc-simple-page { --p-card-body-padding: 2rem; }`. `<mc-auth-basic>` still has its own padding: to change it there, write `.my-login .mc-card { --p-card-body-padding: 20px; }`.
   - Only if your preset customizes the `card` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these cards are not in that layer, so your CSS has to be stronger.
+- **Done:** the box with a title of the `FieldsetField` field, of `@mckit/form`, is now a native `<fieldset>`. It works and looks the same, so no changes are needed when updating.
+  - Only if you give it `classes`: they are still on the element around the box, which is now a block, so classes for its margin or its width, like `mb-4` or `w-1/2`, now work. Before, they did nothing.
+  - Only if your CSS changes the look of this box: CSS for `p-fieldset` or `.p-fieldset` no longer reaches it. Use `.mc-fieldset`, `.mc-fieldset-legend`, `.mc-fieldset-title` and `.mc-fieldset-form` instead, or the variables of the theme, for example `mc-fieldset-field { --p-fieldset-border-radius: 0; }`.
+  - Only if your preset customizes the `fieldset` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this box is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
