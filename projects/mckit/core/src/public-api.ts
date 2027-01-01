@@ -47,6 +47,7 @@ export * from './lib/components/loaded-object/loaded-object.component';
 export * from './lib/components/toast/toast.component';
 export * from './lib/components/popover/popover.component';
 export * from './lib/components/dialog/dialog.component';
+export * from './lib/components/password/password.component';
 
 /**
  * Modals
