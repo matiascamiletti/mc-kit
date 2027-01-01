@@ -7,8 +7,7 @@ import { ButtonModule } from 'primeng/button';
 import { TestTableService, Product } from './test-table.service';
 import { inject } from '@angular/core';
 
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
+import { MCToastComponent } from '@mckit/core';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
 import { InputIconModule } from 'primeng/inputicon';
@@ -27,13 +26,13 @@ import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api
     InputTextModule,
     ButtonModule,
     MCFilterButton,
-    ToastModule,
+    MCToastComponent,
     TagModule,
     TooltipModule,
     InputIconModule,
     ConfirmDialogModule,
   ],
-  providers: [MessageService, ConfirmationService],
+  providers: [ConfirmationService],
   templateUrl: './test-table.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test-table.component.scss',

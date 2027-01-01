@@ -11,16 +11,13 @@ import { MCFilter } from '../../../../../mckit/filter/src/lib/entities/filter';
 import { MCResultFilter } from '../../../../../mckit/filter/src/lib/entities/result';
 import { Observable, of } from 'rxjs';
 import { MCTable } from '../../../../../mckit/table/src/lib/components/table/table.component';
-import { MCColumn, MCListResponse } from '@mckit/core';
+import { MCColumn, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCTdTemplateDirective, MCThTemplateDirective } from '../../../../../mckit/table/src/public-api';
 import { ButtonModule } from 'primeng/button';
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-test-page',
-  imports: [MCSimplePage, MCMiniResumeCard, CurrencyPipe, MCTwoColumnItemComponent, MCFilterButton, MCPageHeadingComponent, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ButtonModule, ToastModule, MCContainerPageComponent, MCRightHeaderPageTemplateDirective],
-  providers: [MessageService],
+  imports: [MCSimplePage, MCMiniResumeCard, CurrencyPipe, MCTwoColumnItemComponent, MCFilterButton, MCPageHeadingComponent, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ButtonModule, MCToastComponent, MCContainerPageComponent, MCRightHeaderPageTemplateDirective],
   templateUrl: './test-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test-page.component.scss'
@@ -31,7 +28,7 @@ export class TestPageComponent implements OnInit {
   readonly STORAGE_KEY_2 = 'test-page-filters-2';
 
   odataConverter = inject(MCFilterOdataConverterService);
-  messageService = inject(MessageService);
+  messageService = inject(MCToastService);
 
   breadcrumb: MenuItem[] = [
     { label: 'Home', routerLink: '/' },
