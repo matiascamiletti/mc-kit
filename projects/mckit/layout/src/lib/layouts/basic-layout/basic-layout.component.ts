@@ -1,14 +1,13 @@
 import { afterNextRender, Component, HostListener, OnInit, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrintServiceComponent } from '@mckit/core';
-import { ToolbarModule } from 'primeng/toolbar';
 import { ID_SIDEBAR_MC_COMPONENT, ID_TOPBAR_MC_COMPONENT, MCSidebarService } from '@mckit/layout-core';
 
 declare const window: any;
 
 @Component({
     selector: 'mc-basic-layout',
-    imports: [RouterModule, PrintServiceComponent, ToolbarModule],
+    imports: [RouterModule, PrintServiceComponent],
     templateUrl: './basic-layout.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './basic-layout.component.scss'

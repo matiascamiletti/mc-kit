@@ -68,4 +68,44 @@ describe('BasicLayout', () => {
       expect(sidebarStyles()[0]).toBe('rgb(1, 2, 3)');
     });
   });
+
+  describe('topbar', () => {
+    const topbar = (): HTMLElement => fixture.nativeElement.querySelector('.mc-topbar');
+
+    it('should be plain HTML, with its left, center and right sections in order', () => {
+      expect(fixture.nativeElement.querySelector('p-toolbar')).toBeNull();
+      expect(topbar().getAttribute('role')).toBe('toolbar');
+      expect(Array.from(topbar().children).map((section) => section.className))
+        .toEqual(['p-toolbar-group-start', 'p-toolbar-group-center', 'p-toolbar-group-end']);
+    });
+
+    it('should put each section in its place', () => {
+      topbar().style.width = '500px';
+      Array.from(topbar().children).forEach((section) => (section as HTMLElement).style.width = '100px');
+
+      const { left: start } = topbar().getBoundingClientRect();
+      const lefts = Array.from(topbar().children).map((section) => Math.round(section.getBoundingClientRect().left - start));
+      expect(lefts).toEqual([0, 200, 400]);
+    });
+
+    it('should move the sections to another line when they do not fit', () => {
+      topbar().style.width = '250px';
+      Array.from(topbar().children).forEach((section) => (section as HTMLElement).style.cssText = 'width: 100px; height: 20px');
+
+      const { top: start } = topbar().getBoundingClientRect();
+      const tops = Array.from(topbar().children).map((section) => Math.round(section.getBoundingClientRect().top - start));
+      expect(tops).toEqual([0, 0, 28]);
+    });
+
+    it('should have a readable text color in light and dark mode, and follow the theme', () => {
+      fixture.nativeElement.style.colorScheme = 'light';
+      expect(getComputedStyle(topbar()).color).toBe('rgb(51, 65, 85)');
+
+      fixture.nativeElement.style.colorScheme = 'dark';
+      expect(getComputedStyle(topbar()).color).toBe('rgb(255, 255, 255)');
+
+      fixture.nativeElement.style.setProperty('--p-content-color', 'rgb(1, 2, 3)');
+      expect(getComputedStyle(topbar()).color).toBe('rgb(1, 2, 3)');
+    });
+  });
 });
