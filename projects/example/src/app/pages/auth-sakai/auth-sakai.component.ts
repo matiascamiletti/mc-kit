@@ -25,7 +25,7 @@ export class AuthSakaiComponent {
 
   loadConfig() {
     this.config = new MCAuthSakaiConfig();
-    this.config.logo = 'https://sakai.primeng.org/assets/layout/images/logo-dark.svg';
+    this.config.logo = 'logo.svg';
     this.config.title = 'Sign in to Continue';
     this.config.subtitle = 'Admin Panel';
     this.config.emailPlaceholder = 'Correo electrónico';

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="40" viewBox="0 0 150 40" fill="none" role="img" aria-labelledby="title">
+  <title id="title">MC Kit</title>
+  <!-- Mid-tone blue, readable on the light and the dark backgrounds of the layouts -->
+  <rect width="40" height="40" rx="10" fill="#3b82f6"/>
+  <g fill="#fff">
+    <rect x="9" y="9" width="10" height="10" rx="2.5"/>
+    <rect x="9" y="21" width="10" height="10" rx="2.5"/>
+    <rect x="21" y="21" width="10" height="10" rx="2.5"/>
+    <circle cx="26" cy="14" r="5" fill-opacity=".6"/>
+  </g>
+  <!-- "MC Kit" drawn as paths, so it does not depend on any font -->
+  <g stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 29V11l8 11 8-11v18"/>
+    <path d="M90 14.5a9 9 0 1 0 0 11"/>
+    <path d="M105 11v18M117 11l-12 11M109.5 18l8 11"/>
+    <path d="M125 18v11M125 11.5v.01"/>
+    <path d="M135 12v13a4 4 0 0 0 4 4h2M131 18h9.5"/>
+  </g>
+</svg>
