@@ -1,13 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, contentChild, contentChildren, inject, input, OnDestroy, OnInit, output, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { MCApiRestHttpService, MCColumn, MCListResponse } from '@mckit/core';
+import { MCApiRestHttpService, MCColumn, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
 import { MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
 import { MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
-import { ConfirmationService, MenuItem, MessageService, SortMeta } from 'primeng/api';
+import { ConfirmationService, MenuItem, SortMeta } from 'primeng/api';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
-import { ToastModule } from 'primeng/toast';
 import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'primeng/table';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-template.directive';
@@ -18,11 +17,11 @@ import { PaginatorState } from 'primeng/paginator';
 
 @Component({
   selector: 'mc-odata-page',
-  imports: [CommonModule, MCPageHeadingComponent, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ToastModule, ConfirmDialogModule],
+  imports: [CommonModule, MCPageHeadingComponent, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, MCToastComponent, ConfirmDialogModule],
   templateUrl: './odata-page.component.html',
   styleUrl: './odata-page.component.css',
   changeDetection: ChangeDetectionStrategy.Eager,
-  providers: [MessageService, ConfirmationService]
+  providers: [MCToastService, ConfirmationService]
 
 })
 export class MCOdataPage implements OnInit, OnDestroy {
@@ -60,7 +59,7 @@ export class MCOdataPage implements OnInit, OnDestroy {
 
   isLoading = signal<boolean>(true);
 
-  messageService = inject(MessageService);
+  messageService = inject(MCToastService);
   confirmationService = inject(ConfirmationService);
 
   sortField = signal<string | undefined>(undefined);
