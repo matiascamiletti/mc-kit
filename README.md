@@ -70,6 +70,9 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this panel: CSS for `p-panel` or `.p-panel` no longer reaches it. Use `.mc-panel`, `.mc-panel-header`, `.mc-panel-title` and `.mc-panel-content` instead, or the variables of the theme, for example `mc-array-field { --p-panel-border-radius: 0; --p-panel-header-padding: 0.5rem 1rem; }`.
   - Only if your preset customizes the `panel` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this panel is not in that layer, so your CSS has to be stronger.
+- **Done:** the top bar of `<mc-basic-layout>`, of `@mckit/layout`, is now plain HTML. It works and looks the same, so no changes are needed when updating.
+  - Only if your CSS changes the look of this bar: CSS for `p-toolbar` or `.p-toolbar` no longer reaches it. Use `.mc-topbar` instead, or the variables of the theme, for example `mc-basic-layout { --p-toolbar-gap: 1rem; }`. The sections keep their classes: `.p-toolbar-group-start`, `.p-toolbar-group-center` and `.p-toolbar-group-end`.
+  - Only if your preset customizes the `toolbar` component: declare the variables you need in your CSS, as explained above.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
