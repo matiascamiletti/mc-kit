@@ -1,14 +1,13 @@
 import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { IftaTextField, MCFieldComponent, MCFormModalService, MCHttpFormModalService } from '../../../../../mckit/form/src/public-api';
 
-import { ButtonModule } from 'primeng/button';
 import { Validators } from '@angular/forms';
 import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { delay, map, of, Subscription, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-open-modal-field',
-  imports: [ButtonModule, DynamicDialogModule],
+  imports: [DynamicDialogModule],
   providers: [DialogService, MCHttpFormModalService],
   templateUrl: './open-modal-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,

@@ -11,7 +11,7 @@
     [httpService]="testService" [filters]="filters" [columns]="columns" [searchFieldsKey]="searchFieldsKey">
 
     <ng-template mcRightHeaderTemplate>
-        <p-button label="New" styleClass="w-full md:ml-3 md:auto mt-3 md:mt-0" />
+        <button type="button" class="mc-button mc-button-primary w-full md:w-auto md:shrink-0 md:self-start md:ml-3 mt-3 md:mt-0">New</button>
     </ng-template>
 
     <ng-template mcThTemplate="check">
@@ -19,11 +19,11 @@
     </ng-template>
 
     <ng-template mcThTemplate="game_number">
-        <h2>Game Test Head # <p-button label="send" /></h2>
+        <h2>Game Test Head # <button type="button" class="mc-button mc-button-primary">send</button></h2>
     </ng-template>
 
     <ng-template mcTdTemplate="status" let-row>
-        <p-button label="Change status" /> {{ row.status }}
+        <button type="button" class="mc-button mc-button-primary">Change status</button> {{ row.status }}
     </ng-template>
 
     <ng-template mcTdTemplate="check" let-row>

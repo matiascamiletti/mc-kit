@@ -20,4 +20,12 @@ describe('OpenModalFieldComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should open the dialog from its button', () => {
+    const onClick = spyOn(component, 'onClick');
+
+    fixture.nativeElement.querySelector('button.mc-button').click();
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
 });

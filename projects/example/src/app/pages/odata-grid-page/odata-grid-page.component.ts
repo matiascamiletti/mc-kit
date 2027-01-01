@@ -3,7 +3,6 @@ import { MCOdataGridPage } from '../../../../../mckit/odata/src/lib/pages/odata-
 import { CommonModule } from '@angular/common';
 import { MCPageTitleComponent } from '../../../../../mckit/layout-axis/src/public-api';
 import { OdataPageComponent } from '../odata-page/odata-page.component';
-import { ButtonModule } from 'primeng/button';
 import { MCActionsColumn, MCTdTemplateDirective, MCThTemplateDirective } from '../../../../../mckit/table/src/public-api';
 import { MCItemGridTemplateDirective, MCRightHeaderTemplateDirective } from '../../../../../mckit/odata/src/public-api';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -17,7 +16,7 @@ import { CardModule } from 'primeng/card';
     MCOdataGridPage,
     MCItemGridTemplateDirective,
     CardModule,
-    ButtonModule, MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule
+    MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule
   ],
   templateUrl: './odata-grid-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,

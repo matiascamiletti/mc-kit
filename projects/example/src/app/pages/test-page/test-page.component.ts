@@ -13,11 +13,10 @@ import { Observable, of } from 'rxjs';
 import { MCTable } from '../../../../../mckit/table/src/lib/components/table/table.component';
 import { MCColumn, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCTdTemplateDirective, MCThTemplateDirective } from '../../../../../mckit/table/src/public-api';
-import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-test-page',
-  imports: [MCSimplePage, MCMiniResumeCard, CurrencyPipe, MCTwoColumnItemComponent, MCFilterButton, MCPageHeadingComponent, MCTable, MCThTemplateDirective, MCTdTemplateDirective, ButtonModule, MCToastComponent, MCContainerPageComponent, MCRightHeaderPageTemplateDirective],
+  imports: [MCSimplePage, MCMiniResumeCard, CurrencyPipe, MCTwoColumnItemComponent, MCFilterButton, MCPageHeadingComponent, MCTable, MCThTemplateDirective, MCTdTemplateDirective, MCToastComponent, MCContainerPageComponent, MCRightHeaderPageTemplateDirective],
   templateUrl: './test-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test-page.component.scss'
