@@ -112,4 +112,12 @@ describe('MCWritingComponent', () => {
       expect([backgroundColor, color, width, height]).toEqual(['rgb(1, 1, 1)', 'rgb(2, 2, 2)', '50px', '50px']);
     });
   });
+
+  it('should have the text field of MC Kit', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input.mc-input-text');
+    const { borderTopWidth, paddingLeft } = getComputedStyle(input);
+
+    expect(fixture.nativeElement.querySelector('.p-inputtext')).toBeNull();
+    expect([borderTopWidth, paddingLeft]).toEqual(['1px', '10px']);
+  });
 });
