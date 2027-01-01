@@ -119,6 +119,14 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `.mc-input-text { --p-inputtext-background: var(--p-form-field-filled-background); }`.
   - Only if you use the `cssLayer` option of PrimeNG: these fields are not in that layer, so your CSS has to be stronger.
   - Only if you have your own HTML fields with just the `p-inputtext` class: add the `pInputText` directive to them, as explained above.
+- **Done:** the dialog is now the `<mc-dialog>` component of `@mckit/core`, and any application can use it. On phones, `<mc-filter-button>`, of `@mckit/filter`, shows its filters in it instead of in `p-dialog`. It works and looks the same, so no changes are needed when updating, with two small improvements: when it closes, the focus of the keyboard goes back to the button, and screen readers now say its name, `Filters`. The form dialogs of `@mckit/form` are still the ones of PrimeNG (`DialogService`). Update `@mckit/core` together with `@mckit/filter` and `@mckit/form`.
+  - To use it on your own, add `MCDialogComponent` to the `imports` of your component and write `<mc-dialog header="Title" [(visible)]="visible">Content</mc-dialog>`. It does not have the other options of `p-dialog`, such as dragging it, resizing it or its templates.
+  - Only if you use the `dialog` of `MCFilterPanelComponent`: it is now an `MCDialogComponent`, which has `visible` and `close()`, but not the other options of `p-dialog`.
+  - Only if you use the type of the `position` of `MCConfigModalForm`: it is now `MCDialogPosition`, of `@mckit/core`, with the same values as `DialogPosition` of PrimeNG.
+  - Only if your CSS changes the look of the dialog of the filters: CSS for `.p-dialog` no longer reaches it. Use `.mc-dialog`, `.mc-dialog-mask`, `.mc-dialog-header`, `.mc-dialog-title`, `.mc-dialog-close` and `.mc-dialog-content` instead, or the variables of the theme, for example `:root { --p-dialog-border-radius: 0; }`.
+  - Only if your page has something with a `z-index` between 1000 and 1100: the dialog is now at 1000, and no longer at 1101, so that can be over it.
+  - Only if your preset customizes the `dialog` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this dialog is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
