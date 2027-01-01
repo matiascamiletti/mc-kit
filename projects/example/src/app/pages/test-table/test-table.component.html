@@ -5,10 +5,10 @@
       <p>Manage your product inventory</p>
     </div>
     <div class="card-actions">
-      <p-iconfield iconPosition="left">
-        <p-inputicon class="pi pi-search" />
+      <div class="mc-icon-field">
+        <span class="mc-icon-field-icon pi pi-search" aria-hidden="true"></span>
         <input type="text" class="mc-input-text mc-input-text-icon" placeholder="Search by name, category or description" #searchInput />
-      </p-iconfield>
+      </div>
 
       @if (filterConfig()) {
       <mc-filter-button #McFilterButton storageKey="test-table-filter" [config]="filterConfig()"

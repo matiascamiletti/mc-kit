@@ -2,8 +2,9 @@
  * The text field of the libraries, as plain HTML: `<input type="text" class="mc-input-text">`. With `aria-invalid="true"` it
  * has the colors of a field with an error.
  *
- * Inside of a `p-iftalabel` or a `p-iconfield`, which are still the ones of PrimeNG, it needs another class that leaves room
- * for the label or for the icon at its start: `mc-input-text mc-input-text-ifta` or `mc-input-text mc-input-text-icon`.
+ * Inside of a `p-iftalabel`, which is still the one of PrimeNG, or with an icon at its start (`icon-field.css`), it needs
+ * another class that leaves room for the label or for the icon: `mc-input-text mc-input-text-ifta` or
+ * `mc-input-text mc-input-text-icon`.
  *
  * Each component that has one imports this file in its stylesheet, so it is compiled along with the package and only
  * reaches that component: applications have nothing to configure. A change here reaches the applications when each library
