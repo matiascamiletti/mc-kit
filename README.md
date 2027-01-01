@@ -66,6 +66,10 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - To use it on your own, add `MCToastComponent` to the `imports` of your component, write `<mc-toast />` once in the page, and call `inject(MCToastService).add({ severity: 'success', summary: 'Saved' })` from anywhere. You can still use `p-toast` and `MessageService` for your own messages, but the two kinds do not know about each other, so they can be one over the other.
   - Only if your CSS changes the look of these toasts: CSS for `.p-toast` no longer reaches them. Use the variables of the theme instead, for example `mc-toast { --p-toast-width: 25rem; --p-toast-error-background: #fee2e2; }`.
   - Only if your preset customizes the `toast` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+- **Done:** the panel of each row of the `ArrayField` field, of `@mckit/form`, is now plain HTML styled with Tailwind CSS. It works and looks the same, so no changes are needed when updating.
+  - Only if your CSS changes the look of this panel: CSS for `p-panel` or `.p-panel` no longer reaches it. Use `.mc-panel`, `.mc-panel-header`, `.mc-panel-title` and `.mc-panel-content` instead, or the variables of the theme, for example `mc-array-field { --p-panel-border-radius: 0; --p-panel-header-padding: 0.5rem 1rem; }`.
+  - Only if your preset customizes the `panel` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this panel is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 

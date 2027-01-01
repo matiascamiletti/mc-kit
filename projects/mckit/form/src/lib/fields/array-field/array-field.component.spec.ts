@@ -191,4 +191,65 @@ describe('ArrayFieldComponent', () => {
       expect(getComputedStyle(named('Add Item')[0]).color).toBe('rgb(3, 3, 3)');
     });
   });
+
+  describe('panel', () => {
+    const all = (selector: string): HTMLElement[] => Array.from(fixture.nativeElement.querySelectorAll(selector));
+    const show = (data: Parameters<typeof ArrayField.init>[2]): void => {
+      fixture.componentRef.setInput('field', ArrayField.init('items', [HiddenField.init('title', 'DefaultTitle')], data));
+      fixture.detectChanges();
+    };
+
+    beforeEach(() => {
+      component.onClickAdd();
+      component.onClickAdd();
+      fixture.detectChanges();
+    });
+
+    it('should be plain HTML, one for each row, with its title, its buttons and its fields', () => {
+      expect(fixture.nativeElement.querySelector('p-panel')).toBeNull();
+      expect(all('.mc-panel').length).toBe(2);
+      expect(all('.mc-panel-title').map((title) => title.textContent)).toEqual(['Item Panel', 'Item Panel']);
+      expect(all('.mc-panel-header').map((header) => header.querySelectorAll('button').length)).toEqual([3, 3]);
+      expect(all('.mc-panel-content mc-print-field').length).toBe(2);
+    });
+
+    it('should give its title to screen readers as the name of the region with the fields', () => {
+      const names = (): (string | null)[][] => all('.mc-panel-content').map((content) => [content.getAttribute('role'), content.getAttribute('aria-label')]);
+      expect(names()).toEqual(Array(2).fill(['region', 'Item Panel']));
+
+      show({});
+      expect(all('.mc-panel-title').length).toBe(0);
+      expect(names()).toEqual(Array(2).fill([null, null]));
+    });
+
+    it('should have its look without the theme and the Tailwind of the application', () => {
+      const panel = getComputedStyle(all('.mc-panel')[0]);
+      const header = getComputedStyle(all('.mc-panel-header')[0]);
+      const title = getComputedStyle(all('.mc-panel-title')[0]);
+
+      expect([panel.backgroundColor, panel.color, panel.border, panel.borderRadius]).toEqual(['rgb(255, 255, 255)', 'rgb(51, 65, 85)', '1px solid rgb(226, 232, 240)', '6px']);
+      expect([header.display, header.justifyContent, header.alignItems, header.padding, header.borderWidth]).toEqual(['flex', 'space-between', 'center', '16px', '0px']);
+      expect([title.fontSize, title.fontWeight]).toEqual(['14px', '600']);
+      expect(getComputedStyle(all('.mc-panel-content')[0]).padding).toBe('0px 16px 16px');
+    });
+
+    it('should have its dark look when the page is dark', () => {
+      fixture.nativeElement.style.colorScheme = 'dark';
+      const panel = getComputedStyle(all('.mc-panel')[0]);
+
+      expect([panel.backgroundColor, panel.color, panel.borderTopColor]).toEqual(['rgb(24, 24, 27)', 'rgb(255, 255, 255)', 'rgb(63, 63, 70)']);
+    });
+
+    it('should follow the theme of the application', () => {
+      fixture.nativeElement.style.cssText = `
+        --p-content-background: rgb(1, 1, 1); --p-content-border-color: rgb(2, 2, 2); --p-panel-border-radius: 0px;
+        --p-panel-header-padding: 5px; --p-panel-title-font-weight: 700; --p-panel-content-padding: 7px;`;
+      const panel = getComputedStyle(all('.mc-panel')[0]);
+
+      expect([panel.backgroundColor, panel.borderTopColor, panel.borderRadius]).toEqual(['rgb(1, 1, 1)', 'rgb(2, 2, 2)', '0px']);
+      expect(getComputedStyle(all('.mc-panel-header')[0]).padding).toBe('5px');
+      expect(getComputedStyle(all('.mc-panel-title')[0]).fontWeight).toBe('700');
+      expect(getComputedStyle(all('.mc-panel-content')[0]).padding).toBe('7px');
+    });
+  });
 });
