@@ -1,7 +1,7 @@
 # Third-party notices
 
-The toast, the tooltip and the popover of `@mckit/core` are own implementations. The default values of their theme
-variables (`--p-toast-*`, `--p-tooltip-*` and `--p-popover-*`), part of their styles and behavior, and the icons of the toast are derived from the
+The toast, the message, the tooltip and the popover of `@mckit/core` are own implementations. The default values of their theme
+variables (`--p-toast-*`, `--p-message-*`, `--p-tooltip-*` and `--p-popover-*`), part of their styles and behavior, and the icons of the toast are derived from the
 MIT-licensed community versions of [PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX
 (`@primeuix/themes`, `@primeuix/styles`, `@primeuix/utils`), under the following license:
 

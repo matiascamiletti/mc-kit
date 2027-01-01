@@ -10,6 +10,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
 - [Components](#components)
   - [Card](#card)
   - [Loaded Object](#loaded-object)
+  - [Message](#message)
   - [Popover](#popover)
   - [Toast](#toast)
   - [Tooltip](#tooltip)
@@ -152,6 +153,26 @@ onLoaded(item: any) {
 
 </mc-loaded-object>
 ```
+
+### Message
+
+Aviso fijo dentro de la página, por ejemplo el error de un formulario. Para los que se muestran por unos segundos, usar [Toast](#toast).
+
+#### - Import component
+
+```ts
+imports: [MCMessageComponent],
+```
+
+#### - HTML
+
+```html
+<mc-message severity="error">Wrong email or password</mc-message>
+```
+
+- `severity`: `success`, `info` (por defecto), `warn`, `error`, `secondary` o `contrast`.
+
+Los lectores de pantalla lo leen cuando aparece y, si es un error, sin esperar a terminar lo que están leyendo.
 
 ### Popover
 

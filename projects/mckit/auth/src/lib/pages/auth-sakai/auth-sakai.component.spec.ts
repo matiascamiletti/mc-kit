@@ -46,6 +46,22 @@ describe('MCAuthSakaiComponent', () => {
     expect(actionSpy).toHaveBeenCalledWith('forgot-password');
   });
 
+  it('should show its messages with the component of MC Kit, in order and with their severity', () => {
+    component.messages.set([
+      { severity: 'error', text: 'Invalid credentials' },
+      { severity: 'contrast', text: 'Under maintenance' },
+      { severity: undefined, text: 'Try again' },
+    ]);
+    fixture.detectChanges();
+
+    const messages: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('mc-message'));
+    expect(fixture.nativeElement.querySelector('p-message')).toBeNull();
+    expect(messages.map((message) => message.textContent?.trim())).toEqual(['Invalid credentials', 'Under maintenance', 'Try again']);
+    expect(messages.map((message) => message.className.match(/mc-message-(?!enter)\w+/)?.[0])).toEqual(['mc-message-error', 'mc-message-contrast', 'mc-message-info']);
+    expect(messages.map((message) => message.classList.contains('mt-4'))).toEqual([false, true, true]);
+    expect(messages[0].getAttribute('role')).toBe('alert');
+  });
+
   describe('buttons', () => {
     const element = (): HTMLElement => fixture.nativeElement;
     const forgot = (): HTMLButtonElement | null => element().querySelector('button.button-forgot-password');
@@ -132,5 +148,21 @@ describe('MCAuthSakaiSocialComponent', () => {
 
     component.onAction('google');
     expect(actionSpy).toHaveBeenCalledWith('google');
+  });
+
+  it('should show its messages with the component of MC Kit, in order and with their severity', () => {
+    component.messages.set([
+      { severity: 'error', text: 'Invalid credentials' },
+      { severity: 'contrast', text: 'Under maintenance' },
+      { severity: undefined, text: 'Try again' },
+    ]);
+    fixture.detectChanges();
+
+    const messages: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('mc-message'));
+    expect(fixture.nativeElement.querySelector('p-message')).toBeNull();
+    expect(messages.map((message) => message.textContent?.trim())).toEqual(['Invalid credentials', 'Under maintenance', 'Try again']);
+    expect(messages.map((message) => message.className.match(/mc-message-(?!enter)\w+/)?.[0])).toEqual(['mc-message-error', 'mc-message-contrast', 'mc-message-info']);
+    expect(messages.map((message) => message.classList.contains('mt-4'))).toEqual([false, true, true]);
+    expect(messages[0].getAttribute('role')).toBe('alert');
   });
 });

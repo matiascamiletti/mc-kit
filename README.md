@@ -108,6 +108,11 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this box: CSS for `p-fieldset` or `.p-fieldset` no longer reaches it. Use `.mc-fieldset`, `.mc-fieldset-legend`, `.mc-fieldset-title` and `.mc-fieldset-form` instead, or the variables of the theme, for example `mc-fieldset-field { --p-fieldset-border-radius: 0; }`.
   - Only if your preset customizes the `fieldset` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this box is not in that layer, so your CSS has to be stronger.
+- **Done:** the message that stays in the page is now the `<mc-message>` component of `@mckit/core`, and any application can use it. The logins of `@mckit/auth` (`<mc-auth-basic>`, `<mc-auth-sakai>` and `<mc-auth-sakai-social>`) use it for their errors and notices instead of `p-message`. It works and looks the same, so no changes are needed when updating. Update `@mckit/core` together with `@mckit/auth`.
+  - To use it on your own, add `MCMessageComponent` to the `imports` of your component and write `<mc-message severity="error">Text</mc-message>`. The severity can be `success`, `info` (the default one), `warn`, `error`, `secondary` or `contrast`. It does not have the other options of `p-message`, such as `closable`, `icon`, `life`, `size` or `variant`.
+  - Only if your CSS changes the look of these messages: CSS for `p-message` or `.p-message` no longer reaches them. Use `.mc-message`, `.mc-message-error` (or the one of another severity) and `.mc-message-text` instead, for example `.my-login .mc-message { border-radius: 0; }`, or the variables of the theme, for example `:root { --p-message-error-background: #fee2e2; }`.
+  - Only if your preset customizes the `message` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: these messages are not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
