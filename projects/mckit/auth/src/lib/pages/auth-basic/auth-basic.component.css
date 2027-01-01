@@ -18,13 +18,16 @@
   align-items: center;
 }
 
-p-card {
+mc-card {
+  --p-card-body-padding: 40px;
+
   width: 500px;
   max-width: 500px;
 }
 
-:host ::ng-deep .p-card-body {
-  padding: 40px;
+/* The same space that the card leaves under its title. It is a padding, so it adds to the margin of the button. */
+.auth-footer {
+  padding-top: var(--p-card-body-gap, 0.5rem);
 }
 
 .more-actions {
@@ -42,7 +45,7 @@ p-card {
 }
 
 @media (max-width: 768px) {
-  p-card {
+  mc-card {
     width: 100%;
   }
 }
