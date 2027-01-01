@@ -1,23 +1,22 @@
-<p-stepper #wizardStepper [value]="1" class="basis-[50rem]">
-    <p-step-list>
-        @for (step of config().steps; track $index) {
-            <p-step [value]="($index + 1)">{{step.title}}</p-step>
-        }
-    </p-step-list>
-    <p-step-panels>
-
-        @for (step of config().steps; track $index) {
-            <p-step-panel [value]="($index + 1)">
-
-                <ng-template #content let-activateCallback="activateCallback">
-                    <div class="w-full mc-form-wizard-step-content">
-                        @if(steps() != undefined && steps().length >= $index){
-                            <mc-form #mcForm [config]="steps()[$index]" (onEvent)="onEventForm($event)" />
-                        }
-                    </div>
-                </ng-template>
-
-            </p-step-panel>
-        }
-    </p-step-panels>
-</p-stepper>
+<ol class="mc-step-list" role="list">
+    @for (step of config().steps; track $index) {
+        <li class="mc-step" [class.mc-step-active]="activeStep() === $index + 1">
+            <button type="button" class="mc-step-header" [attr.aria-current]="activeStep() === $index + 1 ? 'step' : null" (click)="activeStep.set($index + 1)">
+                <span class="mc-step-number">{{$index + 1}}</span>
+                <span class="mc-step-title">{{step.title}}</span>
+            </button>
+            @if (!$last) {
+                <span class="mc-step-separator"></span>
+            }
+        </li>
+    }
+</ol>
+<div class="mc-step-panels">
+    @for (step of config().steps; track $index) {
+        <mc-step-panel role="group" [attr.aria-label]="step.title" [active]="activeStep() === $index + 1">
+            <div class="w-full mc-form-wizard-step-content">
+                <mc-form [config]="steps()[$index]" (onEvent)="onEventForm($event)" />
+            </div>
+        </mc-step-panel>
+    }
+</div>
