@@ -255,6 +255,21 @@ describe('MCAuthBasicComponent', () => {
     expect([borderTopWidth, paddingLeft]).toEqual(['1px', '34px']);
   });
 
+  it('should have an icon in each field, which does not cover the text and that screen readers skip', () => {
+    const fields: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('.mc-icon-field'));
+    const icons = fields.map((field): HTMLElement => field.querySelector('.mc-icon-field-icon')!);
+
+    expect(fixture.nativeElement.querySelector('p-iconfield, p-inputicon')).toBeNull();
+    expect(icons.map((icon) => [icon.classList.contains('pi-envelope'), icon.classList.contains('pi-lock'), icon.getAttribute('aria-hidden')]))
+      .toEqual([[true, false, 'true'], [false, true, 'true']]);
+    expect(icons.map((icon) => [getComputedStyle(icon).position, getComputedStyle(icon).left])).toEqual([['absolute', '10px'], ['absolute', '10px']]);
+    fields.forEach((field, index) => {
+      const input = field.querySelector('input')!;
+      const text = input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft);
+      expect(icons[index].getBoundingClientRect().right).toBeLessThanOrEqual(text);
+    });
+  });
+
   describe('password', () => {
     const field = (): HTMLInputElement => fixture.nativeElement.querySelector('mc-password input');
     const toggle = (): HTMLButtonElement => fixture.nativeElement.querySelector('mc-password button');

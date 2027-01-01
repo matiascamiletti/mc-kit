@@ -5,15 +5,15 @@
   <mc-card [header]="config().title ?? 'Log in'" [subheader]="config().subtitle ?? 'Please enter your details'">
 
     <form class="" [formGroup]="group" (ngSubmit)="onClickSubmit()">
-      <p-iconfield iconPosition="left" class="mb-3 w-full">
-        <p-inputicon class="pi pi-envelope" />
+      <div class="mc-icon-field mb-3 w-full">
+        <span class="mc-icon-field-icon pi pi-envelope" aria-hidden="true"></span>
         <input type="text" [placeholder]="config().emailPlaceholder ?? 'Email'" formControlName="email" name="email" (keyup.enter)="onClickSubmit()" class="mc-input-text mc-input-text-icon w-full" />
-      </p-iconfield>
+      </div>
 
-      <p-iconfield iconPosition="left" class="w-full">
-        <p-inputicon class="pi pi-lock" />
+      <div class="mc-icon-field w-full">
+        <span class="mc-icon-field-icon pi pi-lock" aria-hidden="true"></span>
         <mc-password [placeholder]="config().passwordPlaceholder ?? 'Password'" formControlName="password" name="password" autocomplete="current-password" (keyup.enter)="onClickSubmit()" inputClass="mc-input-text-icon" class="w-full" />
-      </p-iconfield>
+      </div>
 
       @if (config().resetPasswordLink != undefined) {
         <div class="more-actions">
