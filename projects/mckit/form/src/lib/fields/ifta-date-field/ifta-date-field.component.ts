@@ -2,7 +2,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { IftaLabelModule } from 'primeng/iftalabel';
-import { InputTextModule } from 'primeng/inputtext';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 import { MCField } from '../../entities/mc-field';
 import { MCFieldComponent } from '../mc-field.component';
@@ -10,7 +9,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 
 @Component({
   selector: 'mc-ifta-date-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, InputTextModule, DatePickerModule],
+  imports: [ReactiveFormsModule, IftaLabelModule, DatePickerModule],
   templateUrl: './ifta-date-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-date-field.component.css'
