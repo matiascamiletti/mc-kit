@@ -8,6 +8,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [1. Install libraries](#1-install-libraries)
   - [2. Add Styles](#2-add-styles)
 - [Components](#components)
+  - [Card](#card)
   - [Loaded Object](#loaded-object)
   - [Popover](#popover)
   - [Toast](#toast)
@@ -99,6 +100,27 @@ export const appConfig: ApplicationConfig = {
 ```
 
 ## Components
+
+### Card
+
+Tarjeta con fondo y sombra para cualquier contenido, con título y subtítulo opcionales.
+
+#### - Import component
+
+```ts
+imports: [MCCardComponent],
+```
+
+#### - HTML
+
+```html
+<mc-card header="Title" subheader="Subtitle">
+  <p>Content</p>
+</mc-card>
+```
+
+- `header`: título.
+- `subheader`: subtítulo, debajo del título.
 
 ### Loaded Object
 

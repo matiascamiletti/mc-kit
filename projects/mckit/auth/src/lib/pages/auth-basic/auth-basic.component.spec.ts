@@ -85,6 +85,29 @@ describe('MCAuthBasicComponent', () => {
     expect(component.isSending()).toBeFalse();
   });
 
+  describe('card', () => {
+    const card = (): HTMLElement => fixture.nativeElement.querySelector('.mc-card');
+    const text = (selector: string): string | undefined => card().querySelector(selector)?.textContent?.trim();
+
+    it('should be the one of MC Kit, with the title and the subtitle of the configuration', () => {
+      expect(fixture.nativeElement.querySelector('p-card')).toBeNull();
+      expect([text('.mc-card-title'), text('.mc-card-subtitle')]).toEqual(['Welcome Back', 'Sign in to continue']);
+
+      fixture.componentRef.setInput('config', {});
+      fixture.detectChanges();
+      expect([text('.mc-card-title'), text('.mc-card-subtitle')]).toEqual(['Log in', 'Please enter your details']);
+    });
+
+    it('should have its own padding, and the form and the footer inside', () => {
+      expect(getComputedStyle(card().querySelector('.mc-card-body')!).padding).toBe('40px');
+
+      const form = card().querySelector('form')!.getBoundingClientRect();
+      const footer = card().querySelector('.auth-footer')!;
+      expect(footer.getBoundingClientRect().top).toBeCloseTo(form.bottom, 0);
+      expect(getComputedStyle(footer).paddingTop).toBe('8px');
+    });
+  });
+
   describe('buttons', () => {
     const buttonWith = (text: string): HTMLButtonElement | undefined =>
       fixture.debugElement
