@@ -48,6 +48,16 @@ describe('TenantMenuComponent', () => {
     expect(component.items()[2].label).toBe('New tenant');
   });
 
+  it('should show the image of the current tenant, only if it has one', () => {
+    const image = (): HTMLImageElement | null => fixture.nativeElement.querySelector('img');
+    expect(image()).toBeNull();
+    for (const image_url of ['https://example.com/a.png', 'https://example.com/b.png']) {
+      currentTenant$.next({ ...tenantA, image_url });
+      fixture.detectChanges();
+      expect(image()?.src).toBe(image_url);
+    }
+  });
+
   it('should trigger clickTenant and clickNew commands from menu items', () => {
     const items = component.items();
     items[0].command!({} as any);

@@ -4,7 +4,7 @@
         <ng-template #content class="w-full">
             <p class="flex items-center font-bold w-full">
                 @if (current()?.image_url) {
-                    <p-image src="https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg" alt="Image" width="40" height="40" [sizes]="" loading="lazy" imageClass="object-cover size-40px aspect-square rounded-sm" />
+                    <img loading="lazy" [src]="current()?.image_url" alt="" width="40" height="40" class="tenant-image" />
                 }
                 <span class="ml-2">{{current()?.name}}</span>
             </p>
