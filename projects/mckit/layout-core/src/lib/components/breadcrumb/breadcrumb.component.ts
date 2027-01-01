@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MCTooltipDirective } from '../../directives/tooltip.directive';
+import { MCTooltipDirective } from '@mckit/core';
 import { MCBreadcrumbItem } from '../../entities/breadcrumb-item';
 
 /** Where a page is in the application: the levels above it, usually with a link, and the page itself. */

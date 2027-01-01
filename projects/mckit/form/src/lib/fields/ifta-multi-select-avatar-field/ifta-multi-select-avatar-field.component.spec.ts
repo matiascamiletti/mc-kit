@@ -95,6 +95,26 @@ describe('IftaMultiSelectAvatarFieldComponent', () => {
     expect(component.hasImgError(null)).toBeTrue();
   });
 
+  it('should show the name of each user above the avatar, and the names of those who do not fit', () => {
+    control.setValue([1, 2, 3]);
+    fixture.detectChanges();
+    const texts = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.mc-avatar-item')).map(avatar => {
+      avatar.dispatchEvent(new Event('mouseenter'));
+      const text = document.querySelector('body > mc-tooltip')?.textContent?.trim();
+      avatar.dispatchEvent(new Event('mouseleave'));
+      return text;
+    });
+    expect(texts).toEqual(['Alice Smith', 'Bob', 'Charlie Brown']);
+  });
+
+  it('should describe the field with the names of all the selected users, for screen readers', () => {
+    control.setValue([1, 2, 3]);
+    fixture.detectChanges();
+    const id = fixture.nativeElement.querySelector('input[role="combobox"]').getAttribute('aria-describedby');
+    const avatars = Array.from(document.getElementById(id)!.querySelectorAll('[role="img"]'));
+    expect(avatars.map(avatar => avatar.getAttribute('aria-label'))).toEqual(['Alice Smith', 'Bob', 'Charlie Brown']);
+  });
+
   it('should trigger on_change and patch group values when control changes', () => {
     control.setValue([1, 2]);
     expect(group.get('count')?.value).toBe(2);

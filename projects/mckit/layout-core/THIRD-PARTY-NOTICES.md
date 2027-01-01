@@ -1,8 +1,7 @@
 # Third-party notices
 
-The tooltip, the breadcrumb, the search field and the `More options` button of `@mckit/layout-core` are own
-implementations. The default values of their theme variables (`--p-tooltip-*`, `--p-breadcrumb-*`, `--p-inputtext-*`,
-`--p-iconfield-*` and `--p-button-*`), and part of their styles and behavior, are derived from the MIT-licensed community
+The breadcrumb, the search field and the `More options` button of `@mckit/layout-core` are own implementations. The
+default values of their theme variables (`--p-breadcrumb-*`, `--p-inputtext-*`, `--p-iconfield-*` and `--p-button-*`), and part of their styles and behavior, are derived from the MIT-licensed community
 versions of [PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX (`@primeuix/themes`, `@primeuix/styles`,
 `@primeuix/utils`), under the following license:
 

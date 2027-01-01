@@ -2,7 +2,7 @@
   <!-- Topbar -->
   <header class="mc-ai-topbar flex items-center justify-between sticky top-0 z-50 px-4 backdrop-blur-sm flex-shrink-0">
     <div class="flex items-center gap-2">
-      <p-button icon="pi pi-bars" [text]="true" [rounded]="true" severity="secondary" (onClick)="toggleSidebar()" pTooltip="Toggle sidebar" tooltipPosition="bottom" />
+      <p-button icon="pi pi-bars" [text]="true" [rounded]="true" severity="secondary" (onClick)="toggleSidebar()" ariaLabel="Toggle sidebar" mcTooltip="Toggle sidebar" tooltipPosition="bottom" />
       <mc-print-service [id]="topbarLeftId" [isFlexRow]="true"></mc-print-service>
     </div>
     <div class="flex items-center gap-3">

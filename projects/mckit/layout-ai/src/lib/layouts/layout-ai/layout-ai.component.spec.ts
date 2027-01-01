@@ -38,6 +38,17 @@ describe('MCLayoutAI', () => {
     expect(sidebarService.isOpen()).toBeTrue();
   });
 
+  it('should name the button of the sidebar, and show its name below it', () => {
+    const button: HTMLElement = fixture.nativeElement.querySelector('header p-button');
+    expect(button.querySelector('button')!.getAttribute('aria-label')).toBe('Toggle sidebar');
+    button.dispatchEvent(new Event('mouseenter'));
+    const tooltip = document.querySelector('body > mc-tooltip > [role="tooltip"]')!;
+    expect(tooltip.textContent).toBe('Toggle sidebar');
+    expect(tooltip.getBoundingClientRect().top).toBeGreaterThanOrEqual(button.getBoundingClientRect().bottom);
+    button.dispatchEvent(new Event('mouseleave'));
+    expect(document.querySelector('body > mc-tooltip')).toBeNull();
+  });
+
   it('should toggle chat minimized state', () => {
     component.isChatMinimized.set(false);
     component.toggleChat();
