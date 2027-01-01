@@ -1,0 +1,123 @@
+/*
+ * The steps, as plain HTML. They are compiled along with the package and only reach this component, so applications have
+ * nothing to configure. Each value is the one of the theme of the application (`--p-*`) or a default one, and each rule is
+ * as strong as it was in the stepper of PrimeNG: see `button.css`, in `core`.
+ */
+*:where(.mc-step-list) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  font-family: var(--p-typography-font-family, inherit);
+  line-height: var(--p-typography-line-height, 1.5);
+}
+
+*:where(.mc-step) {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--p-stepper-step-gap, 0.875rem);
+  padding: var(--p-stepper-step-padding, 0.375rem);
+}
+
+*:where(.mc-step:last-of-type) {
+  flex: initial;
+}
+
+*:where(.mc-step-header) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-stepper-step-header-gap, 0.5rem);
+  padding: var(--p-stepper-step-header-padding, 0);
+  border: 0;
+  border-radius: var(--p-stepper-step-header-border-radius, var(--p-content-border-radius, 6px));
+  outline-color: transparent;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: outline-color var(--p-stepper-transition-duration, var(--p-transition-duration, 0.2s)), box-shadow var(--p-stepper-transition-duration, var(--p-transition-duration, 0.2s));
+}
+
+*:where(.mc-step-header):focus-visible {
+  outline: var(--p-stepper-step-header-focus-ring-width, var(--p-focus-ring-width, 1px)) var(--p-stepper-step-header-focus-ring-style, var(--p-focus-ring-style, solid)) var(--p-stepper-step-header-focus-ring-color, var(--p-focus-ring-color, var(--p-primary-color, light-dark(#10b981, #34d399))));
+  outline-offset: var(--p-stepper-step-header-focus-ring-offset, var(--p-focus-ring-offset, 2px));
+  box-shadow: var(--p-stepper-step-header-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+*:where(.mc-step-number) {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--p-stepper-step-number-size, 2rem);
+  height: var(--p-stepper-step-number-size, 2rem);
+  border: 2px solid var(--p-stepper-step-number-border-color, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+  border-radius: var(--p-stepper-step-number-border-radius, 50%);
+  background: var(--p-stepper-step-number-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  color: var(--p-stepper-step-number-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  font-size: var(--p-stepper-step-number-font-size, 1rem);
+  font-weight: var(--p-stepper-step-number-font-weight, 500);
+  line-height: var(--p-stepper-step-number-size, 2rem);
+}
+
+*:where(.mc-step-number)::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--p-stepper-step-number-border-radius, 50%);
+  box-shadow: var(--p-stepper-step-number-shadow, 0 0.5px 0 0 rgb(0 0 0 / 6%), 0 1px 1px 0 rgb(0 0 0 / 12%));
+}
+
+*:where(.mc-step-title) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--p-stepper-step-title-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  font-size: var(--p-stepper-step-title-font-size, var(--p-typography-font-size, 0.875rem));
+  font-weight: var(--p-stepper-step-title-font-weight, 500);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--p-stepper-transition-duration, var(--p-transition-duration, 0.2s));
+}
+
+*:where(.mc-step-separator) {
+  flex: 1 1 0;
+  width: 100%;
+  height: var(--p-stepper-separator-size, 2px);
+  background: var(--p-stepper-separator-background, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+  transition: background var(--p-stepper-transition-duration, var(--p-transition-duration, 0.2s));
+}
+
+/* The current step, and the lines of the ones before it. */
+*:where(.mc-step-active) .mc-step-header {
+  cursor: default;
+}
+
+*:where(.mc-step-active) .mc-step-number {
+  border-color: var(--p-stepper-step-number-active-border-color, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+  background: var(--p-stepper-step-number-active-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  color: var(--p-stepper-step-number-active-color, var(--p-primary-color, light-dark(#10b981, #34d399)));
+}
+
+*:where(.mc-step-active) .mc-step-title {
+  color: var(--p-stepper-step-title-active-color, var(--p-primary-color, light-dark(#10b981, #34d399)));
+}
+
+*:where(.mc-step:has(~ .mc-step-active)) .mc-step-separator {
+  background: var(--p-stepper-separator-active-background, var(--p-primary-color, light-dark(#10b981, #34d399)));
+}
+
+/* An empty line above and another below, as in PrimeNG. */
+*:where(.mc-step-panels) {
+  padding-block: 1lh;
+  color: var(--p-stepper-steppanel-color, var(--p-content-color, light-dark(#334155, #fff)));
+}

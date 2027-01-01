@@ -1,15 +1,15 @@
 
-import { Component, computed, effect, input, OnInit, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { Stepper, StepperModule } from 'primeng/stepper';
+import { Component, computed, effect, input, OnInit, output, signal, viewChild, viewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { MCConfigFormWizard, MCFormWizardStep } from '../../entities/mc-config-form-wizard';
 import { MCEventForm } from '../../entities/mc-event-form';
 import { MCForm } from '../form/form.component';
+import { MCStepPanelComponent } from '../step-panel/step-panel.component';
 import { MCConfigForm } from '../../entities/mc-config-form';
 import { StepButtonsField } from '../../fields/step-buttons-field/step-buttons-field.component';
 
 @Component({
   selector: 'mc-form-wizard',
-  imports: [StepperModule, MCForm],
+  imports: [MCForm, MCStepPanelComponent],
   templateUrl: './form-wizard.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-wizard.component.css'
@@ -17,8 +17,13 @@ import { StepButtonsField } from '../../fields/step-buttons-field/step-buttons-f
 export class MCFormWizard implements OnInit {
   config = input.required<MCConfigFormWizard>();
 
-  wizardStepper = viewChild<Stepper>('wizardStepper');
+  /** The number of the current step. The first one is 1. */
+  activeStep = signal<number>(1);
+
+  /** The form of the first step. */
   form = viewChild<MCForm>(MCForm);
+  /** The forms of all the steps, in order. */
+  forms = viewChildren<MCForm>(MCForm);
 
   onEvent = output<MCEventForm>();
 
@@ -49,13 +54,18 @@ export class MCFormWizard implements OnInit {
   }
 
   onClickNext(currentIndex: number): void {
-    this.itemPrivate = { ...this.itemPrivate, ...this.form()?.getValues() };
-    this.wizardStepper()?.updateValue(currentIndex + 2);
+    this.saveValues();
+    this.activeStep.set(currentIndex + 2);
   }
 
   onClickBack(currentIndex: number): void {
-    this.itemPrivate = { ...this.itemPrivate, ...this.form()?.getValues() };
-    this.wizardStepper()?.updateValue(currentIndex);
+    this.saveValues();
+    this.activeStep.set(currentIndex);
+  }
+
+  /** Puts the values of every step in the item. If two steps have the same field, the one of the first step is used. */
+  private saveValues(): void {
+    this.itemPrivate = Object.assign({}, this.itemPrivate, ...this.forms().map(form => form.getValues()).reverse());
   }
 
   onEventForm(event: MCEventForm) {
@@ -67,7 +77,7 @@ export class MCFormWizard implements OnInit {
         this.onClickNext(event.content);
         break;
       case 'submit':
-          this.itemPrivate = { ...this.itemPrivate, ...this.form()?.getValues() };
+          this.saveValues();
           this.onEvent.emit(MCEventForm.init('submit', this.itemPrivate));
           break;
       default:
