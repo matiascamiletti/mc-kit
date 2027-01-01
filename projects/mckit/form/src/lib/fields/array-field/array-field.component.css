@@ -1,3 +1,44 @@
 @import "../../../../../core/src/lib/styles/button.css";
 /* `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the application: the buttons of a row keep their width when the title of the panel leaves no room. */
-@source inline("mc-button mc-button-text-secondary mc-button-text-danger mc-button-link mc-button-icon-only mc-button-round mc-button-icon shrink-0");
+@source inline("mc-button mc-button-text-secondary mc-button-text-danger mc-button-link mc-button-icon-only mc-button-round mc-button-icon shrink-0 mc-panel mc-panel-header mc-panel-title mc-panel-content");
+
+/*
+ * The panel of each row. Each value is the one of the theme of the application (`--p-*`) or a default one, and each rule is
+ * as strong as it was in the panel of PrimeNG: see `button.css`.
+ */
+@utility mc-panel {
+  *:where(&) {
+    border: 1px solid var(--p-panel-border-color, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+    border-radius: var(--p-panel-border-radius, var(--p-content-border-radius, 6px));
+    background: var(--p-panel-background, var(--p-content-background, light-dark(#fff, #18181b)));
+    color: var(--p-panel-color, var(--p-content-color, light-dark(#334155, #fff)));
+    font-family: var(--p-typography-font-family, inherit);
+    line-height: var(--p-typography-line-height, 1.5);
+  }
+}
+
+@utility mc-panel-header {
+  *:where(&) {
+    @apply flex items-center justify-between;
+
+    padding: var(--p-panel-header-padding, 1rem);
+    border: solid var(--p-panel-header-border-color, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+    border-width: var(--p-panel-header-border-width, 0);
+    border-radius: var(--p-panel-header-border-radius, 0);
+    background: var(--p-panel-header-background, transparent);
+    color: var(--p-panel-header-color, var(--p-text-color, light-dark(#334155, #fff)));
+  }
+}
+
+@utility mc-panel-title {
+  *:where(&) {
+    font-size: var(--p-panel-title-font-size, var(--p-typography-font-size, 0.875rem));
+    font-weight: var(--p-panel-title-font-weight, 600);
+  }
+}
+
+@utility mc-panel-content {
+  *:where(&) {
+    padding: var(--p-panel-content-padding, 0 1rem 1rem 1rem);
+  }
+}

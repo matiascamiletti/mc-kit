@@ -1,19 +1,24 @@
+@let title = field().config?.labelTitlePanel;
+
 <div class="mc-array-form w-full {{field().config.classes}} flex flex-col gap-2">
   @for (row of formArray().controls; track row; let i = $index) {
-    <div>
-      <p-panel [header]="$safeNavigationMigration(field().config?.labelTitlePanel)">
-        <ng-template #icons>
-          <div class="flex gap-2">
-            @if(field().config.allow_order) {
-              <button type="button" (click)="moveItem(i, -1)" [disabled]="i === 0" aria-label="Move up"
-                class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-arrow-up" aria-hidden="true"></span></button>
-              <button type="button" (click)="moveItem(i, 1)" [disabled]="i === formArray().length - 1" aria-label="Move down"
-                class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-arrow-down" aria-hidden="true"></span></button>
-            }
-            <button type="button" (click)="onClickRemove(i)" aria-label="Remove"
-              class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
-          </div>
-        </ng-template>
+    <div class="mc-panel">
+      <div class="mc-panel-header">
+        @if (title) {
+          <span class="mc-panel-title">{{ title }}</span>
+        }
+        <div class="flex gap-2">
+          @if(field().config.allow_order) {
+            <button type="button" (click)="moveItem(i, -1)" [disabled]="i === 0" aria-label="Move up"
+              class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-arrow-up" aria-hidden="true"></span></button>
+            <button type="button" (click)="moveItem(i, 1)" [disabled]="i === formArray().length - 1" aria-label="Move down"
+              class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-arrow-down" aria-hidden="true"></span></button>
+          }
+          <button type="button" (click)="onClickRemove(i)" aria-label="Remove"
+            class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round shrink-0"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="mc-panel-content" [attr.role]="title ? 'region' : null" [attr.aria-label]="title || null">
         <div [formGroup]="row" class="mc-array-group-form flex flex-col gap-2 w-full">
           @for (subfield of field().config.fields; track $index) {
             <div class="{{ field().config?.containerFieldClass }} {{ subfield.config?.parentContainerClass }}">
@@ -21,7 +26,7 @@
             </div>
           }
         </div>
-      </p-panel>
+      </div>
     </div>
   }
 </div>
