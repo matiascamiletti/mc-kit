@@ -31,4 +31,10 @@ describe('MCMiniResumeCard', () => {
     expect(el.querySelector('.title')?.textContent).toBe('Monthly');
     expect(el.querySelector('.value')?.textContent).toBe('$12,500');
   });
+
+  it('should show them in the card of MC Kit', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('p-card')).toBeNull();
+    expect(el.querySelector('.mc-mini-resume-card-container.mc-card .mc-card-content .value')).not.toBeNull();
+  });
 });

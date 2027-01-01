@@ -3,10 +3,6 @@
   padding: 0;
 }
 
-:host ::ng-deep .p-card .p-card-content {
-  padding: 0;
-}
-
 /*
  * The breadcrumbs of the content inherit it from the host. The one of the page has it directly, so the CSS that the
  * application has for `mc-breadcrumb` does not change it.
