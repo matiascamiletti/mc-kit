@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { IconFieldModule } from 'primeng/iconfield';
-import { InputTextModule } from 'primeng/inputtext';
 import { TestTableService, Product } from './test-table.service';
 import { inject } from '@angular/core';
 
@@ -21,7 +20,6 @@ import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api
     CommonModule,
     TableModule,
     IconFieldModule,
-    InputTextModule,
     MCFilterButton,
     MCToastComponent,
     TagModule,
