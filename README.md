@@ -139,6 +139,11 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of these icons: CSS for `p-iconfield`, `.p-iconfield`, `p-inputicon` or `.p-inputicon` no longer reaches them. Use `.mc-icon-field` and `.mc-icon-field-icon` instead, or the variables of the theme, for example `mc-auth-basic { --p-iconfield-icon-color: #0ea5e9; }`.
   - Only if your preset customizes the `iconfield` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these icons are not in that layer, so your CSS has to be stronger.
+- **Done:** the blocks before and after the number of the `IftaCurrencyField` field, of `@mckit/form`, are now plain HTML. The field looks the same, so no changes are needed when updating. The label and the number are still the ones of PrimeNG.
+  - `IftaCurrencyField.init('price', 'Price', { prepended: '$', appended: 'USD' })` now shows those blocks. Before, `init` ignored both options: if you give them and do not want the blocks, remove them.
+  - Only if your CSS changes the look of this field: CSS for `p-inputgroup`, `.p-inputgroup`, `p-inputgroup-addon` or `.p-inputgroupaddon` no longer reaches it. Use `.mc-input-group` and `.mc-input-group-addon` instead, or the variables of the theme, for example `mc-ifta-currency-field { --p-inputgroup-addon-background: #f1f5f9; }`.
+  - Only if your preset customizes the `inputgroup` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: these blocks are not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
