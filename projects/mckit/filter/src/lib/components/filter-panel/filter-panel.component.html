@@ -2,10 +2,9 @@
   <ng-container *ngTemplateOutlet="filterContent"></ng-container>
 </mc-popover>
 
-<p-dialog #dialog [visible]="dialogVisible()" (visibleChange)="dialogVisible.set($event)" [modal]="true"
-  [style]="{width: '90vw'}" [draggable]="false" [resizable]="false" [closeOnEscape]="true" [closable]="true">
+<mc-dialog #dialog ariaLabel="Filters" width="90vw" [(visible)]="dialogVisible">
   <ng-container *ngTemplateOutlet="filterContent"></ng-container>
-</p-dialog>
+</mc-dialog>
 
 <ng-template #filterContent>
   @if (filterStorage() != undefined) {

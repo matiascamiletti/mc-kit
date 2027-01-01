@@ -99,6 +99,22 @@ describe('MCFilterPanelComponent', () => {
     expect(popover()).toBeNull();
   });
 
+  it('should show the filters in a dialog on mobile, and give the focus back to the button', () => {
+    const dialog = () => document.querySelector('body > .mc-dialog-mask > [role="dialog"]');
+    const button = fixture.nativeElement.appendChild(document.createElement('button')) as HTMLButtonElement;
+    button.addEventListener('click', event => component.toggle(event));
+    component.isMobile.set(true);
+    button.click();
+    fixture.detectChanges();
+    expect(dialog()!.getAttribute('aria-label')).toBe('Filters');
+    expect(dialog()!.contains(document.activeElement)).toBeTrue();
+    document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(component.dialogVisible()).toBeFalse();
+    expect(dialog()).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
   it('should handle window resize', () => {
     const checkSpy = spyOn(component, 'checkScreenSize').and.callThrough();
     component.onResize(new Event('resize'));
