@@ -6,7 +6,7 @@ import { OdataPageComponent } from '../odata-page/odata-page.component';
 import { MCActionsColumn, MCTdTemplateDirective, MCThTemplateDirective } from '../../../../../mckit/table/src/public-api';
 import { MCItemGridTemplateDirective, MCRightHeaderTemplateDirective } from '../../../../../mckit/odata/src/public-api';
 import { CheckboxModule } from 'primeng/checkbox';
-import { CardModule } from 'primeng/card';
+import { MCCardComponent } from '@mckit/core';
 
 @Component({
   selector: 'app-odata-grid-page',
@@ -15,7 +15,7 @@ import { CardModule } from 'primeng/card';
     MCPageTitleComponent,
     MCOdataGridPage,
     MCItemGridTemplateDirective,
-    CardModule,
+    MCCardComponent,
     MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule
   ],
   templateUrl: './odata-grid-page.component.html',
