@@ -2,7 +2,6 @@
 import { Component, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MCComponent, MCCoreComponent } from '@mckit/core';
 import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
 import { ImageModule } from 'primeng/image';
 import { SplitButtonModule } from 'primeng/splitbutton';
@@ -12,7 +11,7 @@ import { Subscription, tap } from 'rxjs';
 
 @Component({
   selector: 'mc-tenant-menu',
-  imports: [MenuModule, ButtonModule, ImageModule, SplitButtonModule],
+  imports: [MenuModule, ImageModule, SplitButtonModule],
   templateUrl: './tenant-menu.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tenant-menu.component.scss'
