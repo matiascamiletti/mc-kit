@@ -57,7 +57,7 @@ export class FormPageComponent implements OnInit {
     config.fields = [
       IftaTextField.init('firstname', 'Firstname', { validators: [Validators.required] }),
       IftaTextField.init('lastname', 'Lastname'),
-      IftaPasswordField.init('password', 'Password'),
+      IftaPasswordField.init('password', 'Password', { extra: { feedback: true } }),
       MCField.initCustom('open-modal', OpenModalFieldComponent, {}),
       RowField.init([
         IftaTextField.init('email', 'Email'),
