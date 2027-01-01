@@ -4,20 +4,19 @@ import { MCForm } from '../form/form.component';
 import { MCFormModal } from '../form-modal/form-modal.component';
 import { MCConfigHttpModalForm } from '../../entities/mc-config-http-modal-form';
 import { catchError, Subscription, take } from 'rxjs';
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
+import { MCToastComponent, MCToastService } from '@mckit/core';
 
 @Component({
   selector: 'mc-http-form-modal',
-  imports: [MCForm, ToastModule],
-  providers: [MessageService],
+  imports: [MCForm, MCToastComponent],
+  providers: [MCToastService],
   templateUrl: './http-form-modal.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './http-form-modal.component.css'
 })
 export class MCHttpFormModal extends MCFormModal implements OnInit, AfterViewInit, OnDestroy {
 
-  messageService = inject(MessageService);
+  messageService = inject(MCToastService);
 
   override formConfig = signal<MCConfigHttpModalForm>(new MCConfigHttpModalForm());
 
