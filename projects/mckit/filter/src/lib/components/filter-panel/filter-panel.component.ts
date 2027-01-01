@@ -23,7 +23,7 @@ import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCResultFilter } from '../../entities/result';
 import { MCConfigFilter } from '../../entities/config';
 import { MCItemFilter } from '../../entities/item-filter';
-import { Popover, PopoverModule } from 'primeng/popover';
+import { MCPopoverComponent } from '@mckit/core';
 import { Dialog, DialogModule } from 'primeng/dialog';
 import { FilterStore, MCFilterStore } from '../../stores/filter.store';
 import { MCFilterTypePanel } from '../../entities/type-panel';
@@ -37,7 +37,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
   selector: 'mc-filter-panel',
   imports: [
     CommonModule,
-    PopoverModule,
+    MCPopoverComponent,
     DialogModule,
     AdvancedFiltersPanelComponent,
     QuickFilterPanelComponent,
@@ -48,7 +48,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
 })
 export class MCFilterPanelComponent implements OnInit {
 
-  overlayPanel: Signal<Popover> = viewChild.required('overlayPanel');
+  overlayPanel: Signal<MCPopoverComponent> = viewChild.required('overlayPanel');
   dialog: Signal<Dialog> = viewChild.required('dialog');
 
   filterNavigationService = inject(MCFilterNavigationService);

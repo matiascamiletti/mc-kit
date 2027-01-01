@@ -4,6 +4,7 @@ import { StorageMap } from '@ngx-pwa/local-storage';
 import { of } from 'rxjs';
 import { MCFilterPanelComponent } from './filter-panel.component';
 import { MCFilter } from '../../entities/filter';
+import { MCResultFilter } from '../../entities/result';
 import { MCFilterTypePanel } from '../../entities/type-panel';
 
 describe('MCFilterPanelComponent', () => {
@@ -71,6 +72,31 @@ describe('MCFilterPanelComponent', () => {
     const ev = new Event('click');
     component.toggle(ev);
     expect(toggleSpy).toHaveBeenCalledWith(ev);
+  });
+
+  it('should stay open while an option is chosen in a list that goes in the body', async () => {
+    const popover = () => document.querySelector('body > .mc-popover');
+    const button = fixture.nativeElement.appendChild(document.createElement('button')) as HTMLButtonElement;
+    button.addEventListener('click', event => component.toggle(event));
+    const click = async (element: HTMLElement) => {
+      element.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      element.click();
+      fixture.detectChanges();
+      // The list goes to the body when it starts to open.
+      await new Promise(resolve => setTimeout(resolve, 50));
+      fixture.detectChanges();
+    };
+    component.isMobile.set(false);
+    component.filterStorage()?.addResult(new MCResultFilter());
+    await click(button);
+    await click(popover()!.querySelector<HTMLElement>('.filter .p-select')!);
+    const option = document.querySelector<HTMLElement>('.p-select-option')!;
+    expect(popover()!.contains(option)).toBeFalse();
+    await click(option);
+    expect(component.filterStorage()?.getResults()[0].filter?.key).toBe('name');
+    expect(popover()).not.toBeNull();
+    await click(document.body);
+    expect(popover()).toBeNull();
   });
 
   it('should handle window resize', () => {
