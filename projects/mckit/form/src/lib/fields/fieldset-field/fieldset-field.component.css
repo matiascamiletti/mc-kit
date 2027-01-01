@@ -1,0 +1,32 @@
+/*
+ * Each value is the one of the theme of the application (`--p-*`) or a default one, and each rule is as strong as it was in
+ * the fieldset of PrimeNG: see `core/src/lib/styles/button.css`.
+ */
+*:where(.mc-fieldset) {
+  margin: 0;
+  padding: var(--p-fieldset-padding, 0 1rem 1rem 1rem);
+  border: 1px solid var(--p-fieldset-border-color, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+  border-radius: var(--p-fieldset-border-radius, var(--p-content-border-radius, 6px));
+  background: var(--p-fieldset-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  color: var(--p-fieldset-color, var(--p-content-color, light-dark(#334155, #fff)));
+  font-family: var(--p-typography-font-family, inherit);
+  line-height: var(--p-typography-line-height, 1.5);
+}
+
+*:where(.mc-fieldset-legend) {
+  padding: var(--p-fieldset-legend-padding, 0.375rem 0.625rem);
+  border: solid var(--p-fieldset-legend-border-color, transparent);
+  border-width: var(--p-fieldset-legend-border-width, 1px);
+  border-radius: var(--p-fieldset-legend-border-radius, var(--p-content-border-radius, 6px));
+  background: var(--p-fieldset-legend-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  color: var(--p-fieldset-legend-color, var(--p-content-color, light-dark(#334155, #fff)));
+}
+
+*:where(.mc-fieldset-title) {
+  font-size: var(--p-fieldset-legend-font-size, var(--p-typography-font-size, 0.875rem));
+  font-weight: var(--p-fieldset-legend-font-weight, 600);
+}
+
+*:where(.mc-fieldset-form) {
+  padding: var(--p-fieldset-content-padding, 0);
+}
