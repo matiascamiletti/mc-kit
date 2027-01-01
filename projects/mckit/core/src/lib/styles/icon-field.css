@@ -1,0 +1,28 @@
+/*
+ * An icon at the start of a text field, as plain HTML. The text field leaves room for it with `mc-input-text-icon`:
+ *
+ *   <div class="mc-icon-field">
+ *     <span class="mc-icon-field-icon pi pi-search" aria-hidden="true"></span>
+ *     <input type="text" class="mc-input-text mc-input-text-icon" />
+ *   </div>
+ *
+ * Each component that has one imports this file in its stylesheet, along with `input-text.css`, which explains how these
+ * files work.
+ */
+
+*:where(.mc-icon-field) {
+  display: block;
+  position: relative;
+}
+
+/* A click on the icon goes to the field. */
+*:where(.mc-icon-field-icon) {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  inset-inline-start: var(--p-form-field-padding-x, 0.625rem);
+  margin-top: calc(var(--p-icon-size, 0.875rem) / -2);
+  color: var(--p-iconfield-icon-color, var(--p-form-field-icon-color, light-dark(#94a3b8, #a1a1aa)));
+  line-height: 1;
+  pointer-events: none;
+}
