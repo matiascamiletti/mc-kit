@@ -79,6 +79,10 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this panel: CSS for `.p-popover` no longer reaches it. Use `.mc-popover` and `.mc-popover-arrow` instead, or the variables of the theme, for example `:root { --p-popover-border-radius: 0; }`.
   - Only if your preset customizes the `popover` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this panel is not in that layer, so your CSS has to be stronger.
+- **Done:** the divider of the `DividerField` field, of `@mckit/form`, and the line of the quick and advanced filters panels, of `@mckit/filter`, are now plain HTML. They look the same, so no changes are needed when updating.
+  - Only if your CSS changes the look of these dividers: CSS for `p-divider` or `.p-divider` no longer reaches them. Use `.mc-divider` and `.mc-divider-content` instead, or the variables of the theme, for example `mc-divider-field { --p-divider-horizontal-margin: 2rem 0; }`.
+  - Only if your preset customizes the `divider` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: these dividers are not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
