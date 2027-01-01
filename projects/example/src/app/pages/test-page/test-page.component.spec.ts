@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { TestPageComponent } from './test-page.component';
 
@@ -8,7 +9,8 @@ describe('TestPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TestPageComponent]
+      imports: [TestPageComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 

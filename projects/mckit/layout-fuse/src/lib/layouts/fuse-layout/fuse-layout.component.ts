@@ -3,12 +3,11 @@ import { afterNextRender, Component, inject, signal, Signal, ChangeDetectionStra
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterModule } from '@angular/router';
 import { PrintServiceComponent } from '@mckit/core';
 import { ID_FOOTER_MC_COMPONENT, ID_SIDEBAR_MC_COMPONENT, ID_TOPBAR_MC_COMPONENT, MCSidebarService } from '@mckit/layout-core';
-import { ButtonModule } from 'primeng/button';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { MCSpinnerComponent } from '@mckit/loader';
 
 @Component({
   selector: 'mc-fuse-layout',
-  imports: [CommonModule, RouterModule, PrintServiceComponent, ButtonModule, ProgressSpinnerModule],
+  imports: [CommonModule, RouterModule, PrintServiceComponent, MCSpinnerComponent],
   templateUrl: './fuse-layout.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fuse-layout.component.scss'

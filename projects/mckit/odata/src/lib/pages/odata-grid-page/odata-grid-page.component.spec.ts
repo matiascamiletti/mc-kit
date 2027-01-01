@@ -1,8 +1,31 @@
+import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { MCApiRestHttpService, MCColumn } from '@mckit/core';
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { of } from 'rxjs';
+import { MCItemGridTemplateDirective } from '../../directives/item-grid-template.directive';
 import { MCOdataGridLayoutType, MCOdataGridPage } from './odata-grid-page.component';
+
+interface User {
+  id: number;
+  name: string;
+}
+
+@Component({
+  imports: [MCItemGridTemplateDirective, MCOdataGridPage],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <mc-odata-grid-page [columns]="columns" [httpService]="httpService" [gridDisabled]="isGridDisabled()">
+      <ng-template mcItemGridTemplate let-user><p class="user">{{ user.name }}</p></ng-template>
+    </mc-odata-grid-page>`
+})
+class UsersPage {
+  readonly columns: MCColumn[] = [{ field: 'name', title: 'Name', isShow: true }];
+  readonly httpService = { list: () => of({ data: [{ id: 1, name: 'Ana' }], total: 1 }) } as unknown as MCApiRestHttpService<User>;
+  readonly isGridDisabled = signal(false);
+  readonly page = viewChild.required(MCOdataGridPage);
+}
 
 describe('MCOdataGridPage', () => {
   let component: MCOdataGridPage;
@@ -41,5 +64,96 @@ describe('MCOdataGridPage', () => {
 
     component.changeLayout(MCOdataGridLayoutType.TABLE);
     expect(component.layoutType()).toBe(MCOdataGridLayoutType.TABLE);
+  });
+
+  describe('buttons of the layouts', () => {
+    const info = ['rgb(14, 165, 233)', 'rgb(255, 255, 255)'];
+    const secondary = ['rgb(241, 245, 249)', 'rgb(71, 85, 105)'];
+    let users: ComponentFixture<UsersPage>;
+
+    const page = (): HTMLElement => users.nativeElement;
+    const button = (name: string): HTMLButtonElement => page().querySelector(`button[aria-label="${name}"]`)!;
+    const press = (name: string): void => {
+      button(name).click();
+      users.detectChanges();
+    };
+    const colors = (): string[][] => ['Table', 'Grid'].map((name) => {
+      const { backgroundColor, color } = getComputedStyle(button(name));
+      return [backgroundColor, color];
+    });
+
+    beforeEach(() => {
+      users = TestBed.createComponent(UsersPage);
+      page().style.cssText = '--p-button-transition-duration: 0s;';
+      users.detectChanges();
+      users.componentInstance.page().loadItems();
+      users.detectChanges();
+    });
+
+    it('should be plain HTML with their name and their icon, and not send the form that contains them', () => {
+      const parts = ['Table', 'Grid'].map((name) => {
+        const icon = button(name).querySelector('.pi');
+        return [button(name).type, icon?.className, icon?.getAttribute('aria-hidden')];
+      });
+
+      expect(page().querySelector('p-button')).toBeNull();
+      expect(parts).toEqual([['button', 'mc-button-icon pi pi-list', 'true'], ['button', 'mc-button-icon pi pi-table', 'true']]);
+    });
+
+    it('should show the items as a table or as a grid, and highlight the chosen one', () => {
+      const shown = (): Array<boolean | string[]> => [
+        !!page().querySelector('mc-table'), Array.from(page().querySelectorAll('.user')).map(({ textContent }) => textContent ?? '')
+      ];
+      expect(shown()).toEqual([true, []]);
+      expect(colors()).toEqual([info, secondary]);
+
+      press('Grid');
+      expect(shown()).toEqual([false, ['Ana']]);
+      expect(colors()).toEqual([secondary, info]);
+
+      press('Table');
+      expect(shown()).toEqual([true, []]);
+      expect(colors()).toEqual([info, secondary]);
+    });
+
+    it('should not be there when the grid is turned off', () => {
+      users.componentInstance.isGridDisabled.set(true);
+      users.detectChanges();
+
+      expect([button('Table'), button('Grid')]).toEqual([null!, null!]);
+    });
+
+    it('should have the size of the others, with the icon in the center', () => {
+      ['Table', 'Grid'].forEach((name) => {
+        const [box, icon] = [button(name), button(name).querySelector('.pi')!].map((element) => element.getBoundingClientRect());
+
+        expect([box.width, box.height]).withContext(name).toEqual([36, 35]);
+        expect(icon.left + icon.width / 2 - box.left).withContext(name).toBeCloseTo(18, 1);
+      });
+    });
+
+    it('should have their dark look', () => {
+      page().style.setProperty('color-scheme', 'dark');
+
+      expect(colors()).toEqual([['rgb(56, 189, 248)', 'rgb(8, 47, 73)'], ['rgb(39, 39, 42)', 'rgb(212, 212, 216)']]);
+    });
+
+    it('should show a ring of their own color when the keyboard focuses them', () => {
+      const rings = ['Table', 'Grid'].map((name) => {
+        button(name).focus({ focusVisible: true } as FocusOptions);
+        const { outlineColor, outlineOffset, outlineStyle, outlineWidth } = getComputedStyle(button(name));
+        return [outlineStyle, outlineWidth, outlineOffset, outlineColor];
+      });
+
+      expect(rings).toEqual([['solid', '1px', '2px', 'rgb(14, 165, 233)'], ['solid', '1px', '2px', 'rgb(71, 85, 105)']]);
+    });
+
+    it('should follow the theme of the application', () => {
+      page().style.cssText += `
+        --p-button-info-background: rgb(1, 1, 1); --p-button-info-color: rgb(2, 2, 2);
+        --p-button-secondary-background: rgb(3, 3, 3); --p-button-secondary-color: rgb(4, 4, 4);`;
+
+      expect(colors()).toEqual([['rgb(1, 1, 1)', 'rgb(2, 2, 2)'], ['rgb(3, 3, 3)', 'rgb(4, 4, 4)']]);
+    });
   });
 });

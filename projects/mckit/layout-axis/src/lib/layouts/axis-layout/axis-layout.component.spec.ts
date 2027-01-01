@@ -57,6 +57,10 @@ describe('MCAxisLayoutComponent', () => {
     return fixture.nativeElement.querySelector('.layout-sidebar');
   }
 
+  function closeButton(): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('.layout-sidebar-close-button button');
+  }
+
   beforeEach(() => setViewportWidth(DESKTOP_WIDTH));
 
   describe('on desktop', () => {
@@ -75,6 +79,17 @@ describe('MCAxisLayoutComponent', () => {
       expect(ids).toContain(ID_TOPBAR_MC_COMPONENT + '_right');
       expect(ids).toContain(ID_FOOTER_MC_COMPONENT);
       expect(ids).toHaveLength(5);
+    });
+
+    it('should give the color of the sidebar only to the text buttons inside it', () => {
+      const colorOf = (classes: string): string => {
+        sidebarElement().insertAdjacentHTML('beforeend', `<div style="color: red"><button class="${classes}"></button></div>`);
+        return getComputedStyle(sidebarElement().lastElementChild!.firstElementChild!).color;
+      };
+      const sidebarColor = 'var(--mc-axis-sidebar-text)';
+
+      expect(['p-button p-button-text', 'mc-button mc-button-text-primary', 'mc-button mc-button-text-secondary', 'mc-button mc-button-primary'].map(colorOf))
+        .toEqual([sidebarColor, sidebarColor, sidebarColor, 'rgb(255, 0, 0)']);
     });
 
     it('should render a router outlet for the child pages', () => {
@@ -124,6 +139,7 @@ describe('MCAxisLayoutComponent', () => {
       await fixture.whenStable();
       expect(component.isRouteLoading()).toBe(true);
       expect(fixture.nativeElement.querySelector('.route-loading-overlay')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.route-loading-overlay > mc-spinner')?.getAttribute('aria-label')).toBe('loading');
 
       routerEvents.next(new NavigationEnd(1, '/axis', '/axis'));
       await fixture.whenStable();
@@ -186,12 +202,65 @@ describe('MCAxisLayoutComponent', () => {
     it('should close the drawer from the close button', async () => {
       sidebarService.isOpen.set(true);
       await fixture.whenStable();
+      expect(sidebarElement().classList.contains('open')).toBe(true);
 
-      const closeButton: HTMLElement = fixture.nativeElement.querySelector('.layout-sidebar-close-button button');
-      closeButton.click();
+      closeButton().click();
       await fixture.whenStable();
 
       expect(sidebarService.isOpen()).toBe(false);
+      expect(sidebarElement().classList.contains('open')).toBe(false);
+      expect(fixture.nativeElement.querySelector('.layout-sidebar-overlay')).toBeNull();
+    });
+  });
+
+  describe('button to close the sidebar', () => {
+    beforeEach(async () => createComponent());
+
+    /**
+     * The values that the styles of the page give to a property of the button, in order. jsdom does not sort the rules with
+     * `:where()` like a browser, so `getComputedStyle` is not valid here. It has no mouse either: `.hovered` is its `:hover`.
+     */
+    const declared = (property: string): string[] =>
+      [...document.styleSheets]
+        .flatMap(({ cssRules }) => [...cssRules] as CSSStyleRule[])
+        .filter(({ selectorText }) => selectorText && closeButton().matches(selectorText.replaceAll(':hover', '.hovered')))
+        .map(({ style }) => style.getPropertyValue(property))
+        .filter(Boolean);
+
+    it('should be plain HTML with its name and its icon', () => {
+      const icon = closeButton().querySelector('.pi');
+
+      expect(fixture.nativeElement.querySelector('p-button')).toBeNull();
+      expect([closeButton().type, closeButton().getAttribute('aria-label')]).toEqual(['button', 'Close menu']);
+      expect([icon?.className, icon?.getAttribute('aria-hidden')]).toEqual(['mc-button-icon pi pi-times', 'true']);
+    });
+
+    it('should be a secondary text button, round and with only an icon', () => {
+      expect([...closeButton().classList]).toEqual(['mc-button', 'mc-button-text-secondary', 'mc-button-icon-only', 'mc-button-round']);
+    });
+
+    it('should be only on phones', () => {
+      expect(closeButton().parentElement!.classList.contains('md:hidden')).toBe(true);
+    });
+
+    it('should take the focus of the keyboard', () => {
+      closeButton().focus();
+
+      expect(document.activeElement).toBe(closeButton());
+    });
+
+    it('should bring its own styles, without the Tailwind of the application', () => {
+      expect(declared('cursor')).toEqual(['pointer']);
+      expect(declared('width')).toEqual(['var(--p-button-icon-only-width, 2.25rem)']);
+      expect(declared('border-radius')).toContain('50%');
+    });
+
+    it('should have the color of the sidebar, and the one of the theme under the mouse', () => {
+      expect(declared('color').at(-1)).toBe('var(--mc-axis-sidebar-text)');
+
+      closeButton().classList.add('hovered');
+
+      expect(declared('color').at(-1)).toBe('var(--mc-button-color)');
     });
   });
 });

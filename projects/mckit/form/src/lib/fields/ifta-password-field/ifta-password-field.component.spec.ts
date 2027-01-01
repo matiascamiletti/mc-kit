@@ -38,4 +38,54 @@ describe('IftaPasswordFieldComponent', () => {
     expect(control.value.length).toBe(16);
     expect(control.dirty).toBeTrue();
   });
+
+  describe('button that generates a password', () => {
+    const button = (): HTMLButtonElement => fixture.nativeElement.querySelector('button');
+
+    it('should be plain HTML, with its name and its icon, and not send the form that contains it', () => {
+      expect(fixture.nativeElement.querySelector('p-button')).toBeNull();
+      expect([button().type, button().getAttribute('aria-label'), button().textContent?.trim()]).toEqual(['button', 'Generate password', '']);
+      expect([button().firstElementChild?.className, button().firstElementChild?.getAttribute('aria-hidden')]).toEqual(['mc-button-icon pi pi-sync', 'true']);
+    });
+
+    it('should say what it does under the mouse', () => {
+      expect(button().title).toBe('Generate password');
+    });
+
+    it('should write a new password in the field each time', () => {
+      button().click();
+      const first: string = control.value;
+      button().click();
+
+      expect([first.length, control.value.length, control.dirty]).toEqual([16, 16, true]);
+      expect(control.value).not.toBe(first);
+    });
+
+    it('should stay at the top of the row, as high as the other buttons, also without the Tailwind of the application', () => {
+      const row = button().parentElement!;
+      row.style.cssText = 'display: flex; height: 60px';
+
+      expect(button().classList.contains('self-start')).toBeTrue();
+      expect([getComputedStyle(button()).height, button().offsetTop - row.offsetTop]).toEqual(['35px', 0]);
+    });
+
+    it('should keep its width when the row is too narrow, also without the Tailwind of the application', () => {
+      button().parentElement!.style.cssText = 'display: flex; width: 20px';
+
+      expect(getComputedStyle(button()).width).toBe('36px');
+    });
+
+    it('should have its look without the theme and the Tailwind of the application', () => {
+      const { backgroundColor, color, cursor, height, width } = getComputedStyle(button());
+
+      expect([backgroundColor, color, width, height, cursor]).toEqual(['rgb(241, 245, 249)', 'rgb(71, 85, 105)', '36px', '35px', 'pointer']);
+    });
+
+    it('should follow the theme of the application', () => {
+      fixture.nativeElement.style.cssText = '--p-button-transition-duration: 0s; --p-button-secondary-background: rgb(1, 1, 1); --p-button-icon-only-width: 40px;';
+      const { backgroundColor, width } = getComputedStyle(button());
+
+      expect([backgroundColor, width]).toEqual(['rgb(1, 1, 1)', '40px']);
+    });
+  });
 });

@@ -1,7 +1,7 @@
 <div class="mc-page-heading-container">
   @if (hasBreadcrumb()) {
     <div class="mc-page-heading-breadcrumb">
-      <p-breadcrumb [model]="breadcrumb()"></p-breadcrumb>
+      <mc-breadcrumb [items]="breadcrumb()" />
     </div>
   }
 

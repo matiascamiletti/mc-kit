@@ -1,16 +1,15 @@
-<p-table [value]="items()" [paginator]="paginator()" [rows]="response()?.per_page ?? 50"
-  [totalRecords]="response()?.total ?? 0" [rowsPerPageOptions]="[5, 10, 20, 50]" (onPage)="onPageChange($event)"
-  [sortField]="sortField()" [sortOrder]="sortOrder()" (onSort)="onSortChange($event)" [customSort]="true"
-  (sortFunction)="customSort($event)" [lazy]="true" class="w-full" [selectionMode]="selectionMode()"
-  (onRowSelect)="onRowSelectChange($event)" (onRowUnselect)="onRowUnselectChange($event)">
+<p-table class="w-full" [rows]="items()" [paginator]="paginator()" [pageSize]="response()?.per_page ?? 50"
+  [total]="response()?.total ?? 0" [sortField]="sortField()" [sortOrder]="sortOrder()" [selectionMode]="selectionMode()"
+  (page)="onPageChange($event)" (sortChange)="onSortChange($event)" (rowSelect)="onRowSelectChange($event)"
+  (rowUnselect)="onRowUnselectChange($event)">
   <ng-template #header>
     <tr>
       @for (column of columnsPrinted(); track column) {
       @if (isThTemplate(column.field)) {
-      <th [pSortableColumn]="column.isSortable ? column.field : undefined"><ng-container
+      <th [mcSortableColumn]="column.isSortable ? column.field : undefined"><ng-container
           [ngTemplateOutlet]="getThTemplate(column.field)"></ng-container></th>
       } @else {
-      <th [pSortableColumn]="column.isSortable ? column.field : undefined">
+      <th [mcSortableColumn]="column.isSortable ? column.field : undefined">
         <div class="flex justify-between">
           <span>{{column.title}}</span>
           @if (column.isSortable) {
@@ -25,7 +24,7 @@
     </tr>
   </ng-template>
   <ng-template #body let-row let-rowIndex="rowIndex">
-    <tr [pSelectableRow]="row" [pSelectableRowIndex]="rowIndex" (click)="onClickRow(row)">
+    <tr [mcSelectableRow]="row" [mcSelectableRowIndex]="rowIndex" (click)="onClickRow(row)">
       @for (column of columnsPrinted(); track column) {
       @if (isTdTemplate(column.field)) {
       <td><ng-container [ngTemplateOutlet]="getTdTemplate(column.field)"

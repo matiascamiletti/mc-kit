@@ -1,7 +1,7 @@
 @if (isMainSection()) {
-  <p-button icon="pi pi-bars" [rounded]="true" [text]="true" size="small" (click)="onClick()" />
+  <button type="button" (click)="onClick()" aria-label="Toggle menu"
+    class="mc-button mc-button-text-primary mc-button-sm mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-bars" aria-hidden="true"></span></button>
 } @else {
-  <p-button icon="pi pi-arrow-left" [rounded]="true" [text]="true" size="small" (click)="onClickBack()" />
+  <button type="button" (click)="onClickBack()" aria-label="Back"
+    class="mc-button mc-button-text-primary mc-button-sm mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-arrow-left" aria-hidden="true"></span></button>
 }
-
-

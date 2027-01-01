@@ -1,0 +1,59 @@
+/*
+ * The Tailwind classes of the template are compiled here, along with the package, so applications have nothing to
+ * configure. `:where()` keeps them inside the breadcrumb and as strong as a single class, so the application can change
+ * them with a selector like `.page a`. The encapsulation of Angular would make them stronger.
+ */
+@import "tailwindcss/theme" theme(inline reference);
+@source "./breadcrumb.component.html";
+
+:where(mc-breadcrumb) {
+  @tailwind utilities source(none);
+}
+
+/* In a layer, so that classes like `hidden` work on it. */
+@layer base {
+  mc-breadcrumb {
+    display: block;
+  }
+}
+
+/*
+ * Each value is the one of the theme of the application (`--p-*`) or a default one. The names say `breadcrumb`, because
+ * the classes that an application has with the same name would reach the breadcrumb.
+ */
+@theme inline reference {
+  --color-breadcrumb: var(--p-breadcrumb-background, var(--p-content-background, light-dark(#fff, #18181b)));
+  --color-breadcrumb-level: var(--p-breadcrumb-item-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --color-breadcrumb-level-hover: var(--p-breadcrumb-item-hover-color, var(--p-text-color, light-dark(#334155, #fff)));
+  --color-breadcrumb-level-icon: var(--p-breadcrumb-item-icon-color, var(--p-navigation-item-icon-color, light-dark(#94a3b8, #71717a)));
+  --color-breadcrumb-level-icon-hover: var(--p-breadcrumb-item-icon-hover-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --color-breadcrumb-arrow: var(--p-breadcrumb-separator-color, var(--p-navigation-item-icon-color, light-dark(#94a3b8, #71717a)));
+  --radius-breadcrumb-level: var(--p-breadcrumb-item-border-radius, var(--p-content-border-radius, 6px));
+  /* Its class cannot be `p-breadcrumb`, which is the one of PrimeNG: the CSS that an application has for it would come here. */
+  --spacing-breadcrumb-padding: var(--p-breadcrumb-padding, 0.875rem);
+  --spacing-breadcrumb-levels: var(--p-breadcrumb-gap, 0.5rem);
+  --spacing-breadcrumb-level: var(--p-breadcrumb-item-gap, var(--p-navigation-item-gap, 0.5rem));
+  --spacing-breadcrumb-level-icon: var(--p-breadcrumb-item-icon-size, var(--p-icon-size, 0.875rem));
+  --spacing-breadcrumb-arrow: var(--p-icon-size, 0.875rem);
+  --text-breadcrumb-level-size: var(--p-breadcrumb-item-label-font-size, var(--p-typography-font-size, 0.875rem));
+  --font-weight-breadcrumb-level: var(--p-breadcrumb-item-label-font-weight, var(--p-typography-font-weight, 400));
+  --leading-normal: var(--p-typography-line-height, 1.5);
+  --opacity-breadcrumb-disabled: var(--p-disabled-opacity, 0.6);
+  --default-transition-duration: var(--p-breadcrumb-transition-duration, var(--p-transition-duration, 0.2s));
+  --default-transition-timing-function: ease;
+}
+
+@utility breadcrumb-focus-ring {
+  outline-color: var(--p-breadcrumb-item-focus-ring-color, var(--p-focus-ring-color, light-dark(#10b981, #34d399)));
+  outline-offset: var(--p-breadcrumb-item-focus-ring-offset, var(--p-focus-ring-offset, 2px));
+  outline-style: var(--p-breadcrumb-item-focus-ring-style, var(--p-focus-ring-style, solid));
+  outline-width: var(--p-breadcrumb-item-focus-ring-width, var(--p-focus-ring-width, 1px));
+  box-shadow: var(--p-breadcrumb-item-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+/* It can still be scrolled with the pointer, a finger or the keyboard. */
+@utility breadcrumb-hide-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

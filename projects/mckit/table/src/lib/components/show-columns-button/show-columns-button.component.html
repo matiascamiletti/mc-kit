@@ -1,1 +1,1 @@
-<p-multiselect [options]="initialColumns()" [(ngModel)]="selectedColumns" optionLabel="title" placeholder="Columns" filter="false" (onChange)="columnsChange($event)" [appendTo]="'body'" />
+<mc-columns-select placeholder="Columns" [options]="initialColumns()" [selected]="selectedColumns ?? []" (columnsChange)="selectedColumns = $event.value; columnsChange($event)" />

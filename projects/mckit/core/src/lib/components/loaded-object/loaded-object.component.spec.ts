@@ -76,14 +76,14 @@ describe('MCLoadedObject', () => {
 
     fixture.detectChanges();
     expect(component.isLoading()).toBeTrue();
-    expect(fixture.nativeElement.querySelector('p-progress-spinner')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('mc-spinner')?.getAttribute('aria-label')).toBe('loading');
 
     responseSubject.next({ id: '123' });
     responseSubject.complete();
     fixture.detectChanges();
 
     expect(component.isLoading()).toBeFalse();
-    expect(fixture.nativeElement.querySelector('p-progress-spinner')).toBeNull();
+    expect(fixture.nativeElement.querySelector('mc-spinner')).toBeNull();
   });
 
   it('should unsubscribe on destroy', () => {

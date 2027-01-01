@@ -1,0 +1,3 @@
+@import "../../../../../core/src/lib/styles/button.css";
+/* `min-w-min` and `shrink-0` are compiled here too, so that it does not depend on the Tailwind of the application: when the form is very narrow the text of the button goes to more lines, and the button is never narrower than its content. */
+@source inline("mc-button mc-button-primary mc-button-icon-only mc-button-icon mc-button-spinner min-w-min shrink-0");

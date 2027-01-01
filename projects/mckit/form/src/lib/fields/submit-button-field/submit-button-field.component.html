@@ -1,3 +1,13 @@
 <div class="flex justify-end">
-  <p-button [label]="field().config.label" [disabled]="!group().valid || group().disabled" (onClick)="onClick()" [loading]="isLoading()" [icon]="field().config.icon" />
+  @let icon = field().config.icon;
+  @let label = field().config.label;
+  <button type="button" (click)="onClick()" [disabled]="!group().valid || group().disabled || isLoading()" [attr.aria-label]="label ? null : 'Submit'"
+    class="mc-button mc-button-primary" [class]="label ? 'min-w-min' : 'shrink-0'" [class.mc-button-icon-only]="icon && !label">
+    @if (isLoading()) {
+      <svg class="mc-button-spinner" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" /></svg>
+    } @else if (icon) {
+      <span class="mc-button-icon" [class]="icon" aria-hidden="true"></span>
+    }
+    {{ label }}
+  </button>
 </div>

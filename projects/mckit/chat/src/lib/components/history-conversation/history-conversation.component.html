@@ -2,7 +2,10 @@
     <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
         <h2 class="text-xl font-semibold text-gray-800 dark:text-white">{{title()}}</h2>
         @if(!disableNewButton()){
-        <p-button icon="pi pi-plus" (onClick)="onNew()" styleClass="p-button-rounded p-button-text"></p-button>
+        <button type="button" aria-label="New chat" (click)="onNew()"
+            class="mc-button mc-button-text-primary mc-button-icon-only mc-button-round shrink-0">
+            <span class="mc-button-icon pi pi-plus" aria-hidden="true"></span>
+        </button>
         }
     </div>
 
@@ -13,11 +16,7 @@
 
             @if (!disablePhoto()) {
             <div class="relative">
-                @if (conversation.user?.photo) {
-                <p-avatar [image]="conversation.user!.photo" shape="circle" size="large" class="mr-3" />
-                } @else {
-                <p-avatar [label]="getInitials(conversation)" shape="circle" size="large" class="mr-3" />
-                }
+                <mc-avatar [image]="conversation.user?.photo" [label]="getInitials(conversation)" shape="circle" size="large" class="mr-3" />
 
                 @if (conversation.user?.online) {
                 <span

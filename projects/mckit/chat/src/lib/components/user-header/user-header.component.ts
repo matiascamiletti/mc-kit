@@ -1,11 +1,11 @@
 
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
-import { AvatarModule } from 'primeng/avatar';
+import { AvatarComponent } from '@mckit/core';
 import { MCUserChat } from '../../entities/user';
 
 @Component({
   selector: 'mc-user-header-chat',
-  imports: [AvatarModule],
+  imports: [AvatarComponent],
   templateUrl: './user-header.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-header.component.css'

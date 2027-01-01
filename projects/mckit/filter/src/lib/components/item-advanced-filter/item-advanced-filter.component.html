@@ -16,7 +16,9 @@
       [isChildren]="true" />
     }
 
-    <p-button label="+ New Filter" [text]="true" [severity]="'info'" (onClick)="clickAddFilter()" />
+    <div>
+      <button type="button" (click)="clickAddFilter()" class="mc-button mc-button-text-info">+ New Filter</button>
+    </div>
   </div>
 
   } @else {
@@ -83,10 +85,16 @@
     } }
   </div>
 
-  <p-button [text]="true" icon="pi pi-times" (onClick)="clickRemoveFilter()"
-    class="self-start mt-2 lg:mt-0 hidden lg:block"></p-button>
+  <span class="self-start mt-2 lg:mt-0 hidden lg:block">
+    <button type="button" (click)="clickRemoveFilter()" aria-label="Remove filter"
+      class="mc-button mc-button-text-primary mc-button-icon-only"><span class="mc-button-icon pi pi-times" aria-hidden="true"></span></button>
+  </span>
 
-  <p-button variant="outlined" icon="pi pi-times" label="Remove filter" (onClick)="clickRemoveFilter()"
-    class="self-start mt-2 lg:mt-0 block lg:hidden w-full" styleClass="w-full"></p-button>
+  <span class="self-start mt-2 lg:mt-0 block lg:hidden w-full">
+    <button type="button" (click)="clickRemoveFilter()" class="mc-button mc-button-outlined-primary w-full">
+      <span class="mc-button-icon pi pi-times" aria-hidden="true"></span>
+      Remove filter
+    </button>
+  </span>
   }
 </div>

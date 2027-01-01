@@ -14,7 +14,6 @@ import { TooltipModule } from 'primeng/tooltip';
 import { InputIconModule } from 'primeng/inputicon';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService } from 'primeng/api';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { MCConfigFilter, MCFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '../../../../../mckit/filter/src/public-api';
 import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api';
 
@@ -33,7 +32,6 @@ import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api
     TooltipModule,
     InputIconModule,
     ConfirmDialogModule,
-    ProgressSpinnerModule,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './test-table.component.html',

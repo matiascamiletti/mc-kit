@@ -1,3 +1,6 @@
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-text-secondary mc-button-icon mc-button-icon-only mc-button-round");
+
 /**
  * Axis layout theme.
  *
@@ -121,9 +124,15 @@
     padding: 1.25rem 1.5rem 0.5rem;
   }
 
-  .p-button.p-button-text {
+  .p-button.p-button-text,
+  .mc-button[class*='mc-button-text-'] {
     color: var(--mc-axis-sidebar-text);
   }
+}
+
+// Under the mouse its background is the one of the theme, which can be light: there, the color of the sidebar is not readable.
+.layout-sidebar-close-button .mc-button:enabled:is(:hover, :active) {
+  color: var(--mc-button-color);
 }
 
 /* -------------------------------------------------------------------------- */

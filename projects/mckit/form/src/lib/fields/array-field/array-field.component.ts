@@ -5,12 +5,11 @@ import { MCField } from '../../entities/mc-field';
 import { FormArray, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { MCFormService } from '../../services/mc-form.service';
 import { PrintFieldComponent } from '../../components/print-field/print-field.component';
-import { ButtonModule } from 'primeng/button';
 import { PanelModule } from 'primeng/panel';
 
 @Component({
   selector: 'mc-array-field',
-  imports: [ReactiveFormsModule, PrintFieldComponent, PanelModule, ButtonModule],
+  imports: [ReactiveFormsModule, PrintFieldComponent, PanelModule],
   templateUrl: './array-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './array-field.component.css'

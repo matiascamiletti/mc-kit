@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { OdataPageComponent } from './odata-page.component';
 
@@ -8,7 +9,8 @@ describe('OdataPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OdataPageComponent]
+      imports: [OdataPageComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 

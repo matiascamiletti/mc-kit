@@ -1,0 +1,17 @@
+/* Focus ring made of the `<name>-focus-ring-*` variables, falling back to `<base>focus-ring-*`. */
+@mixin focus-ring($name, $base, $width, $style, $color, $offset) {
+  outline: var(--p-#{$name}-focus-ring-width, var(--p-#{$base}focus-ring-width, #{$width}))
+    var(--p-#{$name}-focus-ring-style, var(--p-#{$base}focus-ring-style, #{$style}))
+    var(--p-#{$name}-focus-ring-color, var(--p-#{$base}focus-ring-color, #{$color}));
+  outline-offset: #{$offset};
+  box-shadow: var(--p-#{$name}-focus-ring-shadow, var(--p-#{$base}focus-ring-shadow, none));
+}
+
+@mixin transition($duration) {
+  transition: background $duration, color $duration, border-color $duration, outline-color $duration, box-shadow $duration;
+}
+
+$primary-color: var(--p-primary-color, light-dark(#10b981, #34d399));
+/* Without spaces, so they can be interpolated inside a Tailwind arbitrary value. */
+$font-size: 'var(--p-typography-font-size,0.875rem)';
+$font-weight: 'var(--p-typography-font-weight,400)';

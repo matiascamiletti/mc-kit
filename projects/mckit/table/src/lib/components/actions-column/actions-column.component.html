@@ -1,9 +1,15 @@
 <div class="mc-actions-column">
   <ng-content></ng-content>
   @if (hasEdit()) {
-    <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" severity="success" (onClick)="onClickEdit()" pTooltip="Edit" />
+    <button type="button" aria-label="Edit" mcTooltip="Edit" (click)="onClickEdit()"
+      class="mc-button mc-button-outlined-success mc-button-icon-only mc-button-round mr-2">
+      <span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span>
+    </button>
   }
   @if (hasRemove()) {
-    <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (onClick)="onClickRemove()" pTooltip="Remove" />
+    <button type="button" aria-label="Remove" mcTooltip="Remove" (click)="onClickRemove()"
+      class="mc-button mc-button-outlined-danger mc-button-icon-only mc-button-round">
+      <span class="mc-button-icon pi pi-trash" aria-hidden="true"></span>
+    </button>
   }
 </div>

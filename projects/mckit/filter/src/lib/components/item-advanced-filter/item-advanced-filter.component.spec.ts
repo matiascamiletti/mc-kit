@@ -150,4 +150,90 @@ describe('ItemAdvancedFilterComponent', () => {
     expect(component.truncatePlaceholder('Short')).toBe('Short');
     expect(component.truncatePlaceholder('This is a very long placeholder string')).toBe('This is a very long ...');
   });
+
+  describe('buttons', () => {
+    const element = (): HTMLElement => fixture.nativeElement;
+    const removeIcon = (): HTMLButtonElement | null => element().querySelector('button[aria-label="Remove filter"]');
+    const buttonWith = (text: string): HTMLButtonElement | undefined =>
+      Array.from(element().querySelectorAll('button')).find((button) => button.textContent?.trim() === text);
+
+    it('should be plain HTML with their icon', () => {
+      const buttons = [removeIcon(), buttonWith('Remove filter')];
+
+      expect(element().querySelector('p-button')).toBeNull();
+      expect(buttons.map((button) => button?.type)).toEqual(['button', 'button']);
+      expect(buttons.map((button) => button?.querySelector('.pi.pi-times')?.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
+    });
+
+    it('should remove the filter with any of the two', () => {
+      const removeSpy = spyOn(store, 'removeResultMain');
+
+      removeIcon()?.click();
+      buttonWith('Remove filter')?.click();
+
+      expect(removeSpy.calls.allArgs()).toEqual([[result], [result]]);
+    });
+
+    it('should add a filter to the group', () => {
+      result.childrens = [];
+      fixture.componentRef.setInput('isFirst', false);
+      fixture.detectChanges();
+
+      const add = buttonWith('+ New Filter');
+      add?.click();
+
+      expect([add?.type, result.childrens.length]).toEqual(['button', 1]);
+    });
+
+    it('should show only one of the two in each size of the screen, with the Tailwind of the application', () => {
+      const style = document.head.appendChild(document.createElement('style'));
+      const small = '.hidden { display: none; }';
+      const large = `${small} .lg\\:block { display: block; } .lg\\:hidden { display: none; }`;
+      const visible = [small, large].map((utilities) => {
+        style.textContent = `@layer utilities { ${utilities} }`;
+        return [removeIcon(), buttonWith('Remove filter')].map((button) => button!.offsetWidth > 0);
+      });
+      style.remove();
+
+      expect(visible).toEqual([[false, true], [true, false]]);
+    });
+
+    it('should have their look without the theme and the Tailwind of the application', () => {
+      const icon = getComputedStyle(removeIcon()!);
+      expect([icon.backgroundColor, icon.color, icon.width, icon.height, icon.paddingLeft]).toEqual(['rgba(0, 0, 0, 0)', 'rgb(16, 185, 129)', '36px', '35px', '0px']);
+
+      const labelled = getComputedStyle(buttonWith('Remove filter')!);
+      expect([labelled.borderTopColor, labelled.color, labelled.height]).toEqual(['rgb(167, 243, 208)', 'rgb(16, 185, 129)', '35px']);
+
+      result.childrens = [];
+      fixture.componentRef.setInput('isFirst', false);
+      fixture.detectChanges();
+      expect(getComputedStyle(buttonWith('+ New Filter')!).color).toBe('rgb(14, 165, 233)');
+    });
+
+    it('should follow the theme of the application', () => {
+      element().style.cssText = `
+        --p-button-transition-duration: 0s;
+        --p-button-text-primary-color: rgb(1, 1, 1); --p-button-icon-only-width: 50px;`;
+      const { color, width } = getComputedStyle(removeIcon()!);
+
+      expect([color, width]).toEqual(['rgb(1, 1, 1)', '50px']);
+    });
+
+    it('should have the icon in the middle, or at the left of the text', () => {
+      const distanceToTheMiddle = (button: HTMLButtonElement): number => {
+        const [middle, icon] = [button, button.querySelector('.pi')!].map((target) => {
+          const { left, width } = target.getBoundingClientRect();
+          return left + width / 2;
+        });
+        return icon - middle;
+      };
+
+      ['ltr', 'rtl'].forEach((dir) => {
+        element().dir = dir;
+        expect(distanceToTheMiddle(removeIcon()!)).withContext(dir).toBeCloseTo(0, 1);
+        expect(distanceToTheMiddle(buttonWith('Remove filter')!)).withContext(dir).toBeLessThan(-30);
+      });
+    });
+  });
 });

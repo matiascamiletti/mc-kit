@@ -71,4 +71,52 @@ describe('QuickFilterPanelComponent', () => {
     component.clickSwitchToAdvanced();
     expect(navService.getTypePanel()).toBe(MCFilterTypePanel.ADVANCED);
   });
+
+  describe('buttons', () => {
+    const element = (): HTMLElement => fixture.nativeElement;
+    const buttonWith = (text: string): HTMLButtonElement | undefined =>
+      Array.from(element().querySelectorAll('button')).find((button) => button.textContent?.trim() === text);
+    const select = (): void => {
+      component.clickItem(quickFilter, { label: 'Active', value: 'active' });
+      fixture.detectChanges();
+    };
+
+    it('should be plain HTML', () => {
+      select();
+
+      expect(element().querySelector('p-button')).toBeNull();
+      expect(['Clear all', 'Switch to advanced filters'].map((text) => buttonWith(text)?.type)).toEqual(['button', 'button']);
+    });
+
+    it('should clear the filters only when there are some', () => {
+      expect(buttonWith('Clear all')).toBeUndefined();
+
+      select();
+      buttonWith('Clear all')?.click();
+      fixture.detectChanges();
+
+      expect(component.results()).toEqual([]);
+      expect(buttonWith('Clear all')).toBeUndefined();
+    });
+
+    it('should go to the advanced filters', () => {
+      navService.setBasicPanel();
+      buttonWith('Switch to advanced filters')?.click();
+
+      expect(navService.getTypePanel()).toBe(MCFilterTypePanel.ADVANCED);
+    });
+
+    it('should have their look without the theme and the Tailwind of the application', () => {
+      select();
+      const looks = ['Clear all', 'Switch to advanced filters'].map((text) => {
+        const { backgroundColor, color, height } = getComputedStyle(buttonWith(text)!);
+        return [backgroundColor, color, height];
+      });
+
+      expect(looks).toEqual([
+        ['rgba(0, 0, 0, 0)', 'rgb(100, 116, 139)', '35px'],
+        ['rgba(0, 0, 0, 0)', 'rgb(14, 165, 233)', '35px'],
+      ]);
+    });
+  });
 });

@@ -45,6 +45,61 @@ describe('MCAuthSakaiComponent', () => {
     component.onAction('forgot-password');
     expect(actionSpy).toHaveBeenCalledWith('forgot-password');
   });
+
+  describe('buttons', () => {
+    const element = (): HTMLElement => fixture.nativeElement;
+    const forgot = (): HTMLButtonElement | null => element().querySelector('button.button-forgot-password');
+    const submit = (): HTMLButtonElement | undefined =>
+      Array.from(element().querySelectorAll('button')).find((button) => button.textContent?.trim() === 'Log in');
+    const fillForm = (): void => {
+      component.group.setValue({ email: 'sakai@example.com', password: 'secret' });
+      fixture.detectChanges();
+    };
+
+    it('should be plain HTML buttons that do not send the form by themselves', () => {
+      expect(element().querySelector('p-button')).toBeNull();
+      expect([forgot()?.type, submit()?.type]).toEqual(['button', 'button']);
+    });
+
+    it('should emit the action of the forgotten password when its button is clicked', () => {
+      const actionSpy = spyOn(component.action, 'emit');
+
+      expect(forgot()?.textContent?.trim()).toBe('Forgot password?');
+      forgot()?.click();
+
+      expect(actionSpy).toHaveBeenCalledOnceWith('forgot-password');
+    });
+
+    it('should send the form once, and show that it is loading, when the submit button is clicked', () => {
+      const submitSpy = spyOn(component.submit, 'emit');
+      expect(submit()?.disabled).toBeTrue();
+
+      fillForm();
+      expect(submit()?.disabled).toBeFalse();
+      expect(submit()?.querySelector('svg')).toBeNull();
+
+      submit()?.click();
+      fixture.detectChanges();
+      submit()?.click();
+
+      expect(submitSpy).toHaveBeenCalledTimes(1);
+      expect(submit()?.disabled).toBeTrue();
+
+      const { width, fill, animationName } = getComputedStyle(submit()!.querySelector('svg')!);
+      expect([width, fill]).toEqual(['14px', 'none']);
+      expect(animationName).toContain('mc-button-turn');
+    });
+
+    it('should have a large submit button as wide as the form without the Tailwind of the application', () => {
+      fillForm();
+      const button = submit()!;
+      const { backgroundColor, fontSize, height } = getComputedStyle(button);
+
+      expect({ backgroundColor, fontSize, height }).toEqual({ backgroundColor: 'rgb(16, 185, 129)', fontSize: '16px', height: '42px' });
+      expect(button.offsetWidth).toBe(button.parentElement!.offsetWidth);
+      expect(getComputedStyle(forgot()!).color).toBe('rgb(16, 185, 129)');
+    });
+  });
 });
 
 describe('MCAuthSakaiSocialComponent', () => {

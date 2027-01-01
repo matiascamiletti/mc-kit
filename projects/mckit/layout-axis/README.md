@@ -7,7 +7,7 @@ It follows the same structure as `MCFuseLayoutComponent`, so everything you alre
 ## Installation
 
 ```bash
-npm install @mckit/core @mckit/layout-core @mckit/layout-axis
+npm install @mckit/core @mckit/loader @mckit/layout-core @mckit/layout-axis
 ```
 
 Tailwind CSS v4 needs to scan the library so its utility classes are generated. Add to your `styles.scss`:

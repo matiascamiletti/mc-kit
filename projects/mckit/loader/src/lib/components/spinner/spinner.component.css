@@ -1,0 +1,69 @@
+/*
+ * The Tailwind classes of the template are compiled here, along with the package, so applications have nothing to
+ * configure. `:where()` keeps them inside the spinner and as strong as a single class, so the application can change
+ * them. The encapsulation of Angular would make them stronger. Their names say `spinner`, because the classes that an
+ * application has with the same name would reach them.
+ */
+@import "tailwindcss/theme" theme(inline reference);
+@source "./spinner.component.html";
+
+:where(mc-spinner) {
+  @tailwind utilities source(none);
+}
+
+/* In a layer, so that the classes of the application work on it: `<mc-spinner class="size-8" />`. */
+@layer base {
+  mc-spinner {
+    display: inline-flex;
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+@theme inline reference {
+  --color-spinner-track: var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46));
+  --color-spinner-one: var(--p-progressspinner-color-one, light-dark(var(--p-red-500, #ef4444), var(--p-red-400, #f87171)));
+  --color-spinner-two: var(--p-progressspinner-color-two, light-dark(var(--p-blue-500, #3b82f6), var(--p-blue-400, #60a5fa)));
+  --color-spinner-three: var(--p-progressspinner-color-three, light-dark(var(--p-green-500, #22c55e), var(--p-green-400, #4ade80)));
+  --color-spinner-four: var(--p-progressspinner-color-four, light-dark(var(--p-yellow-500, #eab308), var(--p-yellow-400, #facc15)));
+  --animate-spinner-turn: mc-spinner-turn 2s linear infinite;
+  --animate-spinner-line: mc-spinner-line 1.5s ease-in-out infinite, mc-spinner-color 6s ease-in-out infinite;
+}
+
+@keyframes mc-spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The circle is about 302 long: the line grows and then shrinks until the end of the circle. */
+@keyframes mc-spinner-line {
+  0% {
+    stroke-dasharray: 1px, 302px;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 136px, 302px;
+    stroke-dashoffset: -54px;
+  }
+  100% {
+    stroke-dasharray: 1px, 302px;
+    stroke-dashoffset: -302px;
+  }
+}
+
+@keyframes mc-spinner-color {
+  0%, 100% {
+    stroke: --theme(--color-spinner-one);
+  }
+  40% {
+    stroke: --theme(--color-spinner-two);
+  }
+  66% {
+    stroke: --theme(--color-spinner-three);
+  }
+  80%, 90% {
+    stroke: --theme(--color-spinner-four);
+  }
+}

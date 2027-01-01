@@ -1,0 +1,7 @@
+/*
+ * The shared styles of the buttons, compiled here along with the package, so the "More options" button looks right in
+ * every application. `w-full` and the classes that lay out the page come from the Tailwind of the application, as
+ * always, and its CSS can change them.
+ */
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-link");

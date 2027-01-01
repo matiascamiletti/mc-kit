@@ -1,0 +1,3 @@
+@import "../../../../../core/src/lib/styles/button.css";
+/* `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the application: the button keeps its width next to its field. */
+@source inline("mc-button mc-button-text-danger mc-button-link mc-button-icon-only mc-button-round mc-button-icon shrink-0");

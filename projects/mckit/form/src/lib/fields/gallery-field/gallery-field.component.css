@@ -1,0 +1,3 @@
+@import "../../../../../core/src/lib/styles/button.css";
+/* `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the application: the buttons keep their width when the image leaves no room. */
+@source inline("mc-button mc-button-text-secondary mc-button-text-warn mc-button-text-danger mc-button-sm mc-button-icon-only mc-button-icon shrink-0");

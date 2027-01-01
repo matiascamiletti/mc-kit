@@ -1,0 +1,45 @@
+/*
+ * The Tailwind classes of the template are compiled here, along with the package, so applications have nothing to
+ * configure. `:where()` keeps them inside the avatar and as strong as a single class, so the application can change
+ * them with a selector like `mc-avatar .my-avatar`. The encapsulation of Angular would make them stronger.
+ */
+@source "./avatar.component.html";
+
+:where(mc-avatar) {
+  @tailwind utilities source(none);
+}
+
+/* As a tag, it is where the avatar is. In a layer, so that the classes of the application work: `<mc-avatar class="hidden" />`. */
+@layer base {
+  .mc-avatar-tag {
+    display: inline-flex;
+  }
+}
+
+/*
+ * Each value is the one of the theme of the application (`--p-*`) or a default one. The names say `avatar`, because
+ * the classes that an application has with the same name would reach the avatar.
+ */
+@theme inline reference {
+  --color-avatar-text: var(--p-avatar-color, var(--p-content-color, light-dark(#334155, #fff)));
+  --radius-avatar: var(--p-avatar-border-radius, var(--p-content-border-radius, 6px));
+  --radius-avatar-circle: 50%;
+  --spacing-avatar: var(--p-avatar-width, 1.75rem);
+  --spacing-avatar-lg: var(--p-avatar-lg-width, 2.625rem);
+  --spacing-avatar-xl: var(--p-avatar-xl-width, 3.5rem);
+  --text-avatar: var(--p-avatar-font-size, var(--p-typography-font-size, 0.875rem));
+  --text-avatar-lg: var(--p-avatar-lg-font-size, 1.25rem);
+  --text-avatar-xl: var(--p-avatar-xl-font-size, 1.75rem);
+}
+
+/* The theme can give it a gradient, so it is not just a color. */
+@utility bg-avatar {
+  background: var(--p-avatar-background, var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46)));
+}
+
+@utility font-avatar {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-weight: var(--p-avatar-font-weight, var(--p-typography-font-weight, 400));
+  line-height: var(--p-typography-line-height, 1.5);
+}

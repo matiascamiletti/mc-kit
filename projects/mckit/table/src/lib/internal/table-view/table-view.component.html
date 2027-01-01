@@ -1,0 +1,17 @@
+<div class="p-datatable-table-container" style="overflow: auto">
+  <table role="table" class="p-datatable-table" [id]="tableId">
+    <thead role="rowgroup" class="p-datatable-thead" style="position: sticky">
+      <ng-container [ngTemplateOutlet]="header()" />
+    </thead>
+    <tbody role="rowgroup" class="p-datatable-tbody">
+      @for (row of visibleRows(); track trackRow(row); let position = $index) {
+        <ng-container [ngTemplateOutlet]="body()"
+          [ngTemplateOutletContext]="{ $implicit: row, rowIndex: rowIndex(position) }" />
+      }
+    </tbody>
+  </table>
+</div>
+@if (paginator()) {
+  <p-paginator class="p-datatable-paginator-bottom" [first]="first()" [rows]="pageSize()" [total]="total()"
+    [rowsPerPageOptions]="rowsPerPageOptions" (pageChange)="onPageChange($event)" />
+}

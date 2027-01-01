@@ -1,3 +1,6 @@
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-text-primary mc-button-icon mc-button-icon-only mc-button-round");
+
 .layout-sidebar {
   transform: translateX(-100%);
   transition: transform 0.3s ease, margin-left 0.3s ease;

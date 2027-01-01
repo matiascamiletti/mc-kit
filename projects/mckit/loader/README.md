@@ -22,6 +22,22 @@ This resolver hides the loading state when a route is resolved.
 
 ### Components
 
+#### MCSpinnerComponent
+
+A circle that turns while something is loading. It needs neither PrimeNG nor Tailwind CSS in your application, and it follows the theme of PrimeNG if there is one.
+
+```html
+<mc-spinner />
+<mc-spinner ariaLabel="Saving" strokeWidth="8" class="size-8" />
+```
+
+- **ariaLabel**: What assistive technologies say. `loading` by default.
+- **strokeWidth**: Width of the line, when the spinner is 100 wide. `4` by default.
+- **fill**: Color inside the circle. `none` by default.
+- **animationDuration**: How long each turn takes. `2s` by default.
+
+It is 100px wide. Change its size with a class or with CSS (`mc-spinner { width: 50px; height: 50px; }`), and its colors with `--p-progressspinner-color-one` to `--p-progressspinner-color-four`, and `--p-content-border-color` for the circle behind.
+
 #### MCSpinnerFullScreenComponent
 
 This component displays a full-screen spinner when the loading state is active.

@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { CheckboxModule } from 'primeng/checkbox';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -15,10 +14,10 @@ import { MessageModule } from 'primeng/message';
 
 @Component({
     selector: 'mc-auth-sakai',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonModule, CardModule, IconFieldModule, InputIconModule, InputTextModule, PasswordModule, CheckboxModule, MessageModule],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, CardModule, IconFieldModule, InputIconModule, InputTextModule, PasswordModule, CheckboxModule, MessageModule],
     templateUrl: './auth-sakai.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './auth-sakai.component.scss'
+    styleUrl: './auth-sakai.component.css'
 })
 export class MCAuthSakaiComponent extends MCBaseAuthPage {
   config = input.required<MCAuthSakaiConfig>();

@@ -1,0 +1,6 @@
+/*
+ * The shared styles of the buttons, compiled here along with the package, so the two buttons look right in every
+ * application. The space between them (`mr-2`) is compiled too, as it always was.
+ */
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-outlined-success mc-button-outlined-danger mc-button-icon-only mc-button-round mc-button-icon mr-2");

@@ -69,4 +69,39 @@ describe('ShowColumnsButton', () => {
     component.loadStorage();
     expect(storageSpy.set).not.toHaveBeenCalled();
   });
+
+  describe('list of columns', () => {
+    const field = () => (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('[role="combobox"]')!;
+    const options = () => Array.from(document.querySelectorAll<HTMLElement>('body > div [role="option"]'));
+
+    it('should save and emit the columns that the user picks', () => {
+      const selectedSpy = spyOn(component.onSelected, 'emit');
+      field().click();
+      options()[2].click();
+      fixture.detectChanges();
+      expect(component.selectedColumns).toEqual(mockColumns);
+      expect(field().textContent!.trim()).toBe('ID, Name, Secret');
+      expect(selectedSpy).toHaveBeenCalledOnceWith(mockColumns);
+      expect(storageSpy.set).toHaveBeenCalledOnceWith(
+        'users_table_selected_columns',
+        JSON.stringify(mockColumns),
+        { type: 'string' }
+      );
+    });
+
+    it('should show the columns that were saved', () => {
+      storageSpy.get.and.returnValue(of(JSON.stringify([{ field: 'secret', title: 'Secret' }])));
+      component.loadStorage();
+      fixture.detectChanges();
+      expect(field().textContent!.trim()).toBe('Secret');
+      field().click();
+      expect(options().map(option => option.getAttribute('aria-selected'))).toEqual(['false', 'false', 'true']);
+    });
+
+    it('should invite to choose when there is no column selected', () => {
+      component.selectedColumns = undefined;
+      fixture.detectChanges();
+      expect(field().textContent!.trim()).toBe('Columns');
+    });
+  });
 });

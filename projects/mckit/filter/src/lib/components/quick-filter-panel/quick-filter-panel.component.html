@@ -2,7 +2,8 @@
   <div class="flex justify-between items-center">
     <h4 class="font-bold">Quick Filters</h4>
     @if(results().length > 0) {
-    <div><p-button label="Clear all" [text]="true" severity="secondary" iconPos="right" (onClick)="clickClearAll()" />
+    <div>
+      <button type="button" (click)="clickClearAll()" class="mc-button mc-button-text-secondary">Clear all</button>
     </div>
     }
   </div>
@@ -25,5 +26,5 @@
 
   <p-divider />
 
-  <p-button label="Switch to advanced filters" [text]="true" [severity]="'info'" (onClick)="clickSwitchToAdvanced()" />
+  <button type="button" (click)="clickSwitchToAdvanced()" class="mc-button mc-button-text-info">Switch to advanced filters</button>
 </div>

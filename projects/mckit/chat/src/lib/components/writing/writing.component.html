@@ -3,7 +3,9 @@
         <input pInputText type="text" class="flex-1 w-full" placeholder="Type a message..." [formControl]="input"
             (keydown.enter)="onClickSend()" />
 
-        <p-button icon="pi pi-send" (onClick)="onClickSend()" styleClass="p-button-rounded p-button-primary">
-        </p-button>
+        <button type="button" aria-label="Send" (click)="onClickSend()"
+            class="mc-button mc-button-primary mc-button-icon-only mc-button-round shrink-0">
+            <span class="mc-button-icon pi pi-send" aria-hidden="true"></span>
+        </button>
     </div>
 </div>
