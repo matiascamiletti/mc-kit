@@ -1,0 +1,71 @@
+/*
+ * A field with a block before or after it, which look like a single piece: only the two ends of the group are rounded.
+ *
+ * Each value is the one of the theme of the application (`--p-*`) or a default one, and each rule is as strong as it was in
+ * the input group of PrimeNG: see `core/src/lib/styles/button.css`.
+ */
+*:where(.mc-input-group) {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+*:where(.mc-input-group-addon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--p-inputgroup-addon-min-width, 2.25rem);
+  padding: var(--p-inputgroup-addon-padding, 0 0.5rem);
+  border: 1px solid var(--p-inputgroup-addon-border-color, var(--p-form-field-border-color, light-dark(#cbd5e1, #52525b)));
+  background: var(--p-inputgroup-addon-background, var(--p-form-field-background, light-dark(#fff, #09090b)));
+  color: var(--p-inputgroup-addon-color, var(--p-form-field-icon-color, light-dark(#94a3b8, #a1a1aa)));
+  font-size: var(--p-inputgroup-addon-font-size, var(--p-form-field-font-size, var(--p-typography-font-size, 0.875rem)));
+  font-weight: var(--p-inputgroup-addon-font-weight, var(--p-form-field-font-weight, var(--p-typography-font-weight, 400)));
+}
+
+/* The field already has a border on the side that touches it. */
+*:where(.mc-input-group-addon:first-child) {
+  border-inline-end: 0;
+  border-start-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+  border-end-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+}
+
+*:where(.mc-input-group-addon:last-child) {
+  border-inline-start: 0;
+  border-start-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+  border-end-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+}
+
+/* The label and the number are still the ones of PrimeNG: they take the space that the blocks leave. */
+.mc-input-group > p-iftalabel {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.mc-input-group > p-iftalabel > p-inputnumber,
+.mc-input-group > p-iftalabel > p-inputnumber ::ng-deep > .p-inputtext {
+  flex: 1 1 auto;
+  width: 1%;
+}
+
+.mc-input-group > p-iftalabel > p-inputnumber ::ng-deep > .p-inputtext {
+  margin: 0;
+  border-radius: 0;
+}
+
+.mc-input-group > p-iftalabel:first-child > p-inputnumber ::ng-deep > .p-inputtext {
+  border-start-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+  border-end-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+}
+
+.mc-input-group > p-iftalabel:last-child > p-inputnumber ::ng-deep > .p-inputtext {
+  border-start-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+  border-end-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
+}
+
+/* The ring that some themes give to the field with the focus goes over the blocks, and the label over the field. */
+.mc-input-group > p-iftalabel > p-inputnumber:focus-within,
+.mc-input-group > p-iftalabel > label {
+  z-index: 1;
+}

@@ -1,12 +1,12 @@
-<p-inputgroup>
-    @if (field().config.extra?.prepended) {
-        <p-inputgroup-addon>{{ field().config.extra.prepended }}</p-inputgroup-addon>
+<div class="mc-input-group">
+    @if (extra().prepended) {
+        <span class="mc-input-group-addon">{{ extra().prepended }}</span>
     }
     <p-iftalabel>
         <p-inputnumber id="{{field().key}}" class="w-full" [formControl]="control()!" [maxFractionDigits]="9" placeholder="0.00" mode="currency" currency="USD" locale="en-US" />
         <label for="{{field().key}}">{{field().config.label}}</label>
     </p-iftalabel>
-    @if (field().config.extra?.appended) {
-        <p-inputgroup-addon>{{ field().config.extra.appended }}</p-inputgroup-addon>
+    @if (extra().appended) {
+        <span class="mc-input-group-addon">{{ extra().appended }}</span>
     }
-</p-inputgroup>
+</div>
