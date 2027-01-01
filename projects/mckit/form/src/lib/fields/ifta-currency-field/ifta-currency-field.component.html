@@ -2,10 +2,10 @@
     @if (extra().prepended) {
         <span class="mc-input-group-addon">{{ extra().prepended }}</span>
     }
-    <p-iftalabel>
-        <p-inputnumber id="{{field().key}}" class="w-full" [formControl]="control()!" [maxFractionDigits]="9" placeholder="0.00" mode="currency" currency="USD" locale="en-US" />
+    <div class="mc-ifta-label">
+        <p-inputnumber inputId="{{field().key}}" class="w-full" [formControl]="control()!" [maxFractionDigits]="9" placeholder="0.00" mode="currency" currency="USD" locale="en-US" />
         <label for="{{field().key}}">{{field().config.label}}</label>
-    </p-iftalabel>
+    </div>
     @if (extra().appended) {
         <span class="mc-input-group-addon">{{ extra().appended }}</span>
     }

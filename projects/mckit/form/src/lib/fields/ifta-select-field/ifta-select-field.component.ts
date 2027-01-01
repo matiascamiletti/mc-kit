@@ -2,14 +2,13 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
-import { IftaLabelModule } from 'primeng/iftalabel';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 import { SelectModule } from 'primeng/select';
 
 @Component({
   selector: 'mc-ifta-select-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, SelectModule],
+  imports: [ReactiveFormsModule, SelectModule],
   templateUrl: './ifta-select-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-select-field.component.css'

@@ -5,7 +5,6 @@ import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { MCTooltipDirective } from '@mckit/core';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
-import { IftaLabelModule } from 'primeng/iftalabel';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { MultiSelectPassThroughOptions } from 'primeng/types/multiselect';
 import { PassThroughOption, SharedModule } from 'primeng/api';
@@ -32,7 +31,6 @@ export interface IftaMultiSelectAvatarConfig {
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    IftaLabelModule,
     MultiSelectModule,
     MCTooltipDirective,
     SharedModule

@@ -1,4 +1,4 @@
-<p-iftalabel [class]="field().config.classes">
+<div class="mc-ifta-label" [class]="field().config.classes">
     <p-multiselect 
         [formControl]="control()!" 
         [inputId]="field().key ?? ''" 
@@ -90,4 +90,4 @@
 
     </p-multiselect>
     <label [for]="field().key">{{field().config.label}}</label>
-</p-iftalabel>
+</div>
