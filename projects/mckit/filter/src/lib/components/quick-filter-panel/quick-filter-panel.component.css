@@ -1,2 +1,12 @@
 @import "../../../../../core/src/lib/styles/button.css";
 @source inline("mc-button mc-button-text-secondary mc-button-text-info");
+
+.mc-quick-filter-options {
+  width: 160px;
+  height: 180px;
+  overflow-y: auto;
+  outline-offset: -1px;
+  /* When an option is wider than the list, all of them take its width. */
+  display: grid;
+  align-content: start;
+}

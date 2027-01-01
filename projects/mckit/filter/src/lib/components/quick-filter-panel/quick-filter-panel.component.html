@@ -12,13 +12,12 @@
     @for (quickFilter of quickFilters(); track $index) {
     <div class="quick-filter">
       <h5>{{quickFilter.title}}</h5>
-      <p-scroller [items]="quickFilter.options" [itemSize]="quickFilter.options.length" scrollHeight="180px"
-        [style]="{'width': '160px'}">
-        <ng-template #item let-subitem let-options="options">
-          <mc-item-quick-filter [item]="subitem" [isActive]="isItemSelected(quickFilter, subitem)"
-            (click)="clickItem(quickFilter, subitem)"></mc-item-quick-filter>
-        </ng-template>
-      </p-scroller>
+      <div class="mc-quick-filter-options" tabindex="0" role="group" [attr.aria-label]="quickFilter.title">
+        @for (option of quickFilter.options; track $index) {
+        <mc-item-quick-filter [item]="option" [isActive]="isItemSelected(quickFilter, option)"
+          (click)="clickItem(quickFilter, option)"></mc-item-quick-filter>
+        }
+      </div>
     </div>
     }
 
