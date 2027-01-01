@@ -8,11 +8,37 @@
                         'rounded-br-none': message().side !== 'left',
                         'rounded-bl-none': message().side === 'left'
                      }">
-            <p-image [src]="message().content" [alt]="'Image'" [preview]="true" width="250">
-            </p-image>
+            <button type="button" class="mc-image" aria-label="Zoom Image" (click)="open()">
+                <img [src]="message().content" alt="Image" width="250">
+                <span class="mc-image-mask" aria-hidden="true"><i class="pi pi-eye"></i></span>
+            </button>
         </div>
         <span class="text-xs text-gray-400 mt-1 px-1">
             {{ message().createdAt | date:'shortTime' }}
         </span>
     </div>
 </div>
+
+<!-- The browser puts it above the whole page, keeps the focus inside, closes it on Escape and gives the focus back. -->
+<dialog #preview class="mc-image-preview" aria-label="Image" (click)="preview.close()" (close)="opened.set(false)">
+    <div class="mc-image-toolbar" (click)="$event.stopPropagation()">
+        <button type="button" aria-label="Rotate Right" (click)="rotate(90)">
+            <i class="pi pi-refresh" aria-hidden="true"></i>
+        </button>
+        <button type="button" aria-label="Rotate Left" (click)="rotate(-90)">
+            <i class="pi pi-undo" aria-hidden="true"></i>
+        </button>
+        <button type="button" aria-label="Zoom Out" [disabled]="zoom() <= 50" (click)="zoomBy(-10)">
+            <i class="pi pi-search-minus" aria-hidden="true"></i>
+        </button>
+        <button type="button" aria-label="Zoom In" [disabled]="zoom() >= 150" (click)="zoomBy(10)">
+            <i class="pi pi-search-plus" aria-hidden="true"></i>
+        </button>
+        <button type="button" aria-label="Close" autofocus (click)="preview.close()">
+            <i class="pi pi-times" aria-hidden="true"></i>
+        </button>
+    </div>
+    <!-- `lazy`, before `src`, so that it does not load until it is open. -->
+    <img loading="lazy" [src]="message().content" alt="Image" [style.rotate.deg]="rotation()" [style.scale]="zoom() / 100"
+        (click)="$event.stopPropagation()">
+</dialog>
