@@ -46,4 +46,26 @@ describe('BasicLayout', () => {
     component.onResize(new Event('resize'));
     expect(sidebarService.isOpen()).toBeFalse();
   });
+
+  describe('sidebar colors', () => {
+    const sidebarStyles = () => {
+      const { backgroundColor, boxShadow } = getComputedStyle(fixture.nativeElement.querySelector('.sidebar'));
+      return [backgroundColor, boxShadow];
+    };
+
+    it('should be white with a light shadow in light mode', () => {
+      fixture.nativeElement.style.colorScheme = 'light';
+      expect(sidebarStyles()).toEqual(['rgb(255, 255, 255)', 'rgb(217, 221, 252) 0px 4px 50px 0px']);
+    });
+
+    it('should be dark with a dark shadow in dark mode', () => {
+      fixture.nativeElement.style.colorScheme = 'dark';
+      expect(sidebarStyles()).toEqual(['rgb(24, 24, 27)', 'rgba(0, 0, 0, 0.5) 0px 4px 50px 0px']);
+    });
+
+    it('should follow the theme of the application', () => {
+      fixture.nativeElement.style.setProperty('--p-content-background', 'rgb(1, 2, 3)');
+      expect(sidebarStyles()[0]).toBe('rgb(1, 2, 3)');
+    });
+  });
 });

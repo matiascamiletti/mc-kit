@@ -4,8 +4,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  background-color: #fff;
-  box-shadow: 0 4px 50px #D9DDFC;
+  background-color: var(--p-content-background, light-dark(#fff, #18181b));
+  box-shadow: 0 4px 50px light-dark(#D9DDFC, rgb(0 0 0 / 0.5));
   border-right: 1px solid transparent;
   display: flex;
   flex-direction: column;
