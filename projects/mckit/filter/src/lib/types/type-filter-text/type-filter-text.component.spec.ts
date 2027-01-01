@@ -23,4 +23,12 @@ describe('TypeFilterTextComponent', () => {
     expect(component).toBeTruthy();
     expect(component.result().value).toBe('initial text');
   });
+
+  it('should have the text field of MC Kit', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input.mc-input-text');
+    const { borderTopWidth, paddingLeft } = getComputedStyle(input);
+
+    expect(fixture.nativeElement.querySelector('.p-inputtext')).toBeNull();
+    expect([borderTopWidth, paddingLeft]).toEqual(['1px', '10px']);
+  });
 });

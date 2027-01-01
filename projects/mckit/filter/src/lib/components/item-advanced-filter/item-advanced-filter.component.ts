@@ -4,7 +4,6 @@ import { MCConditionResult, MCResultFilter } from '../../entities/result';
 
 import { SelectModule } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
 import {
   AutoCompleteCompleteEvent,
   AutoCompleteModule,
@@ -30,7 +29,6 @@ interface OptionGroup {
   imports: [
     FormsModule,
     TypeFilterTextComponent,
-    InputTextModule,
     AutoCompleteModule,
     MultiSelectModule,
     SelectModule
