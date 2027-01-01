@@ -79,6 +79,12 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this panel: CSS for `.p-popover` no longer reaches it. Use `.mc-popover` and `.mc-popover-arrow` instead, or the variables of the theme, for example `:root { --p-popover-border-radius: 0; }`.
   - Only if your preset customizes the `popover` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this panel is not in that layer, so your CSS has to be stronger.
+- **Done:** the image of the chat messages, of `@mckit/chat`, and the one of `<mc-tenant-menu>`, of `@mckit/tenant`, are now plain HTML. The image of the chat still opens in large, with the same buttons to rotate and zoom, and it works and looks the same, so no changes are needed when updating.
+  - The tenant menu now shows the image of the current tenant (`image_url`). Before, it always showed the same sample image.
+  - Only if your CSS changes the look of these images: CSS for `p-image` or `.p-image-*` no longer reaches them. In the chat, use `.mc-image`, `.mc-image-mask`, `.mc-image-preview` and `.mc-image-toolbar` instead, or the variables of the theme, for example `mc-message-image { --p-image-toolbar-border-radius: 0; }`. In the tenant menu, use `.tenant-image`.
+  - Only if your preset customizes the `image` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: these images are not in that layer, so your CSS has to be stronger.
+  - Only if you use the `translation` option of PrimeNG: it no longer reaches the names that screen readers say for the buttons of the image, which are in English.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
