@@ -12,6 +12,7 @@ export * from './lib/entities/mc-message';
 export * from './lib/entities/mc-file';
 export * from './lib/entities/mc-toast-message';
 export * from './lib/entities/tooltip-position';
+export * from './lib/entities/dialog-position';
 
 /**
  * Services
@@ -45,6 +46,7 @@ export * from './lib/components/card/card.component';
 export * from './lib/components/loaded-object/loaded-object.component';
 export * from './lib/components/toast/toast.component';
 export * from './lib/components/popover/popover.component';
+export * from './lib/components/dialog/dialog.component';
 
 /**
  * Modals
