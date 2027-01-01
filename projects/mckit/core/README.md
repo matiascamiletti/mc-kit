@@ -227,7 +227,7 @@ imports: [MCPasswordComponent, ReactiveFormsModule],
 - `autocomplete`: qué hacen los gestores de contraseñas. `current-password` para completarla en un login, `new-password` para sugerir una nueva.
 - `feedback`: muestra qué tan segura es la contraseña mientras el campo tiene el foco.
 - `promptLabel`, `weakLabel`, `mediumLabel` y `strongLabel`: textos de `feedback`. Por defecto están en inglés.
-- `inputClass`: clases para el campo. Dentro de un `p-iftalabel` o de un `p-iconfield` necesita `mc-input-text-ifta` o `mc-input-text-icon`, que dejan lugar para el label o el ícono.
+- `inputClass`: clases para el campo. Dentro de un `p-iftalabel` necesita `mc-input-text-ifta` y, con un ícono al inicio, `mc-input-text-icon`: dejan lugar para el label o el ícono.
 
 ### Popover
 
