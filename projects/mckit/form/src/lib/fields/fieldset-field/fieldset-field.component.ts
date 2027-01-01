@@ -4,11 +4,10 @@ import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PrintFieldComponent } from '../../components/print-field/print-field.component';
-import { FieldsetModule } from 'primeng/fieldset';
 
 @Component({
   selector: 'mc-fieldset-field',
-  imports: [ReactiveFormsModule, FieldsetModule, PrintFieldComponent],
+  imports: [ReactiveFormsModule, PrintFieldComponent],
   templateUrl: './fieldset-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fieldset-field.component.css'
