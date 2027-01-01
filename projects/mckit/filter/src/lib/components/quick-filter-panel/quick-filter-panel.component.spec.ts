@@ -72,6 +72,48 @@ describe('QuickFilterPanelComponent', () => {
     expect(navService.getTypePanel()).toBe(MCFilterTypePanel.ADVANCED);
   });
 
+  describe('options', () => {
+    const list = (): HTMLElement => fixture.nativeElement.querySelector('.mc-quick-filter-options');
+    const options = (): HTMLElement[] => Array.from(list().querySelectorAll<HTMLElement>('.subitem-quickfilter'));
+    const active = (): (string | undefined)[] =>
+      options().filter((option) => option.classList.contains('active')).map((option) => option.textContent?.trim());
+
+    it('should be in a plain HTML list, with its size and its name', () => {
+      const { width, height } = getComputedStyle(list());
+
+      expect(fixture.nativeElement.querySelector('p-scroller')).toBeNull();
+      expect(options().map((option) => option.textContent?.trim())).toEqual(['Active', 'Closed']);
+      expect([width, height]).toEqual(['160px', '180px']);
+      expect(list().getAttribute('aria-label')).toBe('Status');
+    });
+
+    it('should scroll, also with the keyboard, when they do not fit', () => {
+      expect(list().scrollHeight).toBe(list().clientHeight);
+
+      quickFilter.options = Array.from({ length: 50 }, (_, index) => ({ label: `Option ${index}`, value: index }));
+      fixture.detectChanges();
+      list().scrollTop = list().scrollHeight;
+
+      expect(options().length).toBe(50);
+      expect(list().scrollTop).toBeGreaterThan(0);
+      expect(options()[49].getBoundingClientRect().bottom).toBeLessThanOrEqual(list().getBoundingClientRect().bottom + 1);
+      expect(list().tabIndex).toBe(0);
+    });
+
+    it('should select the one that is clicked, in place of the previous one', () => {
+      expect(active()).toEqual([]);
+
+      options()[0].click();
+      fixture.detectChanges();
+      expect(active()).toEqual(['Active']);
+
+      options()[1].click();
+      fixture.detectChanges();
+      expect(active()).toEqual(['Closed']);
+      expect(component.results().map((result) => result.value)).toEqual(['closed']);
+    });
+  });
+
   describe('buttons', () => {
     const element = (): HTMLElement => fixture.nativeElement;
     const buttonWith = (text: string): HTMLButtonElement | undefined =>
