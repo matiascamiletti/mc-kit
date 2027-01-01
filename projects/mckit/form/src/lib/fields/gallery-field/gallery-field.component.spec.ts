@@ -82,6 +82,20 @@ describe('GalleryFieldComponent', () => {
     expect((group.get('gallery') as FormArray).length).toBe(1);
   });
 
+  it('should have the text area of MC Kit for the alt text of each image, with a fixed size', () => {
+    component.onAddFile({ id: 1, name: 'one', url: 'https://example.com/one.jpg', size: 1, mime_type: 'image/jpeg' });
+    fixture.detectChanges();
+    const textarea: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea.mc-textarea');
+    const { borderTopWidth, padding, resize } = getComputedStyle(textarea);
+
+    expect(fixture.nativeElement.querySelector('.p-textarea')).toBeNull();
+    expect([borderTopWidth, padding, resize, textarea.placeholder]).toEqual(['1px', '6px 10px', 'none', 'Alt text']);
+
+    textarea.value = 'A red chair';
+    textarea.dispatchEvent(new Event('input'));
+    expect(component.formArray().at(0).get('alt_text')?.value).toBe('A red chair');
+  });
+
   describe('buttons of an image', () => {
     /** The ones of MC Kit: the one that uploads images is still inside the component of PrimeNG. */
     const buttons = (): HTMLButtonElement[] => Array.from(fixture.nativeElement.querySelectorAll('button.mc-button'));
