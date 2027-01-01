@@ -100,6 +100,28 @@ describe('MonacoFieldComponent', () => {
     expect(fieldService.completionProviders).toContain(disposable);
   });
 
+  it('should give its label the look of the ones of the other fields, and follow the theme', () => {
+    const page: HTMLElement = fixture.nativeElement;
+    // The editor only shows in the browser, and here it is not loaded: the label is enough.
+    const box = page.appendChild(document.createElement('div'));
+    const label = box.appendChild(document.createElement('label'));
+    const scope = Array.from(document.querySelectorAll('style')).map((style) => /\.mc-monaco-field\[(_ngcontent[^\]]+)\]/.exec(style.textContent!)?.[1]).find(Boolean)!;
+    box.className = 'mc-monaco-field';
+    [box, label].forEach((element) => element.setAttribute(scope, ''));
+    const look = (): string[] => {
+      const { color, fontSize, fontWeight, lineHeight } = getComputedStyle(label);
+      return [color, fontSize, fontWeight, lineHeight];
+    };
+
+    page.style.cssText = 'color-scheme: light; --p-iftalabel-transition-duration: 0s;';
+    expect(look()).toEqual(['rgb(100, 116, 139)', '10px', '400', '10px']);
+    page.style.colorScheme = 'dark';
+    expect(look()).toEqual(['rgb(161, 161, 170)', '10px', '400', '10px']);
+
+    page.style.cssText += '--p-form-field-float-label-color: rgb(1, 1, 1); --p-iftalabel-font-size: 12px;';
+    expect(look()).toEqual(['rgb(1, 1, 1)', '12px', '400', '12px']);
+  });
+
   it('should build theme colors as hex values and skip tokens that cannot be resolved', () => {
     const root = document.documentElement;
     root.style.setProperty('color-scheme', 'light');
