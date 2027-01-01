@@ -44,7 +44,7 @@ export class AppComponent implements OnInit {
 
   loadTopbar() {
     this.topbarService.addComponentToLeft(new MCIconToggleSidebarButton());
-    //this.topbarService.addComponentToLeft(new MCImage('https://tots.agency/assets/img/logos/logo-horiz-black-color.svg', 150));
+    //this.topbarService.addComponentToLeft(new MCImage('logo.svg', 150));
 
     this.topbarService.addComponentToRight(new DarkModeButton());
     this.topbarService.addComponentToRight(new MCAvatar({ label: 'MC', shape: 'circle' }));
@@ -60,7 +60,7 @@ export class AppComponent implements OnInit {
      * Add components in sidebar all at once
      */
     this.sidebarService.setComponents([
-      new MCImage('https://tots.agency/assets/img/logos/logo-horiz-black-color.svg', 150),
+      new MCImage('logo.svg', 150),
       new MCTenantMenu(),
       new MCSubtitle('MENU'),
       { component: ItemCustomMenuComponent, config: {} },
