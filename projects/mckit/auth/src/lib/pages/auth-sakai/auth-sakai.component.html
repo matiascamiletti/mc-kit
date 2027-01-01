@@ -35,7 +35,7 @@
                   </div>-->
 
                   @for (message of messages(); track message; let first = $first) {
-                    <p-message [severity]="message.severity ?? 'info'" [ngClass]="{ 'mt-4': !first }">{{ message.text }}</p-message>
+                    <mc-message [severity]="message.severity" [ngClass]="{ 'mt-4': !first }">{{ message.text }}</mc-message>
                   }
 
                   <button type="button" (click)="onClickSubmit()" [disabled]="group.invalid || isSending()" class="mc-button mc-button-primary mc-button-lg" style="width: 100%">
