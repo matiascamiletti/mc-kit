@@ -1,0 +1,49 @@
+/*
+ * The colors of each severity, for the components that tell something to the user: the toast and the message.
+ *
+ * Each component imports this file in its stylesheet and takes the ones it needs with `@apply severity-error`, which gives
+ * the element these variables: `--mc-severity-background`, `-border-color`, `-color` and `-shadow`.
+ *
+ * Each value is the one of the theme of the application (`--p-*`) or a default one.
+ */
+@utility severity-success {
+  --mc-severity-background: light-dark(color-mix(in srgb, var(--p-green-50, #f0fdf4), transparent 5%), color-mix(in srgb, var(--p-green-500, #22c55e), transparent 84%));
+  --mc-severity-border-color: light-dark(var(--p-green-200, #bbf7d0), color-mix(in srgb, var(--p-green-700, #15803d), transparent 64%));
+  --mc-severity-color: light-dark(var(--p-green-600, #16a34a), var(--p-green-500, #22c55e));
+  --mc-severity-shadow: 0 4px 8px 0 color-mix(in srgb, var(--p-green-500, #22c55e), transparent 96%);
+}
+
+@utility severity-info {
+  --mc-severity-background: light-dark(color-mix(in srgb, var(--p-blue-50, #eff6ff), transparent 5%), color-mix(in srgb, var(--p-blue-500, #3b82f6), transparent 84%));
+  --mc-severity-border-color: light-dark(var(--p-blue-200, #bfdbfe), color-mix(in srgb, var(--p-blue-700, #1d4ed8), transparent 64%));
+  --mc-severity-color: light-dark(var(--p-blue-600, #2563eb), var(--p-blue-500, #3b82f6));
+  --mc-severity-shadow: 0 4px 8px 0 color-mix(in srgb, var(--p-blue-500, #3b82f6), transparent 96%);
+}
+
+@utility severity-warn {
+  --mc-severity-background: light-dark(color-mix(in srgb, var(--p-yellow-50, #fefce8), transparent 5%), color-mix(in srgb, var(--p-yellow-500, #eab308), transparent 84%));
+  --mc-severity-border-color: light-dark(var(--p-yellow-200, #fef08a), color-mix(in srgb, var(--p-yellow-700, #a16207), transparent 64%));
+  --mc-severity-color: light-dark(var(--p-yellow-600, #ca8a04), var(--p-yellow-500, #eab308));
+  --mc-severity-shadow: 0 4px 8px 0 color-mix(in srgb, var(--p-yellow-500, #eab308), transparent 96%);
+}
+
+@utility severity-error {
+  --mc-severity-background: light-dark(color-mix(in srgb, var(--p-red-50, #fef2f2), transparent 5%), color-mix(in srgb, var(--p-red-500, #ef4444), transparent 84%));
+  --mc-severity-border-color: light-dark(var(--p-red-200, #fecaca), color-mix(in srgb, var(--p-red-700, #b91c1c), transparent 64%));
+  --mc-severity-color: light-dark(var(--p-red-600, #dc2626), var(--p-red-500, #ef4444));
+  --mc-severity-shadow: 0 4px 8px 0 color-mix(in srgb, var(--p-red-500, #ef4444), transparent 96%);
+}
+
+@utility severity-secondary {
+  --mc-severity-background: light-dark(var(--p-surface-100, #f1f5f9), var(--p-surface-800, #27272a));
+  --mc-severity-border-color: light-dark(var(--p-surface-200, #e2e8f0), var(--p-surface-700, #3f3f46));
+  --mc-severity-color: light-dark(var(--p-surface-600, #475569), var(--p-surface-300, #d4d4d8));
+  --mc-severity-shadow: 0 4px 8px 0 color-mix(in srgb, var(--p-surface-500, light-dark(#64748b, #71717a)), transparent 96%);
+}
+
+@utility severity-contrast {
+  --mc-severity-background: light-dark(var(--p-surface-900, #0f172a), var(--p-surface-0, #fff));
+  --mc-severity-border-color: light-dark(var(--p-surface-950, #020617), var(--p-surface-100, #f4f4f5));
+  --mc-severity-color: light-dark(var(--p-surface-50, #f8fafc), var(--p-surface-950, #09090b));
+  --mc-severity-shadow: 0 4px 8px 0 color-mix(in srgb, var(--p-surface-950, light-dark(#020617, #09090b)), transparent 96%);
+}

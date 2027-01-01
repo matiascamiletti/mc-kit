@@ -4,6 +4,7 @@
  * with a selector like `.page mc-toast-message`. The encapsulation of Angular would make them stronger.
  */
 @import "tailwindcss/theme" theme(inline reference);
+@import "../../styles/severity.css";
 @source "./toast.component.html";
 @source "./toast-message.component.html";
 @source inline("toast-success toast-info toast-warn toast-error");
@@ -50,44 +51,52 @@
 
 /* Each severity only gives `toast-box` and what is in it the values that change. */
 @utility toast-success {
-  --mc-toast-background: var(--p-toast-success-background, light-dark(color-mix(in srgb, var(--p-green-50, #f0fdf4), transparent 5%), color-mix(in srgb, var(--p-green-500, #22c55e), transparent 84%)));
-  --mc-toast-border-color: var(--p-toast-success-border-color, light-dark(var(--p-green-200, #bbf7d0), color-mix(in srgb, var(--p-green-700, #15803d), transparent 64%)));
-  --mc-toast-color: var(--p-toast-success-color, light-dark(var(--p-green-600, #16a34a), var(--p-green-500, #22c55e)));
+  @apply severity-success;
+
+  --mc-toast-background: var(--p-toast-success-background, var(--mc-severity-background));
+  --mc-toast-border-color: var(--p-toast-success-border-color, var(--mc-severity-border-color));
+  --mc-toast-color: var(--p-toast-success-color, var(--mc-severity-color));
   --mc-toast-detail-color: var(--p-toast-success-detail-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff)));
-  --mc-toast-shadow: var(--p-toast-success-shadow, 0 4px 8px 0 color-mix(in srgb, var(--p-green-500, #22c55e), transparent 96%));
+  --mc-toast-shadow: var(--p-toast-success-shadow, var(--mc-severity-shadow));
   --mc-toast-close-hover-background: var(--p-toast-success-close-button-hover-background, light-dark(var(--p-green-100, #dcfce7), rgb(255 255 255 / 5%)));
   --mc-toast-close-focus-ring-color: var(--p-toast-success-close-button-focus-ring-color, var(--mc-toast-color));
   --mc-toast-close-focus-ring-shadow: var(--p-toast-success-close-button-focus-ring-shadow, none);
 }
 
 @utility toast-info {
-  --mc-toast-background: var(--p-toast-info-background, light-dark(color-mix(in srgb, var(--p-blue-50, #eff6ff), transparent 5%), color-mix(in srgb, var(--p-blue-500, #3b82f6), transparent 84%)));
-  --mc-toast-border-color: var(--p-toast-info-border-color, light-dark(var(--p-blue-200, #bfdbfe), color-mix(in srgb, var(--p-blue-700, #1d4ed8), transparent 64%)));
-  --mc-toast-color: var(--p-toast-info-color, light-dark(var(--p-blue-600, #2563eb), var(--p-blue-500, #3b82f6)));
+  @apply severity-info;
+
+  --mc-toast-background: var(--p-toast-info-background, var(--mc-severity-background));
+  --mc-toast-border-color: var(--p-toast-info-border-color, var(--mc-severity-border-color));
+  --mc-toast-color: var(--p-toast-info-color, var(--mc-severity-color));
   --mc-toast-detail-color: var(--p-toast-info-detail-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff)));
-  --mc-toast-shadow: var(--p-toast-info-shadow, 0 4px 8px 0 color-mix(in srgb, var(--p-blue-500, #3b82f6), transparent 96%));
+  --mc-toast-shadow: var(--p-toast-info-shadow, var(--mc-severity-shadow));
   --mc-toast-close-hover-background: var(--p-toast-info-close-button-hover-background, light-dark(var(--p-blue-100, #dbeafe), rgb(255 255 255 / 5%)));
   --mc-toast-close-focus-ring-color: var(--p-toast-info-close-button-focus-ring-color, var(--mc-toast-color));
   --mc-toast-close-focus-ring-shadow: var(--p-toast-info-close-button-focus-ring-shadow, none);
 }
 
 @utility toast-warn {
-  --mc-toast-background: var(--p-toast-warn-background, light-dark(color-mix(in srgb, var(--p-yellow-50, #fefce8), transparent 5%), color-mix(in srgb, var(--p-yellow-500, #eab308), transparent 84%)));
-  --mc-toast-border-color: var(--p-toast-warn-border-color, light-dark(var(--p-yellow-200, #fef08a), color-mix(in srgb, var(--p-yellow-700, #a16207), transparent 64%)));
-  --mc-toast-color: var(--p-toast-warn-color, light-dark(var(--p-yellow-600, #ca8a04), var(--p-yellow-500, #eab308)));
+  @apply severity-warn;
+
+  --mc-toast-background: var(--p-toast-warn-background, var(--mc-severity-background));
+  --mc-toast-border-color: var(--p-toast-warn-border-color, var(--mc-severity-border-color));
+  --mc-toast-color: var(--p-toast-warn-color, var(--mc-severity-color));
   --mc-toast-detail-color: var(--p-toast-warn-detail-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff)));
-  --mc-toast-shadow: var(--p-toast-warn-shadow, 0 4px 8px 0 color-mix(in srgb, var(--p-yellow-500, #eab308), transparent 96%));
+  --mc-toast-shadow: var(--p-toast-warn-shadow, var(--mc-severity-shadow));
   --mc-toast-close-hover-background: var(--p-toast-warn-close-button-hover-background, light-dark(var(--p-yellow-100, #fef9c3), rgb(255 255 255 / 5%)));
   --mc-toast-close-focus-ring-color: var(--p-toast-warn-close-button-focus-ring-color, var(--mc-toast-color));
   --mc-toast-close-focus-ring-shadow: var(--p-toast-warn-close-button-focus-ring-shadow, none);
 }
 
 @utility toast-error {
-  --mc-toast-background: var(--p-toast-error-background, light-dark(color-mix(in srgb, var(--p-red-50, #fef2f2), transparent 5%), color-mix(in srgb, var(--p-red-500, #ef4444), transparent 84%)));
-  --mc-toast-border-color: var(--p-toast-error-border-color, light-dark(var(--p-red-200, #fecaca), color-mix(in srgb, var(--p-red-700, #b91c1c), transparent 64%)));
-  --mc-toast-color: var(--p-toast-error-color, light-dark(var(--p-red-600, #dc2626), var(--p-red-500, #ef4444)));
+  @apply severity-error;
+
+  --mc-toast-background: var(--p-toast-error-background, var(--mc-severity-background));
+  --mc-toast-border-color: var(--p-toast-error-border-color, var(--mc-severity-border-color));
+  --mc-toast-color: var(--p-toast-error-color, var(--mc-severity-color));
   --mc-toast-detail-color: var(--p-toast-error-detail-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff)));
-  --mc-toast-shadow: var(--p-toast-error-shadow, 0 4px 8px 0 color-mix(in srgb, var(--p-red-500, #ef4444), transparent 96%));
+  --mc-toast-shadow: var(--p-toast-error-shadow, var(--mc-severity-shadow));
   --mc-toast-close-hover-background: var(--p-toast-error-close-button-hover-background, light-dark(var(--p-red-100, #fee2e2), rgb(255 255 255 / 5%)));
   --mc-toast-close-focus-ring-color: var(--p-toast-error-close-button-focus-ring-color, var(--mc-toast-color));
   --mc-toast-close-focus-ring-shadow: var(--p-toast-error-close-button-focus-ring-shadow, none);
