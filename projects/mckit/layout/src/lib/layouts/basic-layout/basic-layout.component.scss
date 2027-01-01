@@ -19,3 +19,15 @@
 .content-without-sidebar {
   margin-left: 0px;
 }
+
+/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+.mc-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-toolbar-gap, 0.5rem);
+  color: var(--p-toolbar-color, var(--p-content-color, light-dark(#334155, #fff)));
+  font-family: var(--p-typography-font-family, inherit);
+  line-height: var(--p-typography-line-height, 1.5);
+}
