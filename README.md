@@ -79,6 +79,9 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this panel: CSS for `.p-popover` no longer reaches it. Use `.mc-popover` and `.mc-popover-arrow` instead, or the variables of the theme, for example `:root { --p-popover-border-radius: 0; }`.
   - Only if your preset customizes the `popover` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this panel is not in that layer, so your CSS has to be stronger.
+- **Done:** the list of options of each quick filter, in the panel of `<mc-filter-button>`, of `@mckit/filter`, is now plain HTML with the scroll of the browser. It works and looks the same, so no changes are needed when updating, with two small improvements: the list no longer jumps back before you reach its last options, and it shows when it has the focus of the keyboard.
+  - Only if your CSS changes the look of these lists: CSS for `p-scroller` or `.p-virtualscroller` no longer reaches them. Use `.mc-quick-filter-options` instead, for example `.mc-quick-filter-options { height: 300px !important; }`.
+  - Only if a quick filter has thousands of options: all of them are now in the page, and not only the ones you see. For those, `MCFilter.autocomplete`, of the advanced filters, is a better choice.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 

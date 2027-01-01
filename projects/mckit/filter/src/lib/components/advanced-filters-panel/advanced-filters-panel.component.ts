@@ -1,6 +1,5 @@
 
 import { Component, DestroyRef, inject, input, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
-import { ScrollerModule } from 'primeng/scroller';
 import { DividerModule } from 'primeng/divider';
 import { ItemAdvancedFilterComponent } from '../item-advanced-filter/item-advanced-filter.component';
 import { MCFilter } from '../../entities/filter';
@@ -12,7 +11,7 @@ import { tap } from 'rxjs';
 
 @Component({
   selector: 'mc-advanced-filters-panel',
-  imports: [ScrollerModule, DividerModule, ItemAdvancedFilterComponent],
+  imports: [DividerModule, ItemAdvancedFilterComponent],
   templateUrl: './advanced-filters-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './advanced-filters-panel.component.css'
