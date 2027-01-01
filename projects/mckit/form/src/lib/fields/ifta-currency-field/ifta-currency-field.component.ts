@@ -1,23 +1,23 @@
 
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 
 @Component({
   selector: 'mc-ifta-currency-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, InputNumberModule, InputGroupModule, InputGroupAddonModule],
+  imports: [ReactiveFormsModule, IftaLabelModule, InputNumberModule],
   templateUrl: './ifta-currency-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-currency-field.component.css'
 })
 export class IftaCurrencyFieldComponent extends MCFieldComponent {
 
+  /** The fields made with `init` have the `extra` options directly in the configuration. */
+  protected readonly extra = computed(() => ({ ...this.field().config, ...this.field().config.extra }));
 }
 
 export class IftaCurrencyField {
