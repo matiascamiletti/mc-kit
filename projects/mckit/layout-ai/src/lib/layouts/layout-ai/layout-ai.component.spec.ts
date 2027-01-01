@@ -148,4 +148,14 @@ describe('MCLayoutAI', () => {
       expect(look('Send')).toEqual(['rgb(16, 185, 129)', 'rgb(255, 255, 255)', '36px', '36px', '50%']);
     });
   });
+
+  it('should have the text field of MC Kit', () => {
+    component.isChatMinimized.set(false);
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input.mc-input-text');
+    const { borderTopWidth, paddingLeft } = getComputedStyle(input);
+
+    expect(fixture.nativeElement.querySelector('.p-inputtext')).toBeNull();
+    expect([borderTopWidth, paddingLeft]).toEqual(['1px', '10px']);
+  });
 });
