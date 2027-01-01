@@ -16,7 +16,10 @@
       </mc-filter-button>
       }
 
-      <p-button label="Refresh" icon="pi pi-refresh" (onClick)="loadItems()" styleClass="ml-2" />
+      <button type="button" (click)="loadItems()" class="mc-button mc-button-primary ml-2">
+        <span class="mc-button-icon pi pi-refresh" aria-hidden="true"></span>
+        Refresh
+      </button>
     </div>
   </div>
   <div class="card-body">
@@ -68,10 +71,10 @@
           <td>{{product.createdAt | date:'mediumDate'}}</td>
           <td>
             <div class="flex gap-1">
-              <p-button icon="pi pi-pencil" styleClass="p-button-rounded p-button-text" ariaLabel="Edit" mcTooltip="Edit"
-                tooltipPosition="top"></p-button>
-              <p-button icon="pi pi-trash" styleClass="p-button-rounded p-button-text p-button-danger" ariaLabel="Delete" mcTooltip="Delete"
-                tooltipPosition="top"></p-button>
+              <button type="button" aria-label="Edit" mcTooltip="Edit" tooltipPosition="top"
+                class="mc-button mc-button-text-primary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span></button>
+              <button type="button" aria-label="Delete" mcTooltip="Delete" tooltipPosition="top"
+                class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
             </div>
           </td>
         </tr>

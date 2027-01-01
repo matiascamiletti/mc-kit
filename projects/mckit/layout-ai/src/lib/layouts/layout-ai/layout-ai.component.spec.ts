@@ -39,8 +39,8 @@ describe('MCLayoutAI', () => {
   });
 
   it('should name the button of the sidebar, and show its name below it', () => {
-    const button: HTMLElement = fixture.nativeElement.querySelector('header p-button');
-    expect(button.querySelector('button')!.getAttribute('aria-label')).toBe('Toggle sidebar');
+    const button: HTMLElement = fixture.nativeElement.querySelector('header button');
+    expect(button.getAttribute('aria-label')).toBe('Toggle sidebar');
     button.dispatchEvent(new Event('mouseenter'));
     const tooltip = document.querySelector('body > mc-tooltip > [role="tooltip"]')!;
     expect(tooltip.textContent).toBe('Toggle sidebar');
@@ -79,4 +79,73 @@ describe('MCLayoutAI', () => {
     expect(component.messages().length).toBe(initialCount + 2);
     expect(component.messages()[initialCount + 1].role).toBe('assistant');
   }));
+
+  describe('buttons', () => {
+    const element = (): HTMLElement => fixture.nativeElement;
+    const button = (name: string): HTMLButtonElement => element().querySelector(`button[aria-label="${name}"]`)!;
+    const icon = (name: string): string => button(name).querySelector('.mc-button-icon[aria-hidden="true"]')!.className;
+
+    beforeEach(() => {
+      component.isChatMinimized.set(false);
+      fixture.detectChanges();
+    });
+
+    it('should be plain HTML, each one with its name and its icon', () => {
+      const names = Array.from(element().querySelectorAll('button'), (target) => target.getAttribute('aria-label'));
+
+      expect(element().querySelector('p-button')).toBeNull();
+      expect(names).toEqual(['Toggle sidebar', 'Close menu', 'Minimize chat', 'Send']);
+      expect(names.map((name) => button(name!).type)).toEqual(['button', 'button', 'button', 'button']);
+      expect(names.map((name) => icon(name!))).toEqual(['bars', 'times', 'chevron-down', 'send'].map((name) => `mc-button-icon pi pi-${name}`));
+    });
+
+    it('should open and close the sidebar', () => {
+      sidebarService.isOpen.set(false);
+
+      button('Toggle sidebar').click();
+      expect(sidebarService.isOpen()).toBeTrue();
+
+      button('Close menu').click();
+      expect(sidebarService.isOpen()).toBeFalse();
+    });
+
+    it('should minimize and expand the chat only once per click, although its header does it too', () => {
+      button('Minimize chat').click();
+      fixture.detectChanges();
+      expect(component.isChatMinimized()).toBeTrue();
+      expect(icon('Expand chat')).toBe('mc-button-icon pi pi-chevron-up');
+
+      button('Expand chat').click();
+      fixture.detectChanges();
+      expect(component.isChatMinimized()).toBeFalse();
+      expect(button('Minimize chat')).not.toBeNull();
+    });
+
+    it('should send the message only when there is one', () => {
+      expect(button('Send').disabled).toBeTrue();
+
+      const input: HTMLInputElement = element().querySelector('.mc-ai-chat-input-area input')!;
+      input.value = 'Hello AI';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(button('Send').disabled).toBeFalse();
+
+      button('Send').click();
+      fixture.detectChanges();
+      expect(component.messages().at(-1)!.content).toBe('Hello AI');
+      expect(button('Send').disabled).toBeTrue();
+    });
+
+    it('should bring their own look, without the theme and the Tailwind of the application', () => {
+      element().style.cssText = '--p-button-transition-duration: 0s; color-scheme: light;';
+      const look = (name: string): string[] => {
+        const { backgroundColor, borderRadius, color, height, width } = getComputedStyle(button(name));
+        return [backgroundColor, color, width, height, borderRadius];
+      };
+
+      expect(look('Toggle sidebar')).toEqual(['rgba(0, 0, 0, 0)', 'rgb(100, 116, 139)', '36px', '36px', '50%']);
+      expect(look('Minimize chat')).toEqual(['rgba(0, 0, 0, 0)', 'rgb(100, 116, 139)', '28px', '28px', '50%']);
+      expect(look('Send')).toEqual(['rgb(16, 185, 129)', 'rgb(255, 255, 255)', '36px', '36px', '50%']);
+    });
+  });
 });

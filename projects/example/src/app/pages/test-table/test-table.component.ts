@@ -3,7 +3,6 @@ import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@
 import { TableModule } from 'primeng/table';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputTextModule } from 'primeng/inputtext';
-import { ButtonModule } from 'primeng/button';
 import { TestTableService, Product } from './test-table.service';
 import { inject } from '@angular/core';
 
@@ -23,7 +22,6 @@ import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api
     TableModule,
     IconFieldModule,
     InputTextModule,
-    ButtonModule,
     MCFilterButton,
     MCToastComponent,
     TagModule,

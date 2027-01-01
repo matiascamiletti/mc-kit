@@ -4,14 +4,13 @@ import { MCRightHeaderTemplateDirective, MCOdataPage } from '../../../../../mcki
 import { MenuItem } from 'primeng/api';
 import { MCConfigFilter, MCFilter, MCItemFilter } from '../../../../../mckit/filter/src/public-api';
 import { Observable, of } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
 import { MCActionsColumn, MCTdTemplateDirective, MCThTemplateDirective } from '@mckit/table';
 import { TestService } from '../../services/test.service';
 import { CheckboxModule } from 'primeng/checkbox';
 
 @Component({
   selector: 'app-odata-page',
-  imports: [MCOdataPage, ButtonModule, MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule],
+  imports: [MCOdataPage, MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule],
   templateUrl: './odata-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './odata-page.component.scss'

@@ -69,6 +69,20 @@ describe('AdvancedFiltersPanelComponent', () => {
     expect(navService.getTypePanel()).toBe(MCFilterTypePanel.BASIC);
   });
 
+  it('should have a line only when there are quick filters, as plain HTML', () => {
+    const divider: HTMLElement = fixture.nativeElement.querySelector('.mc-divider');
+    const { borderTopColor, borderTopStyle, borderTopWidth } = getComputedStyle(divider, '::before');
+
+    expect(fixture.nativeElement.querySelector('p-divider')).toBeNull();
+    expect(divider.getAttribute('role')).toBe('separator');
+    expect([borderTopColor, borderTopStyle, borderTopWidth]).toEqual(['rgb(226, 232, 240)', 'solid', '1px']);
+    expect([getComputedStyle(divider).margin, divider.offsetHeight]).toEqual(['14px 0px', 0]);
+
+    component.hasQuickFilters.set(false);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.mc-divider')).toBeNull();
+  });
+
   describe('buttons', () => {
     const texts = ['Clear all', 'Apply', '+ New Filter', '+ New group', 'Switch to quick filters'];
     const element = (): HTMLElement => fixture.nativeElement;
