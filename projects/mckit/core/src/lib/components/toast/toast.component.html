@@ -1,0 +1,6 @@
+@for (place of places(); track place.toast) {
+  <mc-toast-message animate.leave="toast-away pointer-events-none"
+    class="toast-box absolute top-0 right-0 box-border w-full leading-normal motion-safe:toast-transition motion-safe:starting:toast-away"
+    [class]="place.hidden ? 'invisible opacity-0' : ''" [style.height.px]="place.height" [style.transform]="place.transform"
+    [message]="place.toast.message" [(height)]="place.toast.height" [paused]="spread()" (closed)="close(place.toast)" />
+}

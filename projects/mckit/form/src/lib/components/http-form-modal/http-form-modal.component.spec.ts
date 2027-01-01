@@ -79,4 +79,21 @@ describe('MCHttpFormModal', () => {
       rxjsConfig.onUnhandledError = prevHandler;
     }
   }));
+
+  it('should show the error over the dialog when http fails', fakeAsync(() => {
+    const prevHandler = rxjsConfig.onUnhandledError;
+    rxjsConfig.onUnhandledError = () => {};
+    try {
+      httpSpy.and.returnValue(throwError(() => ({ error: { message: 'Server Failure' } })));
+      component.onSendRequest({ title: 'BadRequest' });
+      fixture.detectChanges();
+
+      const toast: HTMLElement = fixture.nativeElement.querySelector('mc-toast');
+      expect(toast.matches(':popover-open')).toBeTrue();
+      expect(toast.querySelector('[role=alert]')!.textContent).toBe('An error has occurred.Server Failure');
+      flush();
+    } finally {
+      rxjsConfig.onUnhandledError = prevHandler;
+    }
+  }));
 });

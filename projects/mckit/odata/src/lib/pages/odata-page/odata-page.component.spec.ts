@@ -1,11 +1,12 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { StorageMap } from '@ngx-pwa/local-storage';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { of, throwError } from 'rxjs';
+import { ConfirmationService } from 'primeng/api';
+import { config as rxjsConfig, of, throwError } from 'rxjs';
 import { MCOdataPage } from './odata-page.component';
 import { MCFilter, MCConditionResult, MCResultFilter } from '@mckit/filter';
+import { MCToastComponent, MCToastMessage, MCToastService } from '@mckit/core';
 import { MCLoaderService } from '@mckit/loader';
 import { MCOdataTableComponent } from '../../components/odata-table.component';
 import { MCOdataSignalTableComponent } from '../../components/odata-signal-table.component';
@@ -48,8 +49,7 @@ describe('MCOdataPage & Table Base Components', () => {
         provideNoopAnimations(),
         { provide: StorageMap, useValue: storageSpy },
         MCLoaderService,
-        ConfirmationService,
-        MessageService
+        ConfirmationService
       ]
     }).compileComponents();
 
@@ -208,6 +208,44 @@ describe('MCOdataPage & Table Base Components', () => {
       expect(getComputedStyle(content).paddingLeft).toBe('0px');
       expect(getComputedStyle(button()!.parentElement!).display).toBe('block');
       expect(getComputedStyle(options()).display).toBe('block');
+    });
+  });
+
+  describe('errors', () => {
+    const failure = { error: { message: 'Server Failure' } };
+    const previousHandler = rxjsConfig.onUnhandledError;
+
+    // The error is also thrown, for the application.
+    beforeEach(() => rxjsConfig.onUnhandledError = () => {});
+    afterEach(async () => {
+      await new Promise(resolve => setTimeout(resolve));
+      rxjsConfig.onUnhandledError = previousHandler;
+    });
+
+    it('should be shown in the toast of the page, and not in the one of the application', () => {
+      const application = TestBed.createComponent(MCToastComponent);
+      application.detectChanges();
+      mockHttpService.list.and.returnValue(throwError(() => failure));
+      component.loadItems();
+      fixture.detectChanges();
+      application.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('mc-toast [role=alert]').textContent).toBe('An error has occurredServer Failure');
+      expect(application.nativeElement.querySelector('[role=alert]')).toBeNull();
+    });
+
+    it('should reach the toast of the application from the tables, without adding a provider', () => {
+      const messages: MCToastMessage[] = [];
+      TestBed.inject(MCToastService).messages$.subscribe(message => messages.push(message));
+      mockHttpService.list.and.returnValue(throwError(() => failure));
+      const tables: Type<ConcreteOdataTableComponent | ConcreteOdataSignalTableComponent>[] = [ConcreteOdataTableComponent, ConcreteOdataSignalTableComponent];
+      tables.forEach(table => {
+        const { componentInstance } = TestBed.createComponent(table);
+        componentInstance.httpService = mockHttpService;
+        componentInstance.loadItems();
+      });
+
+      expect(messages).toEqual([{ severity: 'error', detail: 'Server Failure' }, { severity: 'error', detail: 'Server Failure' }]);
     });
   });
 

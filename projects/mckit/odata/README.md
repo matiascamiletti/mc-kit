@@ -13,6 +13,8 @@ y --component es la ruta y nombre del componente
 
 This abstract component provides a base for creating tables that interact with OData services. It includes functionalities for pagination, sorting, filtering, and searching.
 
+Its errors are shown in the toast of `@mckit/core`: add `MCToastComponent` to the `imports` of your component and `<mc-toast />` to its template, unless the main component of your application already has one. `MCOdataSignalTableComponent` needs it too.
+
 ### MCOdataSignalTableComponent
 
 Similar to `MCOdataTableComponent`, but uses Angular signals for state management.

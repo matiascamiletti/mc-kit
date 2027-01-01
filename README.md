@@ -53,6 +53,16 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if you use other global options of PrimeNG, such as `ripple`, `pt` or `unstyled`: they no longer reach these buttons.
   - Only if `MCIconToggleSidebarButton` is in the sidebar of `@mckit/layout-axis`: update both libraries, so it keeps the color of that sidebar.
   - Only if you have your own HTML buttons with just the `p-button` class: add the `pButton` directive to them, as explained above.
+- **Done:** the toast, the message that is shown for a few seconds in a corner of the screen, is now the `<mc-toast>` component of `@mckit/core`, with its service, `MCToastService`. `@mckit/form` (`MCHttpFormModal`) and `@mckit/odata` (`<mc-odata-page>`, `<mc-odata-grid-page>`, `MCOdataTableComponent` and `MCOdataSignalTableComponent`) use them instead of `p-toast` and `MessageService`. It looks the same and lasts the same, with some small improvements: in a form dialog it goes in the corner of the screen, and not in the one of the dialog; it is always above the dialogs; it does not take the focus; and the focus of the keyboard stops its time, as the pointer does. Update `@mckit/core` together with `@mckit/form` and `@mckit/odata`.
+  - **If you have components that extend `MCOdataTableComponent` or `MCOdataSignalTableComponent`, you have to change them:** they now send their errors to `MCToastService`, so a `<p-toast>` no longer shows them, and there is no error that tells you. In each one:
+    1. In the template, change `<p-toast />` to `<mc-toast />`. If the `<p-toast />` is in the main component of your application, change it there.
+    2. In the `imports` of the component that has it, change `ToastModule` to `MCToastComponent`, of `@mckit/core`.
+    3. Remove `MessageService` from its `providers`, unless you use it for something else. `MCToastService` does not need a provider.
+  - Only if you use the `messageService` of these components or of `MCHttpFormModal`, `MCOdataPage` or `MCOdataGridPage`: it is now an `MCToastService`. `this.messageService.add({ severity, summary, detail, life })` still works, with the severities `success`, `info`, `warn` and `error`. It does not have `addAll` or `clear`, nor the other options of a message, such as `sticky`, `key` or `icon`.
+  - Only if your tests provide a `MessageService` for these components: provide `MCToastService` instead, or nothing.
+  - To use it on your own, add `MCToastComponent` to the `imports` of your component, write `<mc-toast />` once in the page, and call `inject(MCToastService).add({ severity: 'success', summary: 'Saved' })` from anywhere. You can still use `p-toast` and `MessageService` for your own messages, but the two kinds do not know about each other, so they can be one over the other.
+  - Only if your CSS changes the look of these toasts: CSS for `.p-toast` no longer reaches them. Use the variables of the theme instead, for example `mc-toast { --p-toast-width: 25rem; --p-toast-error-background: #fee2e2; }`.
+  - Only if your preset customizes the `toast` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -64,7 +74,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, styling hooks, and PrimeUX themes preset helper.                             |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, styling hooks, and PrimeUX themes preset helper.                 |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |
