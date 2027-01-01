@@ -6,7 +6,6 @@
  * Entities
  */
 export * from './lib/entities/breadcrumb-item';
-export * from './lib/entities/tooltip-position';
 
 /**
  * Services
@@ -21,7 +20,11 @@ export * from './lib/services/navigation.service';
  */
 export * from './lib/directives/dark-mode-click.directive';
 export * from './lib/directives/mc-right-header-page-template.directive';
-export * from './lib/directives/tooltip.directive';
+
+/**
+ * The tooltip is in `@mckit/core`, and is also exported from here for those who already import it from this library.
+ */
+export { MCTooltipDirective, type MCTooltipPosition } from '@mckit/core';
 
 /**
  * Components

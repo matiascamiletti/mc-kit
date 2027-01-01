@@ -10,6 +10,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
 - [Components](#components)
   - [Loaded Object](#loaded-object)
   - [Toast](#toast)
+  - [Tooltip](#tooltip)
 
 ## Installation
 
@@ -161,3 +162,23 @@ onSaved() {
 - `life`: cuánto dura, en milisegundos. Por defecto, 3000.
 
 El servicio es el mismo para toda la aplicación y no hace falta agregarlo en `providers`. Si un componente tiene su propio `<mc-toast />` y sus mensajes no tienen que verse en el de la aplicación, agregar `providers: [MCToastService]` en ese componente.
+
+### Tooltip
+
+Muestra un texto al lado de un elemento mientras el mouse, o un dedo, está encima.
+
+#### - Import directive
+
+```ts
+imports: [MCTooltipDirective],
+```
+
+#### - HTML
+
+```html
+<button type="button" aria-label="Edit" mcTooltip="Edit" tooltipPosition="top">...</button>
+```
+
+- `tooltipPosition`: `right` (por defecto), `left`, `top` o `bottom`. Si no hay lugar, el texto va a otro lado.
+
+Los lectores de pantalla no leen este texto: un botón que solo tiene un ícono necesita también su `aria-label`.

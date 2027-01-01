@@ -1,6 +1,6 @@
 import { TemplateRef } from '@angular/core';
 import { Params, QueryParamsHandling, UrlTree } from '@angular/router';
-import { MCTooltipPosition } from './tooltip-position';
+import { MCTooltipPosition } from '@mckit/core';
 
 type Styles = Record<string, unknown> | null | undefined;
 

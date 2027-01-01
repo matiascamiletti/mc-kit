@@ -11,6 +11,7 @@ export * from './lib/entities/mc-column';
 export * from './lib/entities/mc-message';
 export * from './lib/entities/mc-file';
 export * from './lib/entities/mc-toast-message';
+export * from './lib/entities/tooltip-position';
 
 /**
  * Services
@@ -22,6 +23,11 @@ export * from './lib/services/mc-upload-file.service';
 export * from './lib/services/api-rest-dto-http.service';
 export * from './lib/services/api-rest-dto-parent-http.service';
 export * from './lib/services/mc-toast.service';
+
+/**
+ * Directives
+ */
+export * from './lib/directives/tooltip.directive';
 
 /** Components */
 export * from './lib/components/mc-core-component';
