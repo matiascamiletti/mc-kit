@@ -1,18 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MCMessageComponent } from '@mckit/core';
+import { MCMessageComponent, MCPasswordComponent } from '@mckit/core';
 import { CheckboxModule } from 'primeng/checkbox';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
-import { PasswordModule } from 'primeng/password';
 import { MCBaseAuthPageConfig } from '../../entities/mc-base-auth-page-config';
 import { MCBaseAuthPage } from '../base-auth-page.component';
 import { MCAuthModel } from '../../entities/mc-auth-model';
 
 @Component({
     selector: 'mc-auth-sakai',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, IconFieldModule, InputIconModule, PasswordModule, CheckboxModule, MCMessageComponent],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, IconFieldModule, InputIconModule, MCPasswordComponent, CheckboxModule, MCMessageComponent],
     templateUrl: './auth-sakai.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './auth-sakai.component.css'
