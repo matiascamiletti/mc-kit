@@ -205,6 +205,30 @@ imports: [MCMessageComponent],
 
 Los lectores de pantalla lo leen cuando aparece y, si es un error, sin esperar a terminar lo que están leyendo.
 
+### Password
+
+Campo de contraseña para formularios de Angular, con un botón que muestra u oculta lo escrito.
+
+#### - Import component
+
+```ts
+imports: [MCPasswordComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="password">Password</label>
+<mc-password inputId="password" formControlName="password" autocomplete="current-password" />
+```
+
+- `inputId`: `id` del campo, para el `for` de su label.
+- `name` y `placeholder`: los del campo.
+- `autocomplete`: qué hacen los gestores de contraseñas. `current-password` para completarla en un login, `new-password` para sugerir una nueva.
+- `feedback`: muestra qué tan segura es la contraseña mientras el campo tiene el foco.
+- `promptLabel`, `weakLabel`, `mediumLabel` y `strongLabel`: textos de `feedback`. Por defecto están en inglés.
+- `inputClass`: clases para el campo. Dentro de un `p-iftalabel` o de un `p-iconfield` necesita `mc-input-text-ifta` o `mc-input-text-icon`, que dejan lugar para el label o el ícono.
+
 ### Popover
 
 Panel flotante que se abre al lado de un elemento, por ejemplo un botón. Va debajo del elemento o, si no hay lugar, arriba. Se cierra con Escape, con un click afuera, al cambiar el tamaño de la ventana y cuando un scroll lo separa del elemento.

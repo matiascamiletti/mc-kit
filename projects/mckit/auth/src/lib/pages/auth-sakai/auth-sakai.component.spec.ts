@@ -124,6 +124,33 @@ describe('MCAuthSakaiComponent', () => {
       expect(getComputedStyle(forgot()!).color).toBe('rgb(16, 185, 129)');
     });
   });
+
+  describe('password', () => {
+    const field = (): HTMLInputElement => fixture.nativeElement.querySelector('mc-password input');
+    const toggle = (): HTMLButtonElement => fixture.nativeElement.querySelector('mc-password button');
+    const pressEnter = (element: HTMLElement): void => {
+      element.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true }));
+    };
+
+    it('should be the field of MC Kit, and one that password managers recognize', () => {
+      expect(fixture.nativeElement.querySelector('p-password')).toBeNull();
+      expect([field().type, field().name, field().autocomplete, field().placeholder]).toEqual(['password', 'password', 'current-password', 'Password']);
+      expect(fixture.nativeElement.querySelector('label[for="password1"]').control).toBe(field());
+    });
+
+    it('should send the form with Enter in the field, but not in the button that shows the password', () => {
+      const submitSpy = spyOn(component.submit, 'emit');
+      component.group.get('email')?.setValue('user@example.com');
+      field().value = 'password123';
+      field().dispatchEvent(new Event('input'));
+
+      pressEnter(toggle());
+      expect(submitSpy).not.toHaveBeenCalled();
+
+      pressEnter(field());
+      expect(submitSpy).toHaveBeenCalledOnceWith(jasmine.objectContaining({ email: 'user@example.com', password: 'password123' }));
+    });
+  });
 });
 
 describe('MCAuthSakaiSocialComponent', () => {

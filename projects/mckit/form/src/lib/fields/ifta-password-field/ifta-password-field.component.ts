@@ -1,7 +1,7 @@
 
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed } from '@angular/core';
 import { IftaLabelModule } from 'primeng/iftalabel';
-import { PasswordModule } from 'primeng/password';
+import { MCPasswordComponent } from '@mckit/core';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
@@ -9,12 +9,15 @@ import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 
 @Component({
     selector: 'mc-ifta-password-field',
-    imports: [ReactiveFormsModule, IftaLabelModule, PasswordModule],
+    imports: [ReactiveFormsModule, IftaLabelModule, MCPasswordComponent],
     templateUrl: './ifta-password-field.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './ifta-password-field.component.css'
 })
 export class IftaPasswordFieldComponent extends MCFieldComponent {
+
+    /** The fields made with `init` have the `extra` options directly in the configuration. */
+    protected readonly extra = computed(() => ({ ...this.field().config, ...this.field().config.extra }));
 
     generatePassword() {
         const specials = "!@#$%^&*()-_=+";

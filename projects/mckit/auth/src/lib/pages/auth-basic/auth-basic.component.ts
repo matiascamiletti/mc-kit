@@ -1,8 +1,7 @@
 import { Component, EventEmitter, input, Input, output, Output, ChangeDetectionStrategy } from '@angular/core';
-import { MCCardComponent, MCMessageComponent } from '@mckit/core';
+import { MCCardComponent, MCMessageComponent, MCPasswordComponent } from '@mckit/core';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
-import { PasswordModule } from 'primeng/password';
 import { FormGroup, FormsModule, ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
 import { MCAuthModel } from '../../entities/mc-auth-model';
 import { MCBaseAuthPageConfig } from '../../entities/mc-base-auth-page-config';
@@ -14,7 +13,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'mc-auth-basic',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, MCCardComponent, IconFieldModule, InputIconModule, PasswordModule, MCMessageComponent, RouterModule],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, MCCardComponent, IconFieldModule, InputIconModule, MCPasswordComponent, MCMessageComponent, RouterModule],
     templateUrl: './auth-basic.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './auth-basic.component.css'

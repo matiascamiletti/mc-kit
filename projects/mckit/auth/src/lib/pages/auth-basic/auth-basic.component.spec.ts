@@ -254,4 +254,31 @@ describe('MCAuthBasicComponent', () => {
     expect([input.classList.contains('mc-input-text'), input.classList.contains('p-inputtext')]).toEqual([true, false]);
     expect([borderTopWidth, paddingLeft]).toEqual(['1px', '34px']);
   });
+
+  describe('password', () => {
+    const field = (): HTMLInputElement => fixture.nativeElement.querySelector('mc-password input');
+    const toggle = (): HTMLButtonElement => fixture.nativeElement.querySelector('mc-password button');
+    const pressEnter = (element: HTMLElement): void => {
+      element.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true }));
+    };
+
+    it('should be the field of MC Kit, and one that password managers recognize', () => {
+      expect(fixture.nativeElement.querySelector('p-password')).toBeNull();
+      expect([field().type, field().name, field().autocomplete, field().placeholder]).toEqual(['password', 'password', 'current-password', 'Enter password']);
+      expect(getComputedStyle(field()).paddingLeft).toBe('34px');
+    });
+
+    it('should send the form with Enter in the field, but not in the button that shows the password', () => {
+      const submitSpy = spyOn(component.submit, 'emit');
+      component.group.get('email')?.setValue('user@example.com');
+      field().value = 'password123';
+      field().dispatchEvent(new Event('input'));
+
+      pressEnter(toggle());
+      expect(submitSpy).not.toHaveBeenCalled();
+
+      pressEnter(field());
+      expect(submitSpy).toHaveBeenCalledOnceWith(jasmine.objectContaining({ email: 'user@example.com', password: 'password123' }));
+    });
+  });
 });

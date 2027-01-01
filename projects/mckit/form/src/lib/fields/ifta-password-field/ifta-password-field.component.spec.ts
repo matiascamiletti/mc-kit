@@ -40,7 +40,7 @@ describe('IftaPasswordFieldComponent', () => {
   });
 
   describe('button that generates a password', () => {
-    const button = (): HTMLButtonElement => fixture.nativeElement.querySelector('button');
+    const button = (): HTMLButtonElement => fixture.nativeElement.querySelector('button[title]');
 
     it('should be plain HTML, with its name and its icon, and not send the form that contains it', () => {
       expect(fixture.nativeElement.querySelector('p-button')).toBeNull();
@@ -86,6 +86,55 @@ describe('IftaPasswordFieldComponent', () => {
       const { backgroundColor, width } = getComputedStyle(button());
 
       expect([backgroundColor, width]).toEqual(['rgb(1, 1, 1)', '40px']);
+    });
+  });
+
+  describe('password', () => {
+    const password = (): HTMLElement => fixture.nativeElement.querySelector('mc-password');
+    const input = (): HTMLInputElement => password().querySelector('input')!;
+    const setExtra = (extra: object): void => {
+      fixture.componentRef.setInput('field', IftaPasswordField.init('password', 'Password', { extra }));
+      fixture.detectChanges();
+      input().dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
+    };
+
+    it('should be the field of MC Kit, as wide as its row, with its label and the room for it', () => {
+      expect(fixture.nativeElement.querySelector('p-password')).toBeNull();
+      expect(fixture.nativeElement.querySelector('label').control).toBe(input());
+      expect(getComputedStyle(input()).paddingTop).toBe('18px');
+      expect([input().offsetWidth, password().offsetWidth]).toEqual([password().offsetWidth, password().parentElement!.offsetWidth]);
+    });
+
+    it('should write in the control, and show the password that is generated', () => {
+      input().value = 'secret';
+      input().dispatchEvent(new Event('input'));
+      expect(control.value).toBe('secret');
+
+      component.generatePassword();
+      fixture.detectChanges();
+      expect(input().value).toBe(control.value);
+    });
+
+    it('should tell how strong the password is only when it is asked for, with the texts of the configuration', () => {
+      setExtra({});
+      expect(password().querySelector('.mc-password-panel')).toBeNull();
+
+      setExtra({ feedback: true });
+      expect(password().querySelector('.mc-password-text')?.textContent).toBe('Enter a password');
+
+      setExtra({ feedback: true, promptLabel: 'Escribí una contraseña' });
+      expect(password().querySelector('.mc-password-text')?.textContent).toBe('Escribí una contraseña');
+    });
+
+    it('should also read the options of a field that is not made with init', () => {
+      const field = IftaPasswordField.init('password', 'Password');
+      field.config.extra = { feedback: true };
+      fixture.componentRef.setInput('field', field);
+      input().dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
+
+      expect(password().querySelector('.mc-password-panel')).not.toBeNull();
     });
   });
 });
