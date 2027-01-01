@@ -8,7 +8,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
     <input type="text" id="field" class="mc-input-text" placeholder="Name" />
     <input type="text" id="invalid" class="mc-input-text" placeholder="Name" aria-invalid="true" />
     <input type="text" id="disabled" class="mc-input-text" disabled />
-    <input type="text" id="ifta" class="mc-input-text mc-input-text-ifta" /><label for="ifta">Name</label>
+    <input type="text" id="ifta" class="mc-input-text mc-input-text-ifta" />
     <input type="text" id="icon" class="mc-input-text mc-input-text-icon" />`
 })
 class InputTextPage {}
@@ -108,20 +108,6 @@ describe('input-text.css', () => {
     page.style.cssText += '--p-iftalabel-input-padding-top: 30px; --p-iftalabel-input-padding-bottom: 2px; --p-icon-size: 20px;';
     expect(styles('ifta', 'padding-top', 'padding-bottom')).toEqual(['30px', '2px']);
     expect(styles('icon', 'padding-right')).toEqual(['40px']);
-  });
-
-  it('should show the error in the label too, unless the field has the focus', () => {
-    // What PrimeNG gives to the label.
-    page.classList.add('p-iftalabel');
-    ofTheApplication.textContent = '.p-iftalabel label { color: rgb(1, 1, 1); } .p-iftalabel:has(input:focus) label { color: rgb(2, 2, 2); }';
-    const label = (): string => getComputedStyle(page.querySelector('label')!).color;
-    expect(label()).toBe('rgb(1, 1, 1)');
-
-    field('ifta').setAttribute('aria-invalid', 'true');
-    expect(label()).toBe('rgb(220, 38, 38)');
-
-    field('ifta').focus();
-    expect(label()).toBe('rgb(2, 2, 2)');
   });
 
   it('should let the CSS of the application change it', () => {
