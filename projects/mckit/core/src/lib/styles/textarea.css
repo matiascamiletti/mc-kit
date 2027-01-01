@@ -1,0 +1,34 @@
+/*
+ * The text area of the libraries, as plain HTML: `<textarea class="mc-input-text mc-textarea"></textarea>`. It is the text
+ * field of `input-text.css`, which also explains how these styles work, with the variables that the theme of the
+ * application has for the text areas (`--p-textarea-*`) instead of the ones for the text fields (`--p-inputtext-*`).
+ *
+ * Each component that has one imports only this file in its stylesheet.
+ */
+@import "./input-text.css";
+
+/* A variable that the theme does not have leaves its pair empty, and then `input-text.css` uses the general or the default value. */
+*:where(.mc-textarea) {
+  --p-inputtext-padding-y: var(--p-textarea-padding-y);
+  --p-inputtext-padding-x: var(--p-textarea-padding-x);
+  --p-inputtext-border-color: var(--p-textarea-border-color);
+  --p-inputtext-border-radius: var(--p-textarea-border-radius);
+  --p-inputtext-background: var(--p-textarea-background);
+  --p-inputtext-shadow: var(--p-textarea-shadow);
+  --p-inputtext-color: var(--p-textarea-color);
+  --p-inputtext-font-size: var(--p-textarea-font-size);
+  --p-inputtext-font-weight: var(--p-textarea-font-weight);
+  --p-inputtext-transition-duration: var(--p-textarea-transition-duration);
+  --p-inputtext-placeholder-color: var(--p-textarea-placeholder-color);
+  --p-inputtext-hover-border-color: var(--p-textarea-hover-border-color);
+  --p-inputtext-focus-border-color: var(--p-textarea-focus-border-color);
+  --p-inputtext-focus-ring-width: var(--p-textarea-focus-ring-width);
+  --p-inputtext-focus-ring-style: var(--p-textarea-focus-ring-style);
+  --p-inputtext-focus-ring-color: var(--p-textarea-focus-ring-color);
+  --p-inputtext-focus-ring-offset: var(--p-textarea-focus-ring-offset);
+  --p-inputtext-focus-ring-shadow: var(--p-textarea-focus-ring-shadow);
+  --p-inputtext-invalid-border-color: var(--p-textarea-invalid-border-color);
+  --p-inputtext-invalid-placeholder-color: var(--p-textarea-invalid-placeholder-color);
+  --p-inputtext-disabled-background: var(--p-textarea-disabled-background);
+  --p-inputtext-disabled-color: var(--p-textarea-disabled-color);
+}

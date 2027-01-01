@@ -4,14 +4,13 @@ import { MCField } from '../../entities/mc-field';
 import { ArrayFieldComponent } from '../array-field/array-field.component';
 
 import { FormArray, FormControl, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
-import { TextareaModule } from 'primeng/textarea';
 import { FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
 import { concatMap, from, tap } from 'rxjs';
 import { HiddenField } from '../hidden-field/hidden-field.component';
 
 @Component({
   selector: 'mc-gallery-field',
-  imports: [ReactiveFormsModule, TextareaModule, FileUploadModule],
+  imports: [ReactiveFormsModule, FileUploadModule],
   templateUrl: './gallery-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gallery-field.component.css'

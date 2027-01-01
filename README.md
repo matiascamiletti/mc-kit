@@ -144,6 +144,12 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this field: CSS for `p-inputgroup`, `.p-inputgroup`, `p-inputgroup-addon` or `.p-inputgroupaddon` no longer reaches it. Use `.mc-input-group` and `.mc-input-group-addon` instead, or the variables of the theme, for example `mc-ifta-currency-field { --p-inputgroup-addon-background: #f1f5f9; }`.
   - Only if your preset customizes the `inputgroup` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these blocks are not in that layer, so your CSS has to be stronger.
+- **Done:** the text areas of `@mckit/form` (`IftaTextareaField` and the alternative text of each image of `GalleryField`) are now plain HTML, without the `pTextarea` directive. They work and look the same, so no changes are needed when updating. The label and the button that uploads images are still the ones of PrimeNG.
+  - Only if your CSS changes the look of these fields: CSS for `.p-textarea` no longer reaches them. Use `.mc-textarea` instead, or the variables of the theme, for example `mc-ifta-textarea-field { --p-textarea-border-radius: 0; }`. These fields have the `.mc-input-text` class too, so your CSS for it also reaches them, except the variables `--p-inputtext-*`: here they are `--p-textarea-*`.
+  - Only if your preset customizes the `textarea` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `.mc-textarea { --p-textarea-background: var(--p-form-field-filled-background); }`.
+  - Only if you use the `cssLayer` option of PrimeNG: these fields are not in that layer, so your CSS has to be stronger.
+  - Only if you have your own HTML fields with just the `p-textarea` class: add the `pTextarea` directive to them. PrimeNG only adds those styles to pages that show one of its own text areas, and those of MC Kit no longer count.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
