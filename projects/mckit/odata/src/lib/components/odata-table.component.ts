@@ -51,7 +51,7 @@ export abstract class MCOdataTableComponent<T extends { id?: any }> implements O
   }
 
   pageChange(event: TablePageEvent) {
-    this.data.setPageByPrimeNg(event);
+    this.data.setPageByEvent(event);
     this.loadItems();
   }
 

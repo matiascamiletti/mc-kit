@@ -3,7 +3,7 @@ import { Component, contentChild, contentChildren, inject, input, OnDestroy, OnI
 import { MCApiRestHttpService, MCColumn, MCConfirmationService, MCConfirmDialogComponent, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
 import { MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
-import { MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
+import { MCPaginator, MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
 import { SortMeta } from 'primeng/api';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
@@ -12,7 +12,6 @@ import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-temp
 import { MCRightHeaderTemplateDirective } from '../../directives/right-header-template.directive';
 import { MCTopContentTemplateDirective } from '../../directives/top-content-template.directive';
 import { MCOdataPage } from '../odata-page/odata-page.component';
-import { PaginatorModule } from 'primeng/paginator';
 import { MCItemGridTemplateDirective } from '../../directives/item-grid-template.directive';
 
 
@@ -23,7 +22,7 @@ export enum MCOdataGridLayoutType {
 
 @Component({
   selector: 'mc-odata-grid-page',
-  imports: [CommonModule, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, MCToastComponent, MCConfirmDialogComponent, PaginatorModule],
+  imports: [CommonModule, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, MCToastComponent, MCConfirmDialogComponent, MCPaginator],
   templateUrl: './odata-grid-page.component.html',
   styleUrl: './odata-grid-page.component.css',
   changeDetection: ChangeDetectionStrategy.Eager,

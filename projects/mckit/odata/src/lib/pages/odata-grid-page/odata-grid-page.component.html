@@ -79,8 +79,8 @@
 
     @if (hasPagination()) {
     <div class="odata-grid-paginator mt-3 w-full flex justify-center">
-        <p-paginator (onPageChange)="onPageOnly($event)" [rows]="items().per_page ?? 50"
-            [totalRecords]="items().total ?? 0" [rowsPerPageOptions]="[5, 10, 20, 50]" />
+        <mc-paginator (onPageChange)="onPageOnly($event)" [rows]="items().per_page ?? 50"
+            [totalRecords]="items().total ?? 0" />
     </div>
     }
 
