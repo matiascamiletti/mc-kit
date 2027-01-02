@@ -1,5 +1,4 @@
-import { FilterMetadata } from "primeng/api";
-import { TableFilterEvent } from "primeng/table";
+import { MCTableFilterEvent, MCTableFilterMetadata } from "@mckit/table";
 
 export class MCFilterProcessor {
 
@@ -7,18 +6,18 @@ export class MCFilterProcessor {
   prepend?: string;
   postpend?: string;
 
-  addTableFilters(event: TableFilterEvent): void {
+  addTableFilters(event: MCTableFilterEvent): void {
     const odataFilter = this.convertTableFilterToOData(event);
     if (odataFilter) {
       this.addODataFilter(odataFilter);
     }
   }
 
-  setTableFilters(event: TableFilterEvent): void {
+  setTableFilters(event: MCTableFilterEvent): void {
     this.odata = this.convertTableFilterToOData(event);
   }
 
-  convertTableFilterToOData(event: TableFilterEvent): string {
+  convertTableFilterToOData(event: MCTableFilterEvent): string {
     let odataFilter = '';
     if (!event || !event.filters) {
       return odataFilter;
@@ -26,7 +25,7 @@ export class MCFilterProcessor {
     for (const field in event.filters) {
       const filterItem: any = event.filters[field];
       if (!filterItem) continue;
-      const filters: FilterMetadata[] = Array.isArray(filterItem) ? filterItem : [filterItem];
+      const filters: MCTableFilterMetadata[] = Array.isArray(filterItem) ? filterItem : [filterItem];
       const filtersOdata = this.convertFilterToOData(field, filters);
       if (filtersOdata) {
         if (odataFilter) {
@@ -39,7 +38,7 @@ export class MCFilterProcessor {
     return odataFilter;
   }
 
-  convertFilterToOData(fieldKey: string, filters: FilterMetadata[]): string {
+  convertFilterToOData(fieldKey: string, filters: MCTableFilterMetadata[]): string {
     let odataFilter = '';
     for (const filter of filters) {
       if (filter.value !== undefined && filter.value !== null && filter.value !== '') {
@@ -54,7 +53,7 @@ export class MCFilterProcessor {
     return odataFilter;
   }
 
-  mapFilterToOData(key: string, filter: FilterMetadata): string {
+  mapFilterToOData(key: string, filter: MCTableFilterMetadata): string {
     // 1. Explicit lambda expression: e.g. 'categories/any(c: contains(c/name, ...))', 'categories/any(c: c/name)', 'categories/any(name)'
     const explicitLambdaMatch = key.match(/^([a-zA-Z0-9_/.]+)\/(any|all)\((?:([a-zA-Z0-9_]+)\s*:\s*)?([^)]*)\)$/);
     if (explicitLambdaMatch) {
@@ -110,7 +109,7 @@ export class MCFilterProcessor {
     return this.mapCondition(key, filter);
   }
 
-  mapCondition(key: string, filter: FilterMetadata): string {
+  mapCondition(key: string, filter: MCTableFilterMetadata): string {
     let odataOperator;
     let odataFunction = false;
     let odataArray = false;
@@ -570,7 +569,7 @@ export class MCFilterProcessor {
     this.prepend = prepend;
   }
 
-  setPrependFilter(key: string, filter: FilterMetadata) {
+  setPrependFilter(key: string, filter: MCTableFilterMetadata) {
     this.prepend = this.mapFilterToOData(key, filter);
   }
 
@@ -618,7 +617,7 @@ export class MCFilterProcessor {
     this.postpend = postpend;
   }
 
-  setPostpendFilter(key: string, filter: FilterMetadata) {
+  setPostpendFilter(key: string, filter: MCTableFilterMetadata) {
     this.postpend = this.mapFilterToOData(key, filter);
   }
 

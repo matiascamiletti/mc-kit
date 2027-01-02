@@ -3,11 +3,9 @@ import { Component, contentChild, contentChildren, inject, input, OnDestroy, OnI
 import { MCApiRestHttpService, MCColumn, MCConfirmationService, MCConfirmDialogComponent, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
 import { MCBreadcrumbItem, MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
-import { MCTable, MCTablePageEvent, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
-import { SortMeta } from 'primeng/api';
+import { MCTable, MCTablePageEvent, MCTableRowSelectEvent, MCTableRowUnselectEvent, MCTableSortEvent, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
-import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'primeng/table';
 import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-template.directive';
 import { MCRightHeaderTemplateDirective } from '../../directives/right-header-template.directive';
 import { MCTopContentTemplateDirective } from '../../directives/top-content-template.directive';
@@ -72,8 +70,8 @@ export class MCOdataPage implements OnInit, OnDestroy {
   isShowMoreOptions = signal<boolean>(false);
 
   selectionMode = input<'single' | 'multiple' | undefined | null>();
-  onRowSelect = output<TableRowSelectEvent<any>>();
-  onRowUnselect = output<TableRowUnSelectEvent<any>>();
+  onRowSelect = output<MCTableRowSelectEvent<any>>();
+  onRowUnselect = output<MCTableRowUnselectEvent<any>>();
   onRowClick = output<any>();
 
   ngOnInit(): void {
@@ -84,7 +82,7 @@ export class MCOdataPage implements OnInit, OnDestroy {
     this.subscriptionList?.unsubscribe();
   }
 
-  onPage(event: TablePageEvent) {
+  onPage(event: MCTablePageEvent) {
     this.data.setPageByEvent(event);
     this.loadItems();
   }
@@ -104,7 +102,7 @@ export class MCOdataPage implements OnInit, OnDestroy {
     this.sortOrder.set(column.isSortDescDefault ? -1 : 1);
   }
 
-  onSort(event: SortMeta) {
+  onSort(event: MCTableSortEvent) {
     this.data.cleanPage();
 
     this.sortField.set(event.field);
@@ -198,11 +196,11 @@ export class MCOdataPage implements OnInit, OnDestroy {
     this.isShowMoreOptions.set(!this.isShowMoreOptions());
   }
 
-  onRowSelectChange(event: TableRowSelectEvent<any>) {
+  onRowSelectChange(event: MCTableRowSelectEvent<any>) {
     this.onRowSelect.emit(event);
   }
 
-  onRowUnselectChange(event: TableRowUnSelectEvent<any>) {
+  onRowUnselectChange(event: MCTableRowUnselectEvent<any>) {
     this.onRowUnselect.emit(event);
   }
 

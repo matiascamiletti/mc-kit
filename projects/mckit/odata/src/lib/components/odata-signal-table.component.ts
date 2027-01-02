@@ -1,12 +1,10 @@
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from "@angular/core";
 import { MCLoaderService } from "@mckit/loader";
 import { StorageMap } from "@ngx-pwa/local-storage";
-import { SortMeta } from "primeng/api";
 import { MCOdata } from "../entities/mc-odata";
 import { MCApiRestHttpService, MCColumn, MCConfirmationService, MCListResponse, MCToastService } from "@mckit/core";
 import { catchError, Observable, Subscription, tap } from "rxjs";
-import { TableFilterEvent, TablePageEvent } from "primeng/table";
-import { MCColumnsChangeEvent } from "@mckit/table";
+import { MCColumnsChangeEvent, MCTableFilterEvent, MCTablePageEvent, MCTableSortEvent } from "@mckit/table";
 
 @Component({
   selector: 'mc-odata-signal-table',
@@ -50,12 +48,12 @@ export abstract class MCOdataSignalTableComponent<T extends { id?: any }> implem
     this.loadItems();
   }
 
-  pageChange(event: TablePageEvent) {
+  pageChange(event: MCTablePageEvent) {
     this.data.setPageByEvent(event);
     this.loadItems();
   }
 
-  sort(event: SortMeta) {
+  sort(event: MCTableSortEvent) {
     if (event.order == -1) {
       this.data.orderBy = event.field + ' desc';
     } else {
@@ -64,7 +62,7 @@ export abstract class MCOdataSignalTableComponent<T extends { id?: any }> implem
     this.loadItems();
   }
 
-  filter(event: TableFilterEvent) {
+  filter(event: MCTableFilterEvent) {
     this.data.filters.setTableFilters(event);
     this.data.setPage(1, this.data.top || 50);
     this.loadItems();
