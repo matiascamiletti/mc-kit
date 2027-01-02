@@ -1,5 +1,5 @@
 import { Component, inject, OnDestroy, OnInit, signal, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
-import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { MCFormModal } from '../form-modal/form-modal.component';
 
 import { UntypedFormGroup } from '@angular/forms';
@@ -14,8 +14,8 @@ import { MCEventModalForm } from '../../entities/mc-event-modal-form';
 })
 export class MCFooterModalForm implements OnInit, OnDestroy {
 
-  dialogService = inject(DialogService);
-  dialogRef = inject(DynamicDialogRef<MCFormModal>);
+  dialogService = inject(MCDialogService);
+  dialogRef = inject(MCDialogRef<MCFormModal>);
 
   isLoading = signal<boolean>(false);
 
@@ -57,7 +57,7 @@ export class MCFooterModalForm implements OnInit, OnDestroy {
   }
 
   initConfig() {
-    let instance: DynamicDialog|undefined = this.dialogService.getInstance(this.dialogRef);
+    let instance = this.dialogService.getInstance(this.dialogRef);
     if(instance?.data == undefined){
       this.dialogRef.close();
       return;

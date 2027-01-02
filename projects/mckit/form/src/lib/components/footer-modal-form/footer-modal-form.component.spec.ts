@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { Subject } from 'rxjs';
 import { MCFooterModalForm } from './footer-modal-form.component';
 import { MCFormModal } from '../form-modal/form-modal.component';
@@ -10,7 +10,7 @@ import { MCEventModalForm } from '../../entities/mc-event-modal-form';
 describe('MCFooterModalForm', () => {
   let component: MCFooterModalForm;
   let fixture: ComponentFixture<MCFooterModalForm>;
-  let dialogServiceSpy: jasmine.SpyObj<DialogService>;
+  let dialogServiceSpy: jasmine.SpyObj<MCDialogService>;
   let dialogRefMock: { close: jasmine.Spy; onChildComponentLoaded: Subject<MCFormModal> };
   let eventSubject: Subject<MCEventModalForm>;
   let formGroupSignal: ReturnType<typeof signal<UntypedFormGroup | undefined>>;
@@ -21,10 +21,10 @@ describe('MCFooterModalForm', () => {
       new UntypedFormGroup({ name: new UntypedFormControl('Alice') })
     );
 
-    dialogServiceSpy = jasmine.createSpyObj('DialogService', ['getInstance']);
+    dialogServiceSpy = jasmine.createSpyObj('MCDialogService', ['getInstance']);
     dialogServiceSpy.getInstance.and.returnValue({
       data: { fields: [] }
-    } as unknown as DynamicDialog);
+    });
 
     dialogRefMock = {
       close: jasmine.createSpy('close'),
@@ -34,8 +34,8 @@ describe('MCFooterModalForm', () => {
     await TestBed.configureTestingModule({
       imports: [MCFooterModalForm],
       providers: [
-        { provide: DialogService, useValue: dialogServiceSpy },
-        { provide: DynamicDialogRef, useValue: dialogRefMock }
+        { provide: MCDialogService, useValue: dialogServiceSpy },
+        { provide: MCDialogRef, useValue: dialogRefMock }
       ]
     })
     .compileComponents();

@@ -1,5 +1,5 @@
 import { ComponentFixture, fakeAsync, flush, TestBed } from '@angular/core/testing';
-import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { config as rxjsConfig, of, throwError } from 'rxjs';
 import { MCHttpFormModal } from './http-form-modal.component';
 import { MCConfigHttpModalForm } from '../../entities/mc-config-http-modal-form';
@@ -9,8 +9,8 @@ import { MCEventModalForm } from '../../entities/mc-event-modal-form';
 describe('MCHttpFormModal', () => {
   let component: MCHttpFormModal;
   let fixture: ComponentFixture<MCHttpFormModal>;
-  let dialogServiceSpy: jasmine.SpyObj<DialogService>;
-  let dialogRefSpy: jasmine.SpyObj<DynamicDialogRef>;
+  let dialogServiceSpy: jasmine.SpyObj<MCDialogService>;
+  let dialogRefSpy: jasmine.SpyObj<MCDialogRef>;
   let mockConfig: MCConfigHttpModalForm;
   let httpSpy: jasmine.Spy;
 
@@ -22,17 +22,17 @@ describe('MCHttpFormModal', () => {
       http: httpSpy
     };
 
-    dialogServiceSpy = jasmine.createSpyObj('DialogService', ['getInstance']);
-    dialogRefSpy = jasmine.createSpyObj('DynamicDialogRef', ['close']);
+    dialogServiceSpy = jasmine.createSpyObj('MCDialogService', ['getInstance']);
+    dialogRefSpy = jasmine.createSpyObj('MCDialogRef', ['close']);
     dialogServiceSpy.getInstance.and.returnValue({
       data: mockConfig
-    } as unknown as DynamicDialog);
+    });
 
     await TestBed.configureTestingModule({
       imports: [MCHttpFormModal],
       providers: [
-        { provide: DialogService, useValue: dialogServiceSpy },
-        { provide: DynamicDialogRef, useValue: dialogRefSpy }
+        { provide: MCDialogService, useValue: dialogServiceSpy },
+        { provide: MCDialogRef, useValue: dialogRefSpy }
       ]
     })
     .compileComponents();

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { of, Subject } from 'rxjs';
 import { MCHttpFormModalService } from './http-form-modal.service';
 import { MCHttpFormModal } from '../components/http-form-modal/http-form-modal.component';
@@ -8,20 +8,20 @@ import { MCFooterModalForm } from '../components/footer-modal-form/footer-modal-
 
 describe('MCHttpFormModalService', () => {
   let service: MCHttpFormModalService;
-  let dialogServiceSpy: jasmine.SpyObj<DialogService>;
+  let dialogServiceSpy: jasmine.SpyObj<MCDialogService>;
   let childLoaded$: Subject<MCHttpFormModal>;
 
   beforeEach(() => {
     childLoaded$ = new Subject<MCHttpFormModal>();
-    dialogServiceSpy = jasmine.createSpyObj('DialogService', ['open']);
+    dialogServiceSpy = jasmine.createSpyObj('MCDialogService', ['open']);
     dialogServiceSpy.open.and.returnValue({
       onChildComponentLoaded: childLoaded$.asObservable()
-    } as unknown as DynamicDialogRef);
+    } as unknown as MCDialogRef);
 
     TestBed.configureTestingModule({
       providers: [
         MCHttpFormModalService,
-        { provide: DialogService, useValue: dialogServiceSpy }
+        { provide: MCDialogService, useValue: dialogServiceSpy }
       ]
     });
     service = TestBed.inject(MCHttpFormModalService);

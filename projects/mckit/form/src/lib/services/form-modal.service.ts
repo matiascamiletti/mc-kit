@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { DialogService, DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { MCConfigForm } from '../entities/mc-config-form';
 import { MCFormModal } from '../components/form-modal/form-modal.component';
 import { MCFooterModalForm } from '../components/footer-modal-form/footer-modal-form.component';
@@ -14,22 +14,21 @@ import { MCFooterWithDeleteModalForm } from '../components/footer-with-delete-mo
 })
 export class MCFormModalService {
 
-  dialogService = inject(DialogService);
+  dialogService = inject(MCDialogService);
 
   open(config: MCConfigModalForm, withDelete?: boolean): Observable<MCFormModal> {
-    let dialog: DynamicDialogRef<MCFormModal> = this.dialogService.open(MCFormModal, {
+    let dialog: MCDialogRef<MCFormModal> = this.dialogService.open(MCFormModal, {
       header: config.title,
       style: config.style,
       styleClass: config.styleClass,
       closable: true,
       dismissableMask: true,
-      duplicate: true,
       position: config.position,
       templates: {
         footer: withDelete ? MCFooterWithDeleteModalForm : MCFooterModalForm
       },
       data: config
-    })!;
+    });
 
     return dialog.onChildComponentLoaded;
   }

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { Subject } from 'rxjs';
 import { MCFormModalService } from './form-modal.service';
 import { MCConfigModalForm } from '../entities/mc-config-modal-form';
@@ -9,20 +9,20 @@ import { MCFooterWithDeleteModalForm } from '../components/footer-with-delete-mo
 
 describe('MCFormModalService', () => {
   let service: MCFormModalService;
-  let dialogServiceSpy: jasmine.SpyObj<DialogService>;
+  let dialogServiceSpy: jasmine.SpyObj<MCDialogService>;
   let childLoaded$: Subject<MCFormModal>;
 
   beforeEach(() => {
     childLoaded$ = new Subject<MCFormModal>();
-    dialogServiceSpy = jasmine.createSpyObj('DialogService', ['open']);
+    dialogServiceSpy = jasmine.createSpyObj('MCDialogService', ['open']);
     dialogServiceSpy.open.and.returnValue({
       onChildComponentLoaded: childLoaded$.asObservable()
-    } as unknown as DynamicDialogRef);
+    } as unknown as MCDialogRef);
 
     TestBed.configureTestingModule({
       providers: [
         MCFormModalService,
-        { provide: DialogService, useValue: dialogServiceSpy }
+        { provide: MCDialogService, useValue: dialogServiceSpy }
       ]
     });
     service = TestBed.inject(MCFormModalService);

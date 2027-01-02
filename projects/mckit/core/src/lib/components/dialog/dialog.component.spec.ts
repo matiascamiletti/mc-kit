@@ -8,14 +8,16 @@ import { MCDialogComponent } from './dialog.component';
   template: `
     <button type="button" class="opener" (click)="visible.set(true)">Open</button>
     <mc-dialog [(visible)]="visible" [header]="header()" ariaLabel="Options" width="300px" [position]="position()"
-      [closable]="closable()" [dismissableMask]="dismissable()">
+      [closable]="closable()" [dismissableMask]="dismissable()"
+      [footer]="hasFooter() ? footer : undefined" panelClass="mine" [panelStyle]="{ 'max-height': '50%' }">
       @if (hasFields()) {
         <input class="first">
         <button type="button" class="last" (click)="inner.set(true)">Last</button>
       }
       <p>Text</p>
       <mc-dialog [(visible)]="inner" ariaLabel="Inner">Inside</mc-dialog>
-    </mc-dialog>`,
+    </mc-dialog>
+    <ng-template #footer><button type="button" class="save">Save</button></ng-template>`,
   // It is measured without waiting for it to open.
   styles: '::ng-deep .mc-dialog, ::ng-deep .mc-dialog-mask { animation: none !important; }',
 })
@@ -27,6 +29,7 @@ class TestDialogHostComponent {
   readonly closable = signal(true);
   readonly dismissable = signal(false);
   readonly hasFields = signal(true);
+  readonly hasFooter = signal(false);
 }
 
 describe('MCDialogComponent', () => {
@@ -135,6 +138,47 @@ describe('MCDialogComponent', () => {
     fixture.detectChanges();
     open();
     expect(document.activeElement).toBe(panel());
+  });
+
+  it('should have a footer below the content, which gets the focus when there is nothing in the content', () => {
+    host.hasFields.set(false);
+    host.hasFooter.set(true);
+    fixture.detectChanges();
+    open();
+    expect(find('.mc-dialog-content + .mc-dialog-footer > .save')).not.toBeNull();
+    expect(document.activeElement).toBe(find('.save'));
+  });
+
+  it('should have the classes and the styles that it is given', () => {
+    open();
+    expect(panel().matches('.mc-dialog.mine')).toBeTrue();
+    expect([panel().style.maxHeight, panel().style.width]).toEqual(['50%', '300px']);
+  });
+
+  it('should go above a dialog of another library', () => {
+    const other = document.createElement('div');
+    other.innerHTML = '<div role="dialog" style="position: fixed; z-index: 1102"><p>Other</p></div>';
+    document.body.append(other);
+    open();
+    expect(Number(panel().parentElement!.style.zIndex)).toBeGreaterThanOrEqual(1102);
+    other.remove();
+  });
+
+  it('should wait for its animation to give the focus to its content, unless the user moves it before', async () => {
+    const style = document.createElement('style');
+    style.textContent = '@keyframes test-grow { from { scale: 0.5; } } .mc-dialog.mc-dialog.mine { animation: test-grow 50ms !important; }';
+    document.head.append(style);
+    const finish = () => Promise.all(panel().getAnimations().map(({ finished }) => finished)).then(() => new Promise(resolve => setTimeout(resolve)));
+    open();
+    expect(document.activeElement).toBe(panel());
+    await finish();
+    expect(document.activeElement).toBe(find('.first'));
+    press('Escape');
+    open();
+    find('.last').focus();
+    await finish();
+    expect(document.activeElement).toBe(find('.last'));
+    style.remove();
   });
 
   it('should keep the focus inside', () => {
