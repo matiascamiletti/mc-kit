@@ -9,6 +9,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [2. Add Styles](#2-add-styles)
 - [Components](#components)
   - [Card](#card)
+  - [Date picker](#date-picker)
   - [Dialog](#dialog)
   - [Input Number](#input-number)
   - [Loaded Object](#loaded-object)
@@ -155,6 +156,36 @@ imports: [MCCardComponent],
 
 - `header`: título.
 - `subheader`: subtítulo, debajo del título.
+
+### Date picker
+
+Campo de fecha para formularios de Angular. La fecha se escribe o se elige en un calendario, que se abre con el foco y va en el `body`.
+
+#### - Import component
+
+```ts
+imports: [MCDatePickerComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="birthday">Birthday</label>
+<mc-date-picker inputId="birthday" formControlName="birthday" dateFormat="dd/mm/yy" />
+```
+
+El valor del formulario es un texto con ese formato, como `05/03/2026`, o `null` si está vacío o si lo escrito no es una fecha. También acepta un `Date` como valor inicial. Un texto con otro formato se muestra como está y no se cambia hasta que el usuario elige o escribe.
+
+- `dateFormat`: formato, con los códigos de PrimeNG. Por defecto, `mm/dd/yy`.
+  - `d`, `dd`: día, sin y con cero adelante. `o`, `oo`: día del año. `D`, `DD`: nombre del día, corto y largo.
+  - `m`, `mm`: mes. `M`, `MM`: nombre del mes, corto y largo.
+  - `y`: año con 2 dígitos. `yy`: año con 4 dígitos.
+  - `@`: milisegundos desde 1970. `'texto'`: un texto tal cual. `''`: una comilla.
+- `locale`: idioma de los meses y los días, también en el texto. Por defecto, `en-US`.
+- `firstDayOfWeek`: primer día de la semana, de 0 (domingo, por defecto) a 6.
+- `placeholder`, `inputId`, `ariaLabel` y `disabled`: como en el [select](#select).
+
+Con el teclado: la flecha abajo va del campo al calendario. Ahí las flechas recorren los días, Re Pág y Av Pág cambian de mes, Inicio y Fin van al primer y al último día, Enter elige y Escape cierra.
 
 ### Dialog
 

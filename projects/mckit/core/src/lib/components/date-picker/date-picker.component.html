@@ -1,0 +1,85 @@
+<input #field type="text" class="mc-input-text mc-date-picker-input" role="combobox" aria-autocomplete="none" aria-haspopup="dialog"
+  autocomplete="off" [attr.id]="inputId()" [attr.aria-label]="ariaLabel()" [attr.placeholder]="placeholder()"
+  [attr.aria-expanded]="isOpen()" [attr.aria-controls]="isOpen() ? panelId : null" [attr.aria-invalid]="isInvalid || null"
+  [disabled]="isDisabled()" [value]="text()" (input)="onInput(field.value)" (focus)="open()" (click)="open()"
+  (keydown)="onFieldKeydown($event)" (blur)="onBlur()" />
+
+<!-- With the keyboard, and for screen readers, the field opens the calendar. -->
+<svg class="mc-date-picker-icon" [class.mc-date-picker-icon-disabled]="isDisabled()" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+  stroke-width="1.135" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" (mousedown)="$event.preventDefault()" (click)="toggle()">
+  <rect x="1.7" y="2.08" width="10.6" height="11.35" rx="1.5" />
+  <path d="M4.73.57v3.02M9.27.57v3.02M1.7 6.24h10.6" />
+</svg>
+
+@if (isOpen()) {
+  <div #panel class="mc-date-picker-panel" role="dialog" aria-label="Choose date" animate.leave="mc-date-picker-panel-leave" [id]="panelId"
+    (keydown)="onPanelKeydown($event)" (mousedown)="onPanelMousedown($event)">
+    <div class="mc-date-picker-header">
+      <button #previous type="button" class="mc-date-picker-previous mc-button mc-button-icon-only mc-button-round mc-button-text-secondary"
+        [attr.aria-label]="'Previous ' + page()" (click)="movePage(-1, previous)">
+        <svg class="mc-date-picker-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.135" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true"><path d="M8.55 3.3 5.1 7l3.45 3.7" /></svg>
+      </button>
+      <div class="mc-date-picker-title" aria-live="polite">
+        @if (view() === 'days') {
+          <button type="button" class="mc-date-picker-select-month" [attr.aria-label]="monthName() + ', choose month'"
+            (click)="show('months')">{{ monthName() }}</button>
+        }
+        @if (view() === 'years') {
+          <span>{{ decade() }} - {{ decade() + 9 }}</span>
+        } @else {
+          <button type="button" class="mc-date-picker-select-year" [attr.aria-label]="year() + ', choose year'"
+            (click)="show('years')">{{ year() }}</button>
+        }
+      </div>
+      <button #next type="button" class="mc-date-picker-next mc-button mc-button-icon-only mc-button-round mc-button-text-secondary"
+        [attr.aria-label]="'Next ' + page()" (click)="movePage(1, next)">
+        <svg class="mc-date-picker-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.135" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true"><path d="M5.45 3.3 8.9 7l-3.45 3.7" /></svg>
+      </button>
+    </div>
+
+    @switch (view()) {
+      @case ('days') {
+        <table class="mc-date-picker-days" role="grid" [attr.aria-label]="monthName() + ' ' + year()">
+          <thead>
+            <tr>
+              @for (weekday of weekdays(); track $index) {
+                <th class="mc-date-picker-weekday" scope="col" [attr.aria-label]="weekday.name"><span>{{ weekday.label }}</span></th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (week of weeks(); track $index) {
+              <tr>
+                @for (day of week; track $index) {
+                  <td class="mc-date-picker-day-cell" role="gridcell" [attr.aria-selected]="day.isSelected">
+                    <button type="button" class="mc-date-picker-cell mc-date-picker-day" [class.mc-date-picker-today]="day.isToday"
+                      [class.mc-date-picker-selected]="day.isSelected" [attr.aria-label]="day.name" [attr.aria-current]="day.isToday ? 'date' : null"
+                      [attr.tabindex]="day.isActive ? 0 : -1" [disabled]="day.isOtherMonth" (click)="chooseDay(day.date)">{{ day.label }}</button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+      @case ('months') {
+        <div class="mc-date-picker-months" role="group" aria-label="Choose month">
+          @for (month of months(); track $index) {
+            <button type="button" class="mc-date-picker-cell mc-date-picker-month" [class.mc-date-picker-selected]="month.isSelected"
+              [attr.aria-pressed]="month.isSelected" [attr.tabindex]="month.isActive ? 0 : -1" (click)="show('days', month.date)">{{ month.label }}</button>
+          }
+        </div>
+      }
+      @case ('years') {
+        <div class="mc-date-picker-years" role="group" aria-label="Choose year">
+          @for (year of years(); track $index) {
+            <button type="button" class="mc-date-picker-cell mc-date-picker-year" [class.mc-date-picker-selected]="year.isSelected"
+              [attr.aria-pressed]="year.isSelected" [attr.tabindex]="year.isActive ? 0 : -1" (click)="show('months', year.date)">{{ year.label }}</button>
+          }
+        </div>
+      }
+    }
+  </div>
+}
