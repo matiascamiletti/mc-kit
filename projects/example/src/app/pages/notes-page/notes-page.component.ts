@@ -5,6 +5,7 @@ import {
   MCConfirmationService, MCConfirmDialogComponent, MCDialogComponent, MCSelectComponent, MCToastComponent, MCToastService, MCTooltipDirective,
 } from '@mckit/core';
 import { MCCardRoundedComponent, MCPageTitleComponent } from '../../../../../mckit/layout-axis/src/public-api';
+import { normalize } from '../../utils/normalize';
 import { CATEGORIES, Note, NoteCategory, NOTES } from './mock-data';
 
 const TITLE_MAX_LENGTH = 80;
@@ -105,9 +106,4 @@ export class NotesPageComponent {
   private update(id: number, changes: Partial<Note>): void {
     this.notes.update((notes) => notes.map((note) => note.id === id ? { ...note, ...changes } : note));
   }
-}
-
-/** Without accents or capital letters, so "reunion" finds "Reunión". */
-function normalize(text: string): string {
-  return text.trim().normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }

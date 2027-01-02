@@ -1,19 +1,6 @@
+@use "../../styles/axis-button";
 @import "../../../../../mckit/core/src/lib/styles/button.css";
 @import "../../../../../mckit/core/src/lib/styles/icon-field.css";
 @import "../../../../../mckit/core/src/lib/styles/textarea.css";
 @import "../../../../../mckit/core/src/lib/styles/ifta-label.css";
 @source inline("mc-button mc-button-primary mc-button-secondary mc-button-text-secondary mc-button-text-danger mc-button-icon mc-button-icon-only mc-button-round");
-
-/* The main buttons, with the blue of the cards of the Axis layout. */
-.notes-axis-button {
-  --p-button-primary-background: light-dark(#4a72a4, #2563eb);
-  --p-button-primary-border-color: light-dark(#4a72a4, #2563eb);
-  --p-button-primary-color: #fff;
-  --p-button-primary-hover-background: light-dark(#335684, #1d4ed8);
-  --p-button-primary-hover-border-color: light-dark(#335684, #1d4ed8);
-  --p-button-primary-hover-color: #fff;
-  --p-button-primary-active-background: light-dark(#274469, #1e40af);
-  --p-button-primary-active-border-color: light-dark(#274469, #1e40af);
-  --p-button-primary-active-color: #fff;
-  --p-button-primary-focus-ring-color: light-dark(#4a72a4, #60a5fa);
-}
