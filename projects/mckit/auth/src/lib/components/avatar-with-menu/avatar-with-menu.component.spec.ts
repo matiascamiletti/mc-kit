@@ -1,9 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MenuItem } from 'primeng/api';
 import { of } from 'rxjs';
 import { AvatarWithMenuComponent, MCAvatarWithMenu } from './avatar-with-menu.component';
 import { MCAuthenticationService } from '../../services/authentication.service';
 import { MCUser } from '../../entities/mc-user';
+
+/** The items of PrimeNG, which applications may still have: they have to be valid without changing them. */
+interface MenuItem {
+  label?: string;
+  icon?: string;
+  command?(event: { originalEvent?: Event; item?: MenuItem; index?: number }): void;
+  separator?: boolean;
+  [key: string]: any;
+}
 
 describe('AvatarWithMenuComponent', () => {
   let component: AvatarWithMenuComponent;

@@ -1,6 +1,6 @@
 # @mckit/layout-axis
 
-Axis layout for MC Kit: a dark navigation sidebar, a white topbar with **left / center / right** slots and a light content area. Built for Angular 21, PrimeNG 21 and Tailwind CSS v4.
+Axis layout for MC Kit: a dark navigation sidebar, a white topbar with **left / center / right** slots and a light content area. Built for Angular 22 and Tailwind CSS v4.
 
 It follows the same structure as `MCFuseLayoutComponent`, so everything you already register through `MCSidebarService`, `MCTopbarService` and `MCFooterService` (menus, logos, tenant switcher, avatar, dark mode button...) keeps working without changes.
 
@@ -85,7 +85,7 @@ export class AppComponent implements OnInit {
 - The sidebar state lives in `MCSidebarService.isOpen`, so `MCIconToggleSidebarButton` (or any custom button) toggles it.
 - Below `768px` the sidebar becomes an overlay drawer with a backdrop and a close button, and starts closed.
 - A progress spinner overlays the content while a route is being resolved (`NavigationStart` → `NavigationEnd | NavigationCancel | NavigationError`).
-- Dark mode follows the `.dark` class on an ancestor (PrimeNG `darkModeSelector: '.dark'`). The sidebar is always dark.
+- Dark mode follows the `.dark` class on an ancestor (the one of the theme of `@mckit/core`). The sidebar is always dark.
 
 ## Theming
 

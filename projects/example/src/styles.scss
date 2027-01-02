@@ -1,7 +1,8 @@
 @use "tailwindcss";
 @use "primeicons/primeicons.css";
 
-@plugin "tailwindcss-primeui";
+@use "../../mckit/core/theme.css";
+@use "../../mckit/core/tailwind.css";
 
 @source "../../node_modules/@mckit/auth";
 @source "../../mckit/auth/src/lib";

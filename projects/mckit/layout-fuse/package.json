@@ -1,13 +1,12 @@
 {
   "name": "@mckit/layout-fuse",
-  "version": "22.0.1",
+  "version": "22.1.0",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@mckit/core": "^22.0.0",
-    "@mckit/layout-core": "^22.0.0",
-    "@mckit/loader": "^22.0.1",
-    "primeng": "^22.0.0"
+    "@mckit/core": "^22.1.0",
+    "@mckit/layout-core": "^22.1.0",
+    "@mckit/loader": "^22.1.0"
   },
   "dependencies": {
     "tslib": "^2.6.2"

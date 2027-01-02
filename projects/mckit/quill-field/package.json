@@ -1,10 +1,10 @@
 {
   "name": "@mckit/quill-field",
-  "version": "22.0.1",
+  "version": "22.1.0",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@mckit/form": "^22.0.0",
+    "@mckit/form": "^22.1.0",
     "quill": "^2.0.3"
   },
   "dependencies": {

@@ -1,11 +1,11 @@
 {
   "name": "@mckit/table",
-  "version": "22.0.1",
+  "version": "22.1.0",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@mckit/core": "^22.0.0",
-    "@mckit/layout-core": "^22.0.1",
+    "@mckit/core": "^22.1.0",
+    "@mckit/layout-core": "^22.1.0",
     "@ngx-pwa/local-storage": "^22.0.0"
   },
   "dependencies": {
