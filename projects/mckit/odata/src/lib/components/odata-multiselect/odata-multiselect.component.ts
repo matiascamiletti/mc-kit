@@ -1,14 +1,13 @@
 
 import { ChangeDetectorRef, Component, inject, input, OnInit, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MCApiRestHttpService } from '@mckit/core';
-import { MultiSelectChangeEvent, MultiSelectModule } from 'primeng/multiselect';
+import { MCApiRestHttpService, MCMultiSelectChangeEvent, MCMultiSelectComponent } from '@mckit/core';
 import { debounceTime, of, Subscription, switchMap, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
 
 @Component({
     selector: 'mc-odata-multiselect',
-    imports: [FormsModule, MultiSelectModule],
+    imports: [FormsModule, MCMultiSelectComponent],
     templateUrl: './odata-multiselect.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './odata-multiselect.component.css'
@@ -20,7 +19,7 @@ export class OdataMultiselectComponent implements OnInit {
   optionValue = input<string>('id');
   optionLabel = input<string>('name');
 
-  onChange = output<MultiSelectChangeEvent>();
+  onChange = output<MCMultiSelectChangeEvent>();
 
   changeDecetor = inject(ChangeDetectorRef);
 
@@ -41,7 +40,7 @@ export class OdataMultiselectComponent implements OnInit {
     this.search('');
   }
 
-  onChangeInternal(event: MultiSelectChangeEvent) {
+  onChangeInternal(event: MCMultiSelectChangeEvent) {
     this.onChange.emit(event);
   }
 

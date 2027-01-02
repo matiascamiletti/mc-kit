@@ -6,7 +6,7 @@ import { MCOdata } from "../entities/mc-odata";
 import { MCApiRestHttpService, MCColumn, MCListResponse, MCToastService } from "@mckit/core";
 import { catchError, Observable, Subscription, tap } from "rxjs";
 import { TableFilterEvent, TablePageEvent } from "primeng/table";
-import { MultiSelectChangeEvent } from "primeng/multiselect";
+import { MCColumnsChangeEvent } from "@mckit/table";
 
 @Component({
   selector: 'mc-odata-signal-table',
@@ -138,7 +138,7 @@ export abstract class MCOdataSignalTableComponent<T extends { id?: any }> implem
     return this.selectedColumns.some((column: any) => column.field === field);
   }
 
-  columnsChange(event: MultiSelectChangeEvent) {
+  columnsChange(event: MCColumnsChangeEvent) {
     this.saveSelectedColumns(this.tableKey);
   }
 

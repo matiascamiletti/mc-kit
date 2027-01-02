@@ -53,8 +53,27 @@ describe('OdataMultiselectComponent', () => {
     expect(component.selectedItemsObjs).toEqual([{ id: 2, name: 'Team B' }]);
 
     const changeSpy = spyOn(component.onChange, 'emit');
-    const event = { originalEvent: new Event('change'), value: [2] };
+    const event = { value: [2] };
     component.onChangeInternal(event);
     expect(changeSpy).toHaveBeenCalledWith(event);
+  });
+
+  it('should search in the server and tell what is chosen', () => {
+    const list = jasmine.createSpy('list').and.returnValue(of({ data: [{ id: 1, name: 'Team A' }, { id: 2, name: 'Team B' }] }));
+    component.setHttpService({ list } as any);
+    component.search('');
+    const changeSpy = spyOn(component.onChange, 'emit');
+    const field: HTMLElement = fixture.nativeElement.querySelector('button[role="combobox"]');
+    field.click();
+    fixture.detectChanges();
+    document.querySelectorAll<HTMLElement>('.mc-select-panel [role="option"]')[1].click();
+    fixture.detectChanges();
+    expect(changeSpy).toHaveBeenCalledOnceWith({ value: [2], itemValue: { id: 2, name: 'Team B' } });
+    expect([field.textContent?.trim(), component.selectedItemsObjs]).toEqual(['Team B', [{ id: 2, name: 'Team B' }]]);
+
+    const search = document.querySelector<HTMLInputElement>('.mc-select-panel input[type="text"]')!;
+    search.value = 'Team A';
+    search.dispatchEvent(new Event('input'));
+    expect(list.calls.mostRecent().args[0]).toContain('Team A');
   });
 });
