@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page.component';
 import { TestPageComponent } from './pages/test-page/test-page.component';
 import { AuthBasicComponent } from './pages/auth-basic/auth-basic.component';
 import { AuthHalfComponent } from './pages/auth-half/auth-half.component';
@@ -20,7 +21,12 @@ export const routes: Routes = [
     path: '',
     component: MCAxisLayoutComponent,
     children: [
-      { path: '', redirectTo: 'test', pathMatch: 'full' },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        component: DashboardPageComponent,
+        title: 'Dashboard',
+      },
       {
         path: 'test',
         component: TestPageComponent,

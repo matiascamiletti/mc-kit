@@ -1,0 +1,126 @@
+<mc-page-title [pretitle]="'MC Kit'" [title]="'Dashboard'" [subtitle]="'Resumen de diciembre de ' + year + ', con datos de ejemplo.'"></mc-page-title>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mt-6">
+  @for (stat of stats; track stat.label) {
+    <mc-card-rounded class="dashboard-stat" [title]="stat.label" [customClass]="'h-full'">
+      <i card-header-right class="text-slate-400 dark:text-zinc-500" [class]="stat.icon" aria-hidden="true"></i>
+
+      <p class="text-3xl font-bold text-slate-900 dark:text-white">{{ stat.value }}</p>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        <span class="font-semibold" [class]="stat.isUp ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'">
+          <i class="pi text-xs!" [class]="stat.isUp ? 'pi-arrow-up' : 'pi-arrow-down'" aria-hidden="true"></i>
+          {{ stat.change }}
+        </span>
+        vs. noviembre
+      </p>
+    </mc-card-rounded>
+  }
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6 mt-4 md:mt-6">
+  <mc-card-rounded class="dashboard-sales min-w-0 xl:col-span-2" [title]="'Ventas por mes'" [customClass]="'h-full'">
+    <button card-header-right type="button" (click)="isSalesTable.set(!isSalesTable())"
+      class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#4A72A4] hover:text-[#335684] dark:text-blue-400 dark:hover:text-blue-300 transition-colors cursor-pointer">
+      <i class="pi" [class]="isSalesTable() ? 'pi-chart-line' : 'pi-table'" aria-hidden="true"></i>
+      {{ isSalesTable() ? 'Ver gráfico' : 'Ver tabla' }}
+    </button>
+
+    <p class="mb-8 text-sm text-slate-600 dark:text-slate-400">
+      <span class="text-2xl font-bold text-slate-900 dark:text-white">{{ formatMoney(totalSales) }}</span>
+      en {{ year }}
+    </p>
+
+    @if (isSalesTable()) {
+      <table class="w-full text-sm text-slate-600 dark:text-slate-400">
+        <caption class="sr-only">Ventas por mes de {{ year }}</caption>
+        <thead>
+          <tr class="border-b border-slate-200 dark:border-zinc-800">
+            <th scope="col" class="py-1.5 text-left font-semibold">Mes</th>
+            <th scope="col" class="py-1.5 text-right font-semibold">Ventas</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (month of months; track month.month) {
+            <tr class="border-b border-slate-100 dark:border-zinc-800 last:border-0">
+              <th scope="row" class="py-1.5 text-left font-normal">{{ month.month }}</th>
+              <td class="py-1.5 text-right tabular-nums text-slate-900 dark:text-white">{{ formatMoney(month.sales) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <app-line-chart [points]="salesPoints" [ariaLabel]="'Ventas por mes de ' + year" [format]="formatMoney" [axisFormat]="formatThousands" />
+    }
+  </mc-card-rounded>
+
+  <mc-card-rounded class="dashboard-goals min-w-0" [title]="'Objetivos ' + year" [customClass]="'h-full'">
+    <ul class="flex flex-col gap-8">
+      @for (goal of goals; track goal.label) {
+        @let progress = goal.value / goal.target;
+        <li>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-semibold text-slate-900 dark:text-white">{{ goal.label }}</span>
+            <span class="font-bold text-slate-900 dark:text-white">{{ progress | percent }}</span>
+          </div>
+          <div class="h-2 my-2 rounded-full overflow-hidden bg-[#4A72A4]/20 dark:bg-blue-500/20" role="meter" aria-valuemin="0" aria-valuemax="100"
+            [attr.aria-label]="goal.label" [attr.aria-valuenow]="progress * 100 | number:'1.0-0'">
+            <div class="h-full rounded-full bg-[#4A72A4] dark:bg-blue-500" [style.width.%]="progress * 100"></div>
+          </div>
+          <span class="text-sm text-slate-600 dark:text-slate-400">
+            @if (goal.isCurrency) {
+              {{ formatMoney(goal.value) }} de {{ formatMoney(goal.target) }}
+            } @else {
+              {{ goal.value | number }} de {{ goal.target | number }}
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  </mc-card-rounded>
+
+  <mc-card-rounded class="dashboard-stages min-w-0" [title]="'Oportunidades por etapa'" [customClass]="'h-full'">
+    <ul class="flex flex-col gap-5">
+      @for (stage of stages; track stage.label) {
+        <li class="flex items-center gap-3 text-sm">
+          <span class="w-24 shrink-0 text-slate-600 dark:text-slate-400">{{ stage.label }}</span>
+          <div class="flex flex-1 items-center gap-2 min-w-0">
+            <!-- The longest bar leaves room for its number. -->
+            <div class="h-5 rounded-r bg-[#4A72A4] dark:bg-blue-500" [style.width]="'calc((100% - 2.5rem) * ' + stage.count / maxStage + ')'"></div>
+            <span class="font-semibold text-slate-900 dark:text-white">{{ stage.count }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  </mc-card-rounded>
+
+  <mc-card-rounded class="dashboard-activity min-w-0 xl:col-span-2" [title]="'Actividad reciente'" [customClass]="'h-full'">
+    <ul class="flex flex-col divide-y divide-slate-100 dark:divide-zinc-800">
+      @for (activity of activities; track activity.person) {
+        <li class="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
+          <mc-avatar class="shrink-0" [image]="activity.image" shape="circle" />
+          <p class="flex-1 min-w-0 text-sm text-slate-600 dark:text-slate-400">
+            <span class="font-semibold text-slate-900 dark:text-white">{{ activity.person }}</span>
+            {{ activity.action }}
+          </p>
+          <span class="shrink-0 text-xs text-slate-500 dark:text-zinc-400">{{ activity.time }}</span>
+        </li>
+      }
+    </ul>
+  </mc-card-rounded>
+
+  <mc-card-rounded class="dashboard-opportunities min-w-0 xl:col-span-3" [title]="'Últimas oportunidades'">
+    <mc-table [columns]="columns" [response]="opportunities" [paginator]="false">
+      <ng-template mcTdTemplate="amount" let-row>
+        <span class="tabular-nums">{{ row.amount | currency:'USD':'symbol':'1.0-0' }}</span>
+      </ng-template>
+
+      <ng-template mcTdTemplate="status" let-row>
+        @let status = statusOf(row);
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap" [class]="status.class">
+          <i class="text-[0.625rem]!" [class]="status.icon" aria-hidden="true"></i>
+          {{ status.label }}
+        </span>
+      </ng-template>
+    </mc-table>
+  </mc-card-rounded>
+</div>
