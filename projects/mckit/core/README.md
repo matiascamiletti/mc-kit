@@ -9,6 +9,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [2. Add Styles](#2-add-styles)
 - [Components](#components)
   - [Card](#card)
+  - [Color picker](#color-picker)
   - [Date picker](#date-picker)
   - [Dialog](#dialog)
   - [Input Number](#input-number)
@@ -156,6 +157,29 @@ imports: [MCCardComponent],
 
 - `header`: título.
 - `subheader`: subtítulo, debajo del título.
+
+### Color picker
+
+Campo para elegir un color en un panel. Sirve con Reactive Forms y con `ngModel`.
+
+#### - Import component
+
+```ts
+imports: [MCColorPickerComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="theme">Theme color</label>
+<mc-color-picker inputId="theme" formControlName="theme" />
+```
+
+El valor del formulario es un texto `#rrggbb`, en minúsculas. También lee `rrggbb` y `#rgb`, que no se cambian hasta que el usuario elige un color. Sin valor, el campo muestra el rojo y el formulario queda vacío.
+
+- `inputId`, `ariaLabel` y `disabled`: como en el [select](#select).
+
+Con el teclado: Enter, Espacio o la flecha abajo abren el panel. Ahí Tab pasa de un control al otro, las flechas cambian el color de a 1 (de a 10 con Shift, o con Re Pág y Av Pág), y Enter o Escape cierran.
 
 ### Date picker
 
