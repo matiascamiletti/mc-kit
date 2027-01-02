@@ -1,10 +1,10 @@
 {
   "name": "@mckit/file",
-  "version": "22.0.0",
+  "version": "22.1.0",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@mckit/core": "^22.0.0"
+    "@mckit/core": "^22.1.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
