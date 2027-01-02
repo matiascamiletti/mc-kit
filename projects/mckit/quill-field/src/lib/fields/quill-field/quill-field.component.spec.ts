@@ -22,6 +22,12 @@ describe('QuillFieldComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should give the control, the key and the height to the editor', () => {
+    const editor = fixture.nativeElement.querySelector('mc-quill-editor') as HTMLElement;
+    expect(editor.id).toBe('description');
+    expect(editor.querySelector<HTMLElement>('.mc-quill-editor-content')!.style.height).toBe('320px');
+  });
+
   it('should initialize field config with default and custom height via QuillField.init', () => {
     const defaultField = QuillField.init('body');
     expect(defaultField.key).toBe('body');

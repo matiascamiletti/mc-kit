@@ -1,0 +1,130 @@
+/* The snow theme of Quill comes with the package: applications have nothing to import. */
+@import "quill/dist/quill.snow.css";
+
+/* Each value is the one of the theme of the application (`--p-*`) or a default one. */
+.mc-quill-editor {
+  --mc-quill-background: var(--p-content-background, light-dark(#fff, #18181b));
+  --mc-quill-border-color: var(--p-content-border-color, light-dark(#e2e8f0, #3f3f46));
+  --mc-quill-border-radius: var(--p-content-border-radius, 6px);
+  --mc-quill-color: var(--p-text-color, light-dark(#334155, #fff));
+  --mc-quill-item-color: var(--p-editor-toolbar-item-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa)));
+  --mc-quill-item-hover-color: var(--p-editor-toolbar-item-hover-color, var(--mc-quill-color));
+  --mc-quill-item-active-color: var(--p-editor-toolbar-item-active-color, var(--p-primary-color, light-dark(#10b981, #34d399)));
+
+  display: block;
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow {
+  border: 1px solid var(--p-editor-toolbar-border-color, var(--mc-quill-border-color));
+  border-start-start-radius: var(--p-editor-toolbar-border-radius, var(--mc-quill-border-radius));
+  border-start-end-radius: var(--p-editor-toolbar-border-radius, var(--mc-quill-border-radius));
+  background: var(--p-editor-toolbar-background, var(--mc-quill-background));
+}
+
+/* The buttons, the menus and the icons of their options take their color from `--mc-quill-item`. */
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow :is(button, .ql-picker-label, .ql-picker-item) {
+  --mc-quill-item: var(--mc-quill-item-color);
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow :is(button, .ql-picker-label) {
+  color: var(--mc-quill-item);
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow :is(button:hover, button:focus, .ql-picker-label:hover, .ql-picker-item:hover) {
+  --mc-quill-item: var(--mc-quill-item-hover-color);
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow :is(button.ql-active, .ql-picker-label.ql-active, .ql-picker-item.ql-selected, .ql-expanded .ql-picker-label) {
+  --mc-quill-item: var(--mc-quill-item-active-color);
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow :is(button, .ql-picker-label, .ql-picker-item) :is(.ql-stroke, .ql-stroke-miter) {
+  stroke: var(--mc-quill-item);
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow :is(button, .ql-picker-label, .ql-picker-item) .ql-fill {
+  fill: var(--mc-quill-item);
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow .ql-picker .ql-picker-label {
+  border: 0;
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow .ql-expanded .ql-picker-options {
+  padding: var(--p-editor-overlay-padding, var(--p-list-padding, 0.25rem));
+  border: 1px solid var(--p-editor-overlay-border-color, var(--p-overlay-select-border-color, var(--mc-quill-border-color)));
+  border-radius: var(--p-editor-overlay-border-radius, var(--p-overlay-select-border-radius, var(--mc-quill-border-radius)));
+  background: var(--p-editor-overlay-background, var(--p-overlay-select-background, var(--mc-quill-background)));
+  box-shadow: var(--p-editor-overlay-shadow, var(--p-overlay-select-shadow, 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)));
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow .ql-expanded .ql-picker-item {
+  border-radius: var(--p-editor-overlay-option-border-radius, var(--p-list-option-border-radius, 4px));
+  color: var(--p-editor-overlay-option-color, var(--p-list-option-color, var(--mc-quill-color)));
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow .ql-expanded .ql-picker-item:hover {
+  background: var(--p-editor-overlay-option-focus-background, var(--p-list-option-focus-background, light-dark(#f1f5f9, #27272a)));
+  color: var(--p-editor-overlay-option-focus-color, var(--p-list-option-focus-color, light-dark(#1e293b, #fff)));
+}
+
+.mc-quill-editor .mc-quill-editor-toolbar.ql-snow .ql-expanded:not(.ql-color-picker, .ql-icon-picker) .ql-picker-item {
+  padding: var(--p-editor-overlay-option-padding, var(--p-list-option-padding, 0.375rem 0.625rem));
+}
+
+/* The border of the toolbar separates both parts. */
+.mc-quill-editor .mc-quill-editor-content.ql-snow {
+  border: 1px solid var(--p-editor-content-border-color, var(--mc-quill-border-color));
+  border-block-start: 0;
+}
+
+.mc-quill-editor .mc-quill-editor-content,
+.mc-quill-editor .mc-quill-editor-content .ql-editor {
+  border-end-start-radius: var(--p-editor-content-border-radius, var(--mc-quill-border-radius));
+  border-end-end-radius: var(--p-editor-content-border-radius, var(--mc-quill-border-radius));
+}
+
+.mc-quill-editor .mc-quill-editor-content .ql-editor {
+  background: var(--p-editor-content-background, var(--mc-quill-background));
+  color: var(--p-editor-content-color, var(--p-content-color, var(--mc-quill-color)));
+}
+
+/* The headings follow the font size of the page, and not the one of the editor. */
+.mc-quill-editor .ql-snow .ql-editor h1,
+.mc-quill-editor .ql-snow .ql-header .ql-picker-item[data-value="1"]::before {
+  font-size: 2rem;
+}
+
+.mc-quill-editor .ql-snow .ql-editor h2,
+.mc-quill-editor .ql-snow .ql-header .ql-picker-item[data-value="2"]::before {
+  font-size: 1.5rem;
+}
+
+.mc-quill-editor .ql-snow .ql-editor h3 {
+  font-size: 1.17rem;
+}
+
+.mc-quill-editor .ql-snow .ql-editor h4 {
+  font-size: 1rem;
+}
+
+.mc-quill-editor .ql-snow .ql-editor h5 {
+  font-size: 0.83rem;
+}
+
+.mc-quill-editor .ql-snow .ql-editor h6 {
+  font-size: 0.67rem;
+}
+
+.mc-quill-editor.mc-quill-editor-disabled .mc-quill-editor-toolbar .ql-formats {
+  opacity: var(--p-disabled-opacity, 0.6);
+}
+
+.mc-quill-editor.mc-quill-editor-disabled .mc-quill-editor-content .ql-editor {
+  background: var(--p-form-field-disabled-background, light-dark(#e2e8f0, #3f3f46));
+  color: var(--p-form-field-disabled-color, light-dark(#64748b, #a1a1aa));
+}
+
+.mc-quill-editor.mc-quill-editor-disabled .mc-quill-editor-content .ql-editor > * {
+  cursor: default;
+}
