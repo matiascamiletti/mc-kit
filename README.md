@@ -274,6 +274,13 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS or your tests use this window: the `.p-confirmdialog*` and `.p-dialog*` classes are no longer there. Use `.mc-confirm-dialog`, `.mc-confirm-dialog-icon` and `.mc-confirm-dialog-message`, or the variables of the theme, for example `:root { --p-confirmdialog-icon-size: 2rem; }`.
   - Only if your preset customizes the `confirmdialog`, `dialog` or `button` components, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this window is not in that layer, so your CSS has to be stronger.
+- **Done:** the paginator of the grid of `<mc-odata-grid-page>`, of `@mckit/odata`, is now the one that `<mc-table>` already had. It is public as the `<mc-paginator>` component of `@mckit/table`, and any application can use it. It works and looks the same, so no changes are needed when updating. Update `@mckit/table` and `@mckit/odata` together.
+  - Your CSS for `p-paginator`, `.p-paginator` and the rest of its classes still works: inside `<mc-paginator>` they keep their names, as in the table. Only if it uses `>` to get to the paginator, as in `.odata-grid-paginator > p-paginator`: change `>` to a space.
+  - To use it on your own, see the [README of `@mckit/table`](./projects/mckit/table/README.md#paginator). You can still use `p-paginator` of PrimeNG in your application.
+  - `MCOdata` has a new method, `setPageByEvent`, for the events of `<mc-table>` and `<mc-paginator>`. `setPageByPrimeNg` still works, but it is deprecated.
+  - Only if you have components that extend `MCOdataPage` or `MCOdataGridPage` and call their `onPageOnly`: it now takes an `MCTablePageEvent`, where `first` and `rows` are required.
+  - Only if your preset customizes the `paginator` or `select` components, or is not based on Aura: declare the variables you need in your CSS, as explained above. For example: `:root { --p-paginator-nav-button-border-radius: 6px; }`.
+  - Only if you use other global options of PrimeNG, such as `translation`, `ripple`, `inputVariant` or `overlayAppendTo`: they no longer reach this paginator. What it says to screen readers is in English.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -294,7 +301,7 @@ The workspace is structured around a core library and multiple feature/utility s
 | **`@mckit/layout-sakai`** | Sakai theme structure wrapper           | Integrates the Sakai theme as an MC Layout.                                                            |
 | **`@mckit/layout-fuse`**  | Fuse theme structure wrapper            | Integrates clean Fuse-style structural shell for layout control.                                       |
 | **`@mckit/layout-ai`**    | AI/Chat-focused page layout shell       | Side-panels, focus structures, and widgets for AI agent workflows.                                     |
-| **`@mckit/table`**        | Advanced data table with state          | Columns toggler, default actions, state persistence, pagination styling.                               |
+| **`@mckit/table`**        | Advanced data table with state          | Columns toggler, default actions, state persistence, and `mc-paginator`.                               |
 | **`@mckit/odata`**        | Seamless OData API binding              | OData table binding, server-side pagination/filtering/sorting, and multi-select OData helpers.         |
 | **`@mckit/form`**         | Dynamic and reactive form components    | Base inputs, validations, helper modules, and custom forms.                                            |
 | **`@mckit/monaco-field`** | Monaco Code Editor input control        | Embedded Monaco editor with Angular Forms integration.                                                 |
