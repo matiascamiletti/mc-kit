@@ -1,7 +1,7 @@
 
 import { Component, inject, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MCForm } from '../form/form.component';
-import { DialogService, DynamicDialog, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef, MCDialogService } from '@mckit/core';
 import { MCConfigForm } from '../../entities/mc-config-form';
 import { Subject } from 'rxjs';
 import { UntypedFormGroup } from '@angular/forms';
@@ -18,8 +18,8 @@ export class MCFormModal implements OnInit {
 
   formComponent = viewChild(MCForm);
 
-  dialogService = inject(DialogService);
-  dialogRef = inject(DynamicDialogRef);
+  dialogService = inject(MCDialogService);
+  dialogRef = inject(MCDialogRef);
 
   formConfig = signal<MCConfigForm>(new MCConfigForm());
 
@@ -32,7 +32,7 @@ export class MCFormModal implements OnInit {
   }
 
   initForm() {
-    let instance: DynamicDialog|undefined = this.dialogService.getInstance(this.dialogRef);
+    let instance = this.dialogService.getInstance(this.dialogRef);
     if(instance?.data == undefined){
       this.dialogRef.close();
       return;

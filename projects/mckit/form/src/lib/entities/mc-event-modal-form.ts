@@ -1,6 +1,6 @@
-import { DynamicDialogRef } from "primeng/dynamicdialog";
+import { MCDialogRef } from "@mckit/core";
 import { MCEventForm } from "./mc-event-form";
 
 export class MCEventModalForm extends MCEventForm {
-  dialog?: DynamicDialogRef;
+  dialog?: MCDialogRef;
 }
