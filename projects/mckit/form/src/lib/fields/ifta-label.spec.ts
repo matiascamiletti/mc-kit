@@ -21,8 +21,6 @@ import { IftaTextareaField } from './ifta-textarea-field/ifta-textarea-field.com
 describe('Label of the Ifta fields', () => {
   const options = [{ id: 1, name: 'One' }];
   const source = () => of(options);
-  /** The ones of PrimeNG that show their value in a `<span>`, which a `<label>` cannot name. */
-  const selects = ['IftaSelectField', 'IftaSelectObsField', 'IftaSubSelectField'];
   const fields: { [name: string]: MCField } = {
     ArrayIftaTextField: ArrayIftaTextField.init('field'),
     IftaTextField: IftaTextField.init('field', 'Label'),
@@ -55,7 +53,7 @@ describe('Label of the Ifta fields', () => {
 
       const page: HTMLElement = fixture.nativeElement;
       const label = page.querySelector<HTMLLabelElement>('.mc-ifta-label > label')!;
-      const text = page.querySelector('.p-select-label, .p-multiselect-label, .p-inputtext, .mc-input-text')!;
+      const text = page.querySelector('.mc-select-label, .p-multiselect-label, .p-inputtext, .mc-input-text')!;
       const { paddingTop, paddingBottom } = getComputedStyle(text);
 
       expect(page.querySelector('p-iftalabel, .p-iftalabel')).toBeNull();
@@ -63,9 +61,7 @@ describe('Label of the Ifta fields', () => {
       expect(getComputedStyle(label).position).toBe('absolute');
       expect([paddingTop, paddingBottom]).toEqual(name === 'IftaMultiSelectAvatarField' ? ['20px', '5.6px'] : ['18px', '6px']);
       expect(page.querySelector(`#${label.htmlFor}`)).not.toBeNull();
-      if (!selects.includes(name)) {
-        expect(label.control?.matches('input, textarea')).toBeTrue();
-      }
+      expect(label.control?.matches('input, textarea, button[role="combobox"]')).toBeTrue();
     });
   });
 });

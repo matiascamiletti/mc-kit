@@ -1,4 +1,4 @@
 <div class="mc-ifta-label {{field().config.classes}}">
-  <p-select [formControl]="control()!" inputId="{{field().key}}" [options]="field().config.options" [optionLabel]="field().config.optionLabel" [optionValue]="field().config.optionValue" class="w-full" [appendTo]="'body'" />
+  <mc-select [formControl]="control()!" [inputId]="field().key" [options]="field().config.options" [optionLabel]="field().config.optionLabel" [optionValue]="field().config.optionValue" class="w-full" />
   <label for="{{field().key}}">{{field().config.label}}</label>
 </div>
