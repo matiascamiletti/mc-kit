@@ -1,6 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterRenderEffect, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, signal, viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MCDropdownMenuItem } from '../../entities/mc-dropdown-menu-item';
 import { onOverlayDismiss } from '../../helpers/overlay-dismiss.helper';
 import { placeOverlay } from '../../helpers/overlay-placement.helper';
@@ -9,6 +11,7 @@ import { zIndexAbove } from '../../helpers/z-index.helper';
 const MIN_Z_INDEX = 1000;
 /** Space between the menu and the element that it is next to. */
 const GUTTER = 2;
+const MIN_WIDTH = '12.5rem';
 /** After this pause, what the user types is another word. */
 const TYPING_PAUSE_MS = 500;
 
@@ -21,6 +24,7 @@ let lastId = 0;
  */
 @Component({
   selector: 'mc-dropdown-menu',
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './dropdown-menu.component.html',
   styleUrl: './dropdown-menu.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,7 +67,7 @@ export class MCDropdownMenuComponent {
       const element = this.panel()?.nativeElement;
       if (!trigger || !element) return;
       const anchor = this.anchor() ?? trigger;
-      element.style.minWidth = `${anchor.offsetWidth}px`;
+      element.style.minWidth = `max(${MIN_WIDTH}, ${anchor.offsetWidth}px)`;
       placeOverlay(element, anchor, GUTTER);
     });
     // Angular only removes what is still where the component is.
@@ -97,26 +101,31 @@ export class MCDropdownMenuComponent {
     if (key === 'Tab') return this.hide();
     if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-    const buttons = Array.from(this.panel()?.nativeElement.querySelectorAll('button') ?? []);
-    const active = buttons.findIndex(button => button === button.ownerDocument.activeElement);
-    const last = buttons.length - 1;
+    const items = Array.from(this.panel()?.nativeElement.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled)') ?? []);
+    const active = items.findIndex(item => item === item.ownerDocument.activeElement);
+    const last = items.length - 1;
     let next: number;
     if (key === 'ArrowDown') next = Math.min(active + 1, last);
     else if (key === 'ArrowUp') next = active < 0 ? last : Math.max(active - 1, 0);
     else if (key === 'Home') next = 0;
     else if (key === 'End') next = last;
-    else if (key.length === 1 && key !== ' ') next = this.findTyped(key, active);
+    else if (key.length === 1 && key !== ' ') next = this.findTyped(key, active, items);
+    // The space bar presses a button, but not a link.
+    else if (key === ' ' && items[active] instanceof HTMLAnchorElement) {
+      event.preventDefault();
+      return items[active].click();
+    }
     else return;
     event.preventDefault();
-    buttons[next]?.focus();
+    items[next]?.focus();
   }
 
   /** The item that starts with what is being typed, from the active one on. */
-  private findTyped(character: string, active: number): number {
+  private findTyped(character: string, active: number, items: HTMLElement[]): number {
     const now = Date.now();
     this.typed = (now - this.typedAt > TYPING_PAUSE_MS ? '' : this.typed) + character.toLocaleLowerCase();
     this.typedAt = now;
-    const matches = this.items().map(({ label }) => !!label?.toLocaleLowerCase().startsWith(this.typed));
+    const matches = items.map(({ textContent }) => textContent.trim().toLocaleLowerCase().startsWith(this.typed));
     // The first letter goes to the next item, so typing it again goes through all the ones that start with it.
     const next = matches.indexOf(true, this.typed.length === 1 ? active + 1 : Math.max(active, 0));
     return next < 0 ? matches.indexOf(true) : next;

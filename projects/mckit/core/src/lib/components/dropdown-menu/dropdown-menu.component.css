@@ -45,11 +45,17 @@
   color: var(--p-tieredmenu-item-color, var(--p-navigation-item-color, var(--p-text-color, light-dark(#334155, #fff))));
   font: inherit;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
   user-select: none;
 }
 
-.mc-dropdown-menu-item:hover,
+.mc-dropdown-menu-item:disabled {
+  opacity: var(--p-disabled-opacity, 0.6);
+  cursor: default;
+}
+
+.mc-dropdown-menu-item:not(:disabled):hover,
 .mc-dropdown-menu-item:focus {
   background: var(--p-tieredmenu-item-focus-background, var(--p-navigation-item-focus-background, light-dark(var(--p-surface-100, #f1f5f9), var(--p-surface-800, #27272a))));
   color: var(--p-tieredmenu-item-focus-color, var(--p-navigation-item-focus-color, var(--p-text-hover-color, light-dark(#1e293b, #fff))));
@@ -61,7 +67,7 @@
   font-size: var(--p-tieredmenu-item-icon-size, var(--p-navigation-item-icon-size, var(--p-icon-size, 0.875rem)));
 }
 
-.mc-dropdown-menu-item:hover .mc-dropdown-menu-icon,
+.mc-dropdown-menu-item:not(:disabled):hover .mc-dropdown-menu-icon,
 .mc-dropdown-menu-item:focus .mc-dropdown-menu-icon {
   color: var(--p-tieredmenu-item-icon-focus-color, var(--p-navigation-item-icon-focus-color, light-dark(var(--p-surface-500, #64748b), var(--p-surface-400, #a1a1aa))));
 }
@@ -69,6 +75,19 @@
 .mc-dropdown-menu-label {
   font-size: var(--p-tieredmenu-item-label-font-size, var(--p-navigation-item-label-font-size, var(--p-typography-font-size, 0.875rem)));
   font-weight: var(--p-tieredmenu-item-label-font-weight, var(--p-navigation-item-label-font-weight, var(--p-typography-font-weight, 400)));
+}
+
+.mc-dropdown-menu-separator {
+  border-block-start: 1px solid var(--p-tieredmenu-separator-border-color, var(--p-content-border-color, light-dark(var(--p-surface-200, #e2e8f0), var(--p-surface-700, #3f3f46))));
+}
+
+/* The name of a group of items. */
+.mc-dropdown-menu-heading {
+  padding: var(--p-navigation-submenu-label-padding, 0.25rem 0.625rem);
+  background: var(--p-navigation-submenu-label-background, transparent);
+  color: var(--p-navigation-submenu-label-color, var(--p-text-muted-color, light-dark(var(--p-surface-500, #64748b), var(--p-surface-400, #a1a1aa))));
+  font-size: var(--p-navigation-submenu-label-font-size, var(--p-typography-font-size, 0.875rem));
+  font-weight: var(--p-navigation-submenu-label-font-weight, 600);
 }
 
 /* In the high contrast mode the backgrounds are not there. */
