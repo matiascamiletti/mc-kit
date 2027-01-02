@@ -89,7 +89,7 @@ export class AppComponent implements OnInit {
     let tenant = new MCTenant();
     tenant.id = '1';
     tenant.name = 'First Tenant';
-    tenant.image_url = 'https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg';
+    tenant.image_url = '/images/tenant.svg';
     this.tenantService.setCurrent(tenant);
 
     this.tenantService.onEvent.subscribe(event => {

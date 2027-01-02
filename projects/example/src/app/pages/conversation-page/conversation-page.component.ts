@@ -32,7 +32,7 @@ export class ConversationPage implements OnInit {
         id: '1',
         firstname: 'Matias',
         lastname: 'Camiletti',
-        photo: 'https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png',
+        photo: '/images/avatars/amyelsner.svg',
         online: true
       },
       messages: [

@@ -11,8 +11,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { withFetch } from '@angular/common/http';
 
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
 import { authInterceptor, MC_AUTH_CONFIG } from '@mckit/auth';
 import { provideMonacoEditor } from 'ngx-monaco-editor-v2';
 
@@ -36,15 +34,6 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([authInterceptor])
     ),
 
-
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-        options: {
-          darkModeSelector: '.dark',
-        },
-      },
-    }),
 
     provideMonacoEditor(),
     provideSocketIo(socketConfig),
