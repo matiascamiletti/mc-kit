@@ -226,6 +226,13 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if you use the `translation` option of PrimeNG: it no longer reaches the text of the button when the field has no `labelAddButton`, which is `Choose`.
   - Only if your preset customizes the `button` or `message` components, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this button is not in that layer, so your CSS has to be stronger.
+- **Done:** the color field is now the `<mc-color-picker>` component of `@mckit/core`, and any application can use it. `ColorField`, of `@mckit/form`, uses it, without `p-colorpicker`. It has the same look, and the form still gets a text like `#336699`, so most applications need no changes when updating. Update `@mckit/core` together with `@mckit/form`.
+  - To use it on your own, see the [README of `@mckit/core`](./projects/mckit/core/README.md#color-picker). It has what MC Kit uses, and not the other options of `p-colorpicker`, such as `format`, `inline` or `defaultColor`.
+  - Some details are better: the color can also be chosen with the keyboard; a click on the label opens the panel; screen readers say the name of the field and the color; and colors with 3 digits, like `#369`, are shown well.
+  - Only if your CSS or your tests use this field: `p-colorpicker` and the `.p-colorpicker*` classes are no longer there. In your tests use `.mc-color-picker button`, and `.mc-color-picker-panel` for the panel, which is in the `body`. In your CSS use the variables of the theme, in `:root` for the ones of the panel, such as `--p-colorpicker-panel-background`.
+  - Only if your preset customizes the `colorpicker` component, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `translation` option of PrimeNG: it no longer reaches this field. Its own texts, which only screen readers say, are in English.
+  - Only if you use the `cssLayer` option of PrimeNG: this field is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -237,7 +244,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |

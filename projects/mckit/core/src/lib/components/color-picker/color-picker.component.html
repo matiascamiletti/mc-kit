@@ -1,0 +1,24 @@
+<button #field type="button" class="mc-color-picker-preview" aria-haspopup="dialog" [attr.id]="inputId()"
+  [attr.aria-label]="ariaLabel() ?? (inputId() ? null : 'Choose color')" [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="isOpen() ? panelId : null" [disabled]="isDisabled()" [style.background-color]="hex()" (click)="toggle()"
+  (keydown)="onFieldKeydown($event)" (blur)="onBlur()"></button>
+
+@if (isOpen()) {
+  <!-- The sliders take the focus by themselves. -->
+  <div #panel class="mc-color-picker-panel" role="dialog" aria-label="Choose color" animate.leave="mc-color-picker-panel-leave" [id]="panelId"
+    (keydown)="onPanelKeydown($event)" (mousedown)="$event.preventDefault()">
+    <div #shadeArea class="mc-color-picker-shade" [style.background-color]="pureHex()" (pointerdown)="onShadePointer($event, shadeArea, shadeHandle)"
+      (pointermove)="onShadePointer($event, shadeArea, shadeHandle)">
+      <div #shadeHandle class="mc-color-picker-shade-handle" role="slider" tabindex="0" aria-label="Saturation and brightness"
+        aria-roledescription="2D slider" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="shade().saturation"
+        [attr.aria-valuetext]="'Saturation ' + shade().saturation + '%, brightness ' + shade().brightness + '%, ' + hex()"
+        [style.left.%]="color().saturation" [style.top.%]="100 - color().brightness" (keydown)="onShadeKeydown($event)"></div>
+    </div>
+    <div #hueArea class="mc-color-picker-hue" (pointerdown)="onHuePointer($event, hueArea, hueHandle)"
+      (pointermove)="onHuePointer($event, hueArea, hueHandle)">
+      <div #hueHandle class="mc-color-picker-hue-handle" role="slider" tabindex="0" aria-label="Hue" aria-orientation="vertical"
+        aria-valuemin="0" aria-valuemax="360" [attr.aria-valuenow]="hue()" [attr.aria-valuetext]="hue() + '°, ' + hex()"
+        [style.top.%]="100 - color().hue / 3.6" (keydown)="onHueKeydown($event)"></div>
+    </div>
+  </div>
+}

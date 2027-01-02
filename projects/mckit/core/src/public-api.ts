@@ -56,6 +56,7 @@ export * from './lib/components/multi-select/multi-select.component';
 export * from './lib/components/autocomplete/autocomplete.component';
 export * from './lib/components/tags/tags.component';
 export * from './lib/components/date-picker/date-picker.component';
+export * from './lib/components/color-picker/color-picker.component';
 
 /**
  * Modals
