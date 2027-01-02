@@ -68,6 +68,7 @@ export class AppComponent implements OnInit {
         { label: 'Notes', link: '/notes', icon: 'pi pi-bookmark' },
         { label: 'Mailbox', link: '/mailbox', icon: 'pi pi-envelope' },
         { label: 'File manager', link: '/file-manager', icon: 'pi pi-folder' },
+        { label: 'Contacts', link: '/contacts', icon: 'pi pi-users' },
         { label: 'Test page', link: '/test', icon: 'pi pi-file' },
         { label: 'Table', link: '/table', icon: 'pi pi-table' },
         { label: 'OData', link: '/odata', icon: 'pi pi-database' },
