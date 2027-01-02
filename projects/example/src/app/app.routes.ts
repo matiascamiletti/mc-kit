@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page.component';
 import { NotesPageComponent } from './pages/notes-page/notes-page.component';
+import { MailboxPageComponent } from './pages/mailbox-page/mailbox-page.component';
 import { TestPageComponent } from './pages/test-page/test-page.component';
 import { AuthBasicComponent } from './pages/auth-basic/auth-basic.component';
 import { AuthHalfComponent } from './pages/auth-half/auth-half.component';
@@ -32,6 +33,11 @@ export const routes: Routes = [
         path: 'notes',
         component: NotesPageComponent,
         title: 'Notes',
+      },
+      {
+        path: 'mailbox',
+        component: MailboxPageComponent,
+        title: 'Mailbox',
       },
       {
         path: 'test',

@@ -1,0 +1,181 @@
+@let mail = selected();
+
+<mc-page-title [pretitle]="'MC Kit'" [title]="'Correo'" [subtitle]="'Tus mensajes en un solo lugar, con datos de ejemplo.'">
+  <button actions type="button" (click)="compose()" class="mailbox-compose axis-button mc-button mc-button-primary">
+    <span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span>
+    Redactar
+  </button>
+</mc-page-title>
+
+<!-- In small screens, the open mail takes the place of the folders and the list. -->
+<div class="grid items-start gap-4 xl:gap-6 mt-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[13rem_24rem_minmax(0,1fr)]">
+  <nav class="mailbox-folders flex-wrap gap-2 lg:col-span-2 xl:col-span-1 xl:flex-col xl:flex-nowrap" [class]="mail ? 'hidden lg:flex' : 'flex'" aria-label="Carpetas">
+    @for (option of folders; track option.id) {
+      @let isActive = folderId() === option.id;
+      <button type="button" (click)="openFolder(option.id)" [attr.aria-current]="isActive ? 'true' : null"
+        class="flex items-center gap-2 px-3 py-1.5 xl:px-4 xl:py-2.5 rounded-full xl:rounded-xl border text-sm font-semibold transition-colors cursor-pointer"
+        [class]="isActive
+          ? 'border-[#4A72A4] bg-[#4A72A4] text-white dark:border-blue-600 dark:bg-blue-600'
+          : 'border-slate-200 bg-white text-slate-600 hover:border-[#4A72A4] hover:text-[#4A72A4] dark:border-zinc-700 dark:bg-zinc-900 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400'">
+        <span class="pi {{ option.icon }}" aria-hidden="true"></span>
+        {{ option.label }}
+        @if (option.id === 'inbox' && unreadCount()) {
+          <span class="mailbox-unread xl:ml-auto">{{ unreadCount() }}<span class="sr-only"> sin leer</span></span>
+        }
+      </button>
+    }
+  </nav>
+
+  <section class="mailbox-list min-w-0 outline-none" [class]="mail ? 'hidden lg:block' : 'block'" tabindex="-1" [attr.aria-label]="folder().label">
+    <mc-card-rounded [title]="folder().label">
+      <p card-header-right class="mailbox-count text-sm text-slate-600 dark:text-slate-400" role="status">
+        {{ visibleMails().length }} {{ visibleMails().length === 1 ? 'correo' : 'correos' }}
+      </p>
+
+      <div class="mc-icon-field">
+        <span class="mc-icon-field-icon pi pi-search" aria-hidden="true"></span>
+        <input #searchInput type="search" class="mc-input-text mc-input-text-icon w-full" placeholder="Buscar correos" aria-label="Buscar correos"
+          [value]="search()" (input)="search.set(searchInput.value)" />
+      </div>
+
+      @if (visibleMails().length) {
+        <ul class="mt-4 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8">
+          @for (item of visibleMails(); track item.id) {
+            @let isOpen = item.id === mail?.id;
+            <li class="mailbox-item relative border-t border-slate-100 dark:border-zinc-800 transition-colors"
+              [class]="isOpen ? 'bg-blue-50 dark:bg-blue-950/40' : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50'">
+              <button type="button" id="mail-{{ item.id }}" (click)="open(item)" [attr.aria-current]="isOpen ? 'true' : null"
+                class="flex w-full gap-3 py-4 pl-6 pr-14 text-left cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4A72A4] dark:focus-visible:outline-blue-400">
+                <mc-avatar class="shrink-0" [image]="contact(item).image" [label]="contact(item).image ? null : contact(item).name.charAt(0).toUpperCase()" shape="circle" aria-hidden="true" />
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 text-sm text-slate-900 dark:text-white">
+                    @if (!item.isRead) {
+                      <span class="size-2 shrink-0 rounded-full bg-[#4A72A4] dark:bg-blue-400" aria-hidden="true"></span>
+                      <span class="sr-only">Sin leer.</span>
+                    }
+                    <span class="truncate" [class]="item.isRead ? 'font-medium' : 'font-bold'">{{ isSent(item) ? 'Para: ' : '' }}{{ contact(item).name }}</span>
+                  </span>
+                  <span class="mailbox-subject block truncate text-sm text-slate-900 dark:text-white" [class]="item.isRead ? '' : 'font-bold'">{{ item.subject }}</span>
+                  <span class="block truncate text-sm text-slate-600 dark:text-slate-400">{{ item.body }}</span>
+                  <time class="block mt-1 text-xs text-slate-500 dark:text-zinc-400" [attr.datetime]="item.date | date:'yyyy-MM-ddTHH:mm'">{{ item.date | date:'dd/MM/yyyy, HH:mm' }}</time>
+                </span>
+              </button>
+              <button type="button" (click)="toggleStar(item)" mcTooltip="{{ item.isStarred ? 'Quitar de destacados' : 'Destacar' }}" tooltipPosition="top"
+                [attr.aria-label]="'Destacar ' + item.subject" [attr.aria-pressed]="item.isStarred"
+                class="mailbox-star absolute! top-3 right-3 mc-button mc-button-text-secondary mc-button-icon-only mc-button-round">
+                <span class="mc-button-icon pi" [class]="item.isStarred ? 'pi-star-fill text-[#4A72A4] dark:text-blue-400' : 'pi-star'" aria-hidden="true"></span>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="mailbox-empty flex flex-col items-center gap-3 pt-10 pb-4 text-center">
+          <i class="pi pi-inbox text-4xl! text-slate-400 dark:text-zinc-500" aria-hidden="true"></i>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ search().trim() ? 'No encontramos correos' : 'No hay correos' }}</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            {{ search().trim() ? 'Probá con otra búsqueda u otra carpeta.' : 'Esta carpeta está vacía.' }}
+          </p>
+          @if (search().trim()) {
+            <button type="button" (click)="search.set('')" class="mc-button mc-button-secondary">Limpiar búsqueda</button>
+          }
+        </div>
+      }
+    </mc-card-rounded>
+  </section>
+
+  @if (mail) {
+    <article class="mailbox-mail min-w-0 scroll-mt-20 outline-none lg:sticky lg:top-20" tabindex="-1" aria-labelledby="mail-subject">
+      <mc-card-rounded>
+        <button card-header-left type="button" (click)="close()" mcTooltip="Volver a la lista" tooltipPosition="top" aria-label="Volver a la lista"
+          class="mailbox-back -ml-2 mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-arrow-left" aria-hidden="true"></span></button>
+
+        <div card-header-right class="flex gap-1 -mr-2">
+          <button type="button" (click)="toggleStar(mail)" mcTooltip="{{ mail.isStarred ? 'Quitar de destacados' : 'Destacar' }}" tooltipPosition="top"
+            aria-label="Destacar" [attr.aria-pressed]="mail.isStarred" class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round">
+            <span class="mc-button-icon pi" [class]="mail.isStarred ? 'pi-star-fill text-[#4A72A4] dark:text-blue-400' : 'pi-star'" aria-hidden="true"></span>
+          </button>
+          @if (!isSent(mail)) {
+            <button type="button" (click)="markAsUnread(mail)" mcTooltip="Marcar como no leído" tooltipPosition="top" aria-label="Marcar como no leído"
+              class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-envelope" aria-hidden="true"></span></button>
+          }
+          @if (mail.location === 'inbox') {
+            <button type="button" (click)="archive(mail)" mcTooltip="Archivar" tooltipPosition="top" aria-label="Archivar"
+              class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-box" aria-hidden="true"></span></button>
+          } @else if (mail.location !== 'sent') {
+            @let restoreLabel = isSent(mail) ? 'Mover a Enviados' : 'Mover a Recibidos';
+            <button type="button" (click)="restore(mail)" [mcTooltip]="restoreLabel" tooltipPosition="top" [attr.aria-label]="restoreLabel"
+              class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-undo" aria-hidden="true"></span></button>
+          }
+          @let removeLabel = mail.location === 'trash' ? 'Eliminar definitivamente' : 'Eliminar';
+          <button type="button" (click)="remove(mail)" [mcTooltip]="removeLabel" tooltipPosition="top" [attr.aria-label]="removeLabel"
+            class="mailbox-remove mc-button mc-button-text-danger mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
+        </div>
+
+        <h2 id="mail-subject" class="text-xl font-bold leading-snug text-slate-900 dark:text-white wrap-anywhere">{{ mail.subject }}</h2>
+
+        <div class="flex items-center gap-3 mt-4 pb-4 border-b border-slate-100 dark:border-zinc-800">
+          <mc-avatar class="shrink-0" [image]="mail.from.image" [label]="mail.from.image ? null : mail.from.name.charAt(0).toUpperCase()" shape="circle" aria-hidden="true" />
+          <div class="min-w-0 text-sm text-slate-600 dark:text-slate-400 wrap-anywhere">
+            <p><span class="font-bold text-slate-900 dark:text-white">{{ mail.from.name }}</span> &lt;{{ mail.from.email }}&gt;</p>
+            <p>Para: {{ mail.to.email }}</p>
+            <time class="text-xs text-slate-500 dark:text-zinc-400" [attr.datetime]="mail.date | date:'yyyy-MM-ddTHH:mm'">{{ mail.date | date:'dd/MM/yyyy, HH:mm' }}</time>
+          </div>
+        </div>
+
+        <p class="mailbox-body mt-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line wrap-anywhere">{{ mail.body }}</p>
+
+        @if (mail.location !== 'trash') {
+          <button type="button" (click)="reply(mail)" class="mt-6 mc-button mc-button-secondary">
+            <span class="mc-button-icon pi pi-reply" aria-hidden="true"></span>
+            Responder
+          </button>
+        }
+      </mc-card-rounded>
+    </article>
+  } @else {
+    <mc-card-rounded class="mailbox-none hidden lg:block lg:sticky lg:top-20">
+      <div class="flex flex-col items-center gap-3 py-20 text-center">
+        <i class="pi pi-envelope text-4xl! text-slate-400 dark:text-zinc-500" aria-hidden="true"></i>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Elegí un correo para leerlo.</p>
+      </div>
+    </mc-card-rounded>
+  }
+</div>
+
+<!-- Out of the dialog: the hydration cannot find them in there while it is closed. -->
+@let to = form.controls.to;
+@let isToInvalid = to.touched && to.invalid;
+<mc-dialog [(visible)]="isFormOpen" [header]="isReply() ? 'Responder' : 'Nuevo correo'" [width]="'min(36rem, calc(100vw - 2rem))'" [footer]="formButtons">
+  <form id="mail-form" class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="send()">
+    <div>
+      <div class="mc-ifta-label">
+        <input type="email" id="mail-to" formControlName="to" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off" aria-required="true"
+          [attr.aria-invalid]="isToInvalid" [attr.aria-describedby]="isToInvalid ? 'mail-to-error' : null" />
+        <label for="mail-to">Para</label>
+      </div>
+      @if (isToInvalid) {
+        <p id="mail-to-error" class="mt-1 text-xs text-red-600 dark:text-red-400" role="alert">
+          {{ to.hasError('required') ? 'Escribí un destinatario.' : 'Escribí un correo válido, como nombre@ejemplo.com.' }}
+        </p>
+      }
+    </div>
+
+    <div class="mc-ifta-label">
+      <input type="text" id="mail-new-subject" formControlName="subject" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off" />
+      <label for="mail-new-subject">Asunto</label>
+    </div>
+
+    <div class="mc-ifta-label">
+      <textarea id="mail-body" formControlName="body" rows="8" class="mc-input-text mc-textarea mc-input-text-ifta block w-full resize-none"></textarea>
+      <label for="mail-body">Mensaje</label>
+    </div>
+  </form>
+</mc-dialog>
+
+<ng-template #formButtons>
+  <button type="button" (click)="isFormOpen.set(false)" class="mc-button mc-button-secondary">Cancelar</button>
+  <button type="submit" form="mail-form" class="axis-button mc-button mc-button-primary">Enviar</button>
+</ng-template>
+
+<mc-toast />
+<mc-confirm-dialog />

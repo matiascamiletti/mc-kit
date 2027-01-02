@@ -1,0 +1,6 @@
+@use "../../styles/axis-button";
+@import "../../../../../mckit/core/src/lib/styles/button.css";
+@import "../../../../../mckit/core/src/lib/styles/icon-field.css";
+@import "../../../../../mckit/core/src/lib/styles/textarea.css";
+@import "../../../../../mckit/core/src/lib/styles/ifta-label.css";
+@source inline("mc-button mc-button-primary mc-button-secondary mc-button-text-secondary mc-button-text-danger mc-button-icon mc-button-icon-only mc-button-round");
