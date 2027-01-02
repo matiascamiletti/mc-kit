@@ -11,7 +11,7 @@
 
 <ng-template #itemTemplate let-item="item">
   @if(item.externalLink != undefined) {
-    <a [attr.href]="item.externalLink" (click)="onClickItem(item)" pRipple class="block p-3 dark:text-white text-gray-950 hover:bg-gray-100 dark:hover:bg-white/5 w-full items-center text-md">
+    <a [attr.href]="item.externalLink" (click)="onClickItem(item)" class="relative overflow-hidden block p-3 dark:text-white text-gray-950 hover:bg-gray-100 dark:hover:bg-white/5 w-full items-center text-md">
       <i [ngClass]="item.icon" class="pr-3 layout-menuitem-icon"></i>
       <span class="layout-menuitem-text">{{item.label}}</span>
 
@@ -23,7 +23,7 @@
   }
 
   @if(item.link) {
-    <a (click)="onClickItem(item)" [routerLink]="item.link" routerLinkActive="active-route" pRipple  class="block p-3 dark:text-white text-gray-950 hover:bg-gray-100 dark:hover:bg-white/5 w-full items-center text-md">
+    <a (click)="onClickItem(item)" [routerLink]="item.link" routerLinkActive="active-route" class="relative overflow-hidden block p-3 dark:text-white text-gray-950 hover:bg-gray-100 dark:hover:bg-white/5 w-full items-center text-md">
       <i [ngClass]="item.icon" class="pr-3 layout-menuitem-icon"></i>
       <span class="layout-menuitem-text">{{item.label}}</span>
 

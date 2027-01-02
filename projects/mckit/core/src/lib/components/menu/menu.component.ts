@@ -2,13 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCCoreComponent } from '../mc-core-component';
 import { MCComponent } from '../../entities/mc-component';
-import { RippleModule } from 'primeng/ripple';
 import { RouterModule } from '@angular/router';
 
 // TODO: Complete the implementation
 @Component({
     selector: 'mc-menu',
-    imports: [CommonModule, RouterModule, RippleModule],
+    imports: [CommonModule, RouterModule],
     templateUrl: './menu.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './menu.component.scss'
