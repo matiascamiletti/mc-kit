@@ -1,3 +1,4 @@
+import { TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { MCBreadcrumbItem } from '../../entities/breadcrumb-item';
@@ -8,7 +9,7 @@ interface MenuItem {
   label?: string;
   icon?: string;
   command?(event: { originalEvent?: Event; item?: MenuItem; index?: number }): void;
-  tooltipOptions?: { tooltipLabel?: string; showDelay?: number };
+  tooltipOptions?: { tooltipLabel?: string | TemplateRef<void>; tooltipPosition?: 'right' | 'left' | 'top' | 'bottom'; showDelay?: number };
   [key: string]: any;
 }
 
