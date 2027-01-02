@@ -63,10 +63,6 @@ export class AppComponent implements OnInit {
       new MCImage('logo.svg', 150),
       new MCTenantMenu(),
       new MCSubtitle('MENU'),
-      { component: ItemCustomMenuComponent, config: {} },
-      new MCSubtitle('Inicio'),
-      new MCSubtitle('Acerca de '),
-      new MCSubtitle('Contacto'),
       new MCMenu([
         { label: 'Test page', link: '/test', icon: 'pi pi-home' },
         { label: 'Table', link: '/table', icon: 'pi pi-table' },
