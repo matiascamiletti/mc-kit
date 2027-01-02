@@ -11,7 +11,7 @@
     width: 100%;
 }
 
-:host ::ng-deep .mc-avatar-multiselect .p-multiselect-label {
+:host ::ng-deep .mc-avatar-multiselect .mc-select-label {
     display: flex;
     align-items: center;
     padding-top: 1.25rem;
