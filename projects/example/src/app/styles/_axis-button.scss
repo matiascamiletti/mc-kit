@@ -1,0 +1,13 @@
+/* The main buttons, with the blue of the cards of the Axis layout. */
+.axis-button {
+  --p-button-primary-background: light-dark(#4a72a4, #2563eb);
+  --p-button-primary-border-color: light-dark(#4a72a4, #2563eb);
+  --p-button-primary-color: #fff;
+  --p-button-primary-hover-background: light-dark(#335684, #1d4ed8);
+  --p-button-primary-hover-border-color: light-dark(#335684, #1d4ed8);
+  --p-button-primary-hover-color: #fff;
+  --p-button-primary-active-background: light-dark(#274469, #1e40af);
+  --p-button-primary-active-border-color: light-dark(#274469, #1e40af);
+  --p-button-primary-active-color: #fff;
+  --p-button-primary-focus-ring-color: light-dark(#4a72a4, #60a5fa);
+}

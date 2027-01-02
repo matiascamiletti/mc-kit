@@ -1,5 +1,5 @@
 <mc-page-title [pretitle]="'MC Kit'" [title]="'Notas'" [subtitle]="'Ideas, reuniones y pendientes en un solo lugar, con datos de ejemplo.'">
-  <button actions type="button" (click)="openForm()" class="notes-new notes-axis-button mc-button mc-button-primary">
+  <button actions type="button" (click)="openForm()" class="notes-new axis-button mc-button mc-button-primary">
     <span class="mc-button-icon pi pi-plus" aria-hidden="true"></span>
     Nueva nota
   </button>
@@ -108,7 +108,7 @@
 
 <ng-template #formButtons>
   <button type="button" (click)="isFormOpen.set(false)" class="mc-button mc-button-secondary">Cancelar</button>
-  <button type="submit" form="note-form" class="notes-axis-button mc-button mc-button-primary">Guardar</button>
+  <button type="submit" form="note-form" class="axis-button mc-button mc-button-primary">Guardar</button>
 </ng-template>
 
 <mc-toast />
