@@ -171,6 +171,15 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `lib-checkbox-field { --p-checkbox-background: var(--p-form-field-filled-background); }`.
   - Only if you use the `cssLayer` option of PrimeNG: this checkbox is not in that layer, so your CSS has to be stronger.
   - Only if you have your own HTML with just the `p-checkbox` classes: use the `<p-checkbox>` component. PrimeNG only adds those styles to pages that show one of its own checkboxes, and the one of MC Kit no longer counts.
+- **Done:** the select is now the `<mc-select>` component of `@mckit/core`, and any application can use it. `IftaSelectField`, `IftaSelectObsField` and `IftaSubSelectField`, of `@mckit/form`, and the advanced filters of `@mckit/filter` use it, without `p-select`. They work and look the same, so no changes are needed when updating. Update `@mckit/core`, `@mckit/form`, `@mckit/filter` and `@mckit/monaco-field` together: the box of the Monaco field used the variables that `p-select` added to the page, and now it has its own values.
+  - To use it on your own, see the [README of `@mckit/core`](./projects/mckit/core/README.md#select). It has the options that MC Kit uses, and not the others of `p-select`, such as `editable`, `showClear`, `group`, templates or `virtualScroll`.
+  - Some details are better: the label of the field, or a name in the filters, now names it for screen readers; a field with an error gets its color, like the text fields; and the Tab key in the search field goes on to the next field, choosing the active option if there is one, as it already did without the search field.
+  - Only if your code extends `IftaSelectObsFieldComponent` or `IftaSubSelectFieldComponent`: `onChange` and `onFilter` now get a `MCSelectChangeEvent` (`{ value }`) and a `MCSelectFilterEvent` (`{ filter }`), of `@mckit/core`, without `originalEvent`.
+  - Only if your CSS or your tests use these fields: `p-select` and the `.p-select*` classes are no longer there. In your tests use `.mc-select`, and `.mc-select-option` for the options, which are in the `body`. In your CSS use the variables of the theme, for example `mc-ifta-select-field { --p-select-background: #f8fafc; }`; the ones of the list, such as `--p-select-option-padding`, go in `:root`.
+  - Only if your preset customizes the `select` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use other global options of PrimeNG: `inputVariant`, `ripple` and `translation` no longer reach these fields. Their own texts, like `No results found`, are in English. To keep the background of `inputVariant: 'filled'`, add this to your CSS: `.mc-select { --p-select-background: var(--p-form-field-filled-background); }`.
+  - Only if you use the `cssLayer` option of PrimeNG: these fields are not in that layer, so your CSS has to be stronger.
+  - Only if you have your own HTML with just the `p-select` classes, or CSS that uses the variables `--p-select-*`: use the `<p-select>` component, or give the variables a value. PrimeNG only adds those styles to pages that show one of its own selects, and those of MC Kit no longer count.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -182,7 +191,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, `mc-select`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |

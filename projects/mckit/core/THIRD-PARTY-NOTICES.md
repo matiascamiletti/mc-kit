@@ -1,9 +1,9 @@
 # Third-party notices
 
-The toast, the message, the tooltip, the popover, the dialog, the text field, the icon of the text field, the password field and the checkbox of `@mckit/core` are own implementations. The default values of their theme
-variables (`--p-toast-*`, `--p-message-*`, `--p-tooltip-*`, `--p-popover-*`, `--p-dialog-*`, `--p-inputtext-*`, `--p-iconfield-*`, `--p-password-*` and `--p-checkbox-*`), part of their styles and behavior, and the icons of the toast are derived from the
+The toast, the message, the tooltip, the popover, the dialog, the text field, the icon of the text field, the password field, the checkbox and the select of `@mckit/core` are own implementations. The default values of their theme
+variables (`--p-toast-*`, `--p-message-*`, `--p-tooltip-*`, `--p-popover-*`, `--p-dialog-*`, `--p-inputtext-*`, `--p-iconfield-*`, `--p-password-*`, `--p-checkbox-*` and `--p-select-*`), part of their styles and behavior, and the icons of the toast and of the select are derived from the
 MIT-licensed community versions of [PrimeNG](https://github.com/primefaces/primeng) (21.x) and PrimeUIX
-(`@primeuix/themes`, `@primeuix/styles`, `@primeuix/utils`), and the icons of the password field are the ones of
+(`@primeuix/themes`, `@primeuix/styles`, `@primeuix/utils`), and the icons of the password field and the loading icon of the select are the ones of
 [PrimeIcons](https://github.com/primefaces/primeicons) 7.0.0 (Copyright (c) 2018-2021 PrimeTek), all of them under the following license:
 
 The MIT License (MIT)

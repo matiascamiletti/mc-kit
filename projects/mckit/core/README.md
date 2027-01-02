@@ -279,6 +279,38 @@ imports: [MCPopoverComponent],
 
 Las listas que el contenido abre en el `body`, como las de un select, son parte del panel: un click en ellas no lo cierra.
 
+### Select
+
+Campo para formularios de Angular que elige una opción de una lista. La lista va en el `body`, debajo del campo o, si no hay lugar, arriba.
+
+#### - Import component
+
+```ts
+imports: [MCSelectComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="country">Country</label>
+<mc-select inputId="country" formControlName="country" [options]="countries" optionLabel="name" optionValue="code" />
+```
+
+También funciona con `[(ngModel)]`.
+
+- `options`: las opciones. Pueden ser textos, números u objetos. Las que tienen `disabled: true` no se pueden elegir.
+- `optionLabel`: propiedad con el texto de cada opción (`label` por defecto). Puede ser una ruta, como `user.name`.
+- `optionValue`: propiedad que recibe el formulario. Sin ella recibe la opción entera o, si tampoco hay `optionLabel`, su `value`.
+- `placeholder`: texto mientras no hay nada elegido.
+- `inputId`: `id` del campo, para el `for` de su label. Si no tiene label, usar `ariaLabel` para darle un nombre para los lectores de pantalla.
+- `disabled`: lo deshabilita. En formularios reactivos, usar `control.disable()`.
+- `loading`: muestra que las opciones se están cargando, y la lista no se puede abrir.
+- `filter`: agrega un campo para buscar en la lista, sin distinguir mayúsculas ni acentos.
+- `(onChange)`: `{ value }`, cuando el usuario elige otra opción.
+- `(onFilter)`: `{ filter }`, cuando el usuario escribe en el buscador. Sirve para traer las opciones del servidor.
+
+Con el teclado: las flechas, Inicio y Fin recorren la lista, Enter, Espacio y Tab eligen, Escape la cierra, y al escribir va a la opción que empieza con ese texto.
+
 ### Toast
 
 Muestra mensajes por unos segundos en la esquina superior derecha de la pantalla, por encima de todo, incluso de las ventanas modales. Con el mouse o el foco encima, los mensajes se despliegan y esperan.
