@@ -50,6 +50,24 @@ describe('IftaCurrencyFieldComponent', () => {
     expect(component.field().config.appended).toBe('USD');
   });
 
+  it('should show dollars, and give a number or null to the form', () => {
+    const control = component.control()!;
+    const type = (text: string): void => {
+      input().focus();
+      input().select();
+      document.execCommand(text ? 'insertText' : 'delete', false, text);
+    };
+
+    expect(fixture.nativeElement.querySelector('p-inputnumber')).toBeNull();
+    expect([input().value, input().placeholder]).toEqual(['$50.00', '0.00']);
+
+    type('-1234.123456789');
+    expect([input().value, control.value]).toEqual(['-$1,234.123456789', -1234.123456789]);
+
+    type('');
+    expect([input().value, control.value]).toEqual(['', null]);
+  });
+
   it('should show a block before and after the field, without the input group of PrimeNG', () => {
     expect(fixture.nativeElement.querySelector('p-inputgroup, p-inputgroup-addon')).toBeNull();
     expect(texts()).toEqual(['$', 'USD']);

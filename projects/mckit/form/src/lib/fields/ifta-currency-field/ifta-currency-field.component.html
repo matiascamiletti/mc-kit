@@ -3,7 +3,8 @@
         <span class="mc-input-group-addon">{{ extra().prepended }}</span>
     }
     <div class="mc-ifta-label">
-        <p-inputnumber inputId="{{field().key}}" class="w-full" [formControl]="control()!" [maxFractionDigits]="9" placeholder="0.00" mode="currency" currency="USD" locale="en-US" />
+        <input type="text" id="{{field().key}}" class="mc-input-text mc-input-text-ifta w-full" placeholder="0.00"
+            mcInputNumber currency="USD" [maxFractionDigits]="9" [formControl]="control()!" />
         <label for="{{field().key}}">{{field().config.label}}</label>
     </div>
     @if (extra().appended) {
