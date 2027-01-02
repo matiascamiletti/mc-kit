@@ -4,8 +4,11 @@
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@mckit/loader": "^22.0.1",
-    "@primeuix/themes": "^3.1.1"
+    "@mckit/loader": "^22.0.1"
+  },
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./tailwind.css": "./tailwind.css"
   },
   "dependencies": {
     "tslib": "^2.6.2"

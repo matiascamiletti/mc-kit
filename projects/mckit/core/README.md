@@ -7,6 +7,8 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
 - [Installation](#installation)
   - [1. Install libraries](#1-install-libraries)
   - [2. Add Styles](#2-add-styles)
+  - [3. Animations](#3-animations)
+  - [4. Theme](#4-theme)
 - [Components](#components)
   - [Card](#card)
   - [Color picker](#color-picker)
@@ -35,9 +37,8 @@ Esto se encarga de ejecutar todos los pasos, si no hubo error, ya ha dejado todo
 ### 1. Install libraries
 
 ```bash
-npm install --save @mckit/core @mckit/loader primeng @primeuix/themes primeicons @ngx-pwa/local-storage@20
+npm install --save @mckit/core @mckit/loader primeicons @ngx-pwa/local-storage@22
 npm install tailwindcss @tailwindcss/postcss postcss --force
-npm i tailwindcss-primeui --save
 ```
 
 Configure PostCSS Plugins: ".postcssrc.json"
@@ -56,6 +57,10 @@ Configure PostCSS Plugins: ".postcssrc.json"
 ```scss
 @use "tailwindcss";
 @use "primeicons/primeicons.css";
+@use "@mckit/core/theme.css";
+@use "@mckit/core/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 body, html {
     height: 100%;
@@ -64,48 +69,52 @@ body, html {
 }
 ```
 
-### 3. Configure your template paths
-Add the paths to all of your template files in your tailwind.config.js file.
-
-```js
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-    // ...
-    plugins: [require('tailwindcss-primeui')]
-};
-```
-
-### 4. Configure PrimeNg
+### 3. Animations
 
 Open the "app.config.ts" and add lines:
 
 ```ts
-
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     // Others providers
     // ....
 
-    provideAnimationsAsync(),
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-        options: {
-          prefix: 'p',
-          darkModeSelector: '.my-app-dark',
-          cssLayer: false
-        }
-      }
-    })
+    provideAnimationsAsync()
   ]
 };
-
-
 ```
+
+### 4. Theme
+
+`theme.css` tiene las variables `--p-*` que dan los colores y las medidas a los componentes. Son las mismas que las del tema Aura, y no hace falta PrimeNG. `tailwind.css` suma esos colores como clases de Tailwind CSS: `bg-primary`, `bg-surface-0`, `text-muted-color`, etc. Las usan `@mckit/auth` y `@mckit/form`.
+
+Para cambiar el tema, declará las variables en tus estilos, después de importarlo:
+
+```css
+:root {
+  /* El color principal: de 50 a 950 */
+  --p-primary-50: var(--p-blue-50);
+  --p-primary-100: var(--p-blue-100);
+  --p-primary-200: var(--p-blue-200);
+  --p-primary-300: var(--p-blue-300);
+  --p-primary-400: var(--p-blue-400);
+  --p-primary-500: var(--p-blue-500);
+  --p-primary-600: var(--p-blue-600);
+  --p-primary-700: var(--p-blue-700);
+  --p-primary-800: var(--p-blue-800);
+  --p-primary-900: var(--p-blue-900);
+  --p-primary-950: var(--p-blue-950);
+
+  /* Un solo componente */
+  --p-button-border-radius: 0;
+}
+```
+
+El modo oscuro se activa con la clase `dark` en `<html>`. Para usar otra clase: `.my-app-dark { color-scheme: dark; }`. Para seguir al sistema: `:root { color-scheme: light dark; }`. El `@custom-variant dark` de arriba tiene que usar el mismo criterio.
+
+Si tu aplicación sigue usando PrimeNG, no importes `theme.css`: los componentes toman el tema de PrimeNG.
 
 ## Components
 

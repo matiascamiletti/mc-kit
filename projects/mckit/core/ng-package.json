@@ -1,7 +1,7 @@
 {
   "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../../dist/mckit/core",
-  "assets": ["THIRD-PARTY-NOTICES.md"],
+  "assets": ["THIRD-PARTY-NOTICES.md", "theme.css", "tailwind.css"],
   "lib": {
     "entryFile": "src/public-api.ts"
   }
