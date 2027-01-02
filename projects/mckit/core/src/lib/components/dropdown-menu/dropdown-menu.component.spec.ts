@@ -1,9 +1,20 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { MenuItem } from 'primeng/api';
+import { provideRouter, QueryParamsHandling, Router } from '@angular/router';
 import { MCDropdownMenuItem } from '../../entities/mc-dropdown-menu-item';
 import { MCDropdownMenuComponent } from './dropdown-menu.component';
+
+/** The items of PrimeNG, which applications may still have: they have to be valid without changing them. */
+interface MenuItem {
+  label?: string;
+  icon?: string;
+  command?(event: { originalEvent?: Event; item?: MenuItem; index?: number }): void;
+  items?: MenuItem[];
+  separator?: boolean;
+  routerLink?: any;
+  queryParamsHandling?: QueryParamsHandling;
+  [key: string]: any;
+}
 
 @Component({
   imports: [MCDropdownMenuComponent],

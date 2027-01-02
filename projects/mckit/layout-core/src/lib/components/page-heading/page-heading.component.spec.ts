@@ -1,8 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { MenuItem } from 'primeng/api';
 import { MCBreadcrumbItem } from '../../entities/breadcrumb-item';
 import { MCPageHeadingComponent } from './page-heading.component';
+
+/** The items of PrimeNG, which applications may still have: they have to be valid without changing them. */
+interface MenuItem {
+  label?: string;
+  icon?: string;
+  command?(event: { originalEvent?: Event; item?: MenuItem; index?: number }): void;
+  tooltipOptions?: { tooltipLabel?: string; showDelay?: number };
+  [key: string]: any;
+}
 
 describe('MCPageHeadingComponent', () => {
   let component: MCPageHeadingComponent;

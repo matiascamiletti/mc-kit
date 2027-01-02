@@ -6,8 +6,7 @@
     "@angular/core": "^22.0.0",
     "@mckit/core": "^22.0.0",
     "@mckit/layout-core": "^22.0.0",
-    "@mckit/loader": "^22.0.1",
-    "primeng": "^22.0.0"
+    "@mckit/loader": "^22.0.1"
   },
   "dependencies": {
     "tslib": "^2.6.2"
