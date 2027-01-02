@@ -1,0 +1,15 @@
+@let question = confirmation();
+<mc-dialog panelRole="alertdialog" ariaLabel="Confirmation" [ariaDescribedby]="messageId" [header]="question.header" [footer]="buttons"
+  [visible]="visible()" (visibleChange)="answer('reject')">
+  <div class="mc-confirm-dialog">
+    @if (question.icon) {
+      <span class="mc-confirm-dialog-icon" [class]="question.icon" aria-hidden="true"></span>
+    }
+    <span class="mc-confirm-dialog-message" [id]="messageId" [innerHTML]="question.message"></span>
+  </div>
+</mc-dialog>
+
+<ng-template #buttons>
+  <button type="button" class="mc-button mc-button-text-primary" (click)="answer('reject')">{{ question.rejectLabel || 'No' }}</button>
+  <button type="button" class="mc-button mc-button-primary" data-autofocus (click)="answer('accept')">{{ question.acceptLabel || 'Yes' }}</button>
+</ng-template>

@@ -260,6 +260,20 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS or your tests use this menu: `p-menu` and the `.p-menu*` classes are no longer there. Use `.mc-dropdown-menu` and `.mc-dropdown-menu-item`, which are in the `body`. CSS for the `.topbar-avatar` class still works.
   - Only if your preset customizes the `menu` component, or is not based on Aura: declare the variables you need in your CSS, as explained above, with the names of `tieredmenu`. For example: `:root { --p-tieredmenu-border-radius: 0; }`.
   - Only if you use the `cssLayer` option of PrimeNG: this menu is not in that layer, so your CSS has to be stronger.
+- **Done:** the window that asks the user before deleting is now the `<mc-confirm-dialog>` component of `@mckit/core`, with its service, `MCConfirmationService`. `@mckit/odata` (`<mc-odata-page>`, `<mc-odata-grid-page>`, `MCOdataTableComponent` and `MCOdataSignalTableComponent`) use them instead of `p-confirmdialog` and `ConfirmationService`. It works and looks the same, but the text of its buttons is now centered. Update `@mckit/core` and `@mckit/odata` together.
+  - If you only use `<mc-odata-page>` or `<mc-odata-grid-page>`: there is nothing to change.
+  - **If you have components that extend `MCOdataTableComponent` or `MCOdataSignalTableComponent`, you have to change them:** they now ask with `MCConfirmationService`, so a `<p-confirmdialog>` no longer opens and nothing is deleted. The build does not warn about it; in development, the console does. In each one:
+    1. In the template, change `<p-confirmdialog />` to `<mc-confirm-dialog />`. If the `<p-confirmdialog />` is in the main component of your application, change it there.
+    2. In the `imports` of the component that has it, change `ConfirmDialogModule` to `MCConfirmDialogComponent`, of `@mckit/core`.
+    3. Remove `ConfirmationService` from its `providers`, unless you use it for something else. `MCConfirmationService` does not need a provider.
+  - Only if you use the `confirmationService` of these components or pages: it is now an `MCConfirmationService`. `confirm({ message, header, icon, acceptLabel, rejectLabel, accept, reject })` works as before, and the build tells you which other options to remove. `acceptIcon: 'none'`, `rejectIcon: 'none'` and `rejectButtonStyleClass: 'p-button-text'` are not needed: it already looks like that. It has no `close()`.
+  - Only if your application translates PrimeNG (`accept` and `reject` of its `translation` option): the buttons of this window now say `Yes` and `No`. To change them, use `acceptLabel` and `rejectLabel` in your own questions, or override `onClickRemove` or `onRemoveConfirm`.
+  - Only if your tests provide a `ConfirmationService` for these components: provide `MCConfirmationService` instead, or nothing.
+  - You can still use `p-confirmdialog` and `ConfirmationService` for your own questions. To use the new one, see the [README of `@mckit/core`](./projects/mckit/core/README.md#confirm-dialog).
+  - The window can no longer be moved by its title. When it closes, the focus of the keyboard goes back to where it was.
+  - Only if your CSS or your tests use this window: the `.p-confirmdialog*` and `.p-dialog*` classes are no longer there. Use `.mc-confirm-dialog`, `.mc-confirm-dialog-icon` and `.mc-confirm-dialog-message`, or the variables of the theme, for example `:root { --p-confirmdialog-icon-size: 2rem; }`.
+  - Only if your preset customizes the `confirmdialog`, `dialog` or `button` components, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this window is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -271,7 +285,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-dropdown-menu`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-dropdown-menu`, `mc-confirm-dialog`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |

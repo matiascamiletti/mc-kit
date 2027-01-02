@@ -10,6 +10,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
 - [Components](#components)
   - [Card](#card)
   - [Color picker](#color-picker)
+  - [Confirm dialog](#confirm-dialog)
   - [Date picker](#date-picker)
   - [Dialog](#dialog)
   - [Dialog service](#dialog-service)
@@ -183,6 +184,50 @@ El valor del formulario es un texto `#rrggbb`, en minúsculas. También lee `rrg
 
 Con el teclado: Enter, Espacio o la flecha abajo abren el panel. Ahí Tab pasa de un control al otro, las flechas cambian el color de a 1 (de a 10 con Shift, o con Re Pág y Av Pág), y Enter o Escape cierran.
 
+### Confirm dialog
+
+Ventana que le pregunta al usuario antes de hacer algo, por ejemplo borrar. Es como la de [Dialog](#dialog), con dos botones.
+
+#### - Import component
+
+```ts
+imports: [MCConfirmDialogComponent],
+```
+
+#### - HTML
+
+Una sola vez en la página, por ejemplo en el componente principal de la app:
+
+```html
+<mc-confirm-dialog />
+```
+
+#### - Ask
+
+No hace falta agregar el servicio en `providers`.
+
+```ts
+confirmationService = inject(MCConfirmationService);
+
+remove(user: User) {
+  this.confirmationService.confirm({
+    header: 'Delete user',
+    message: 'Are you sure?',
+    icon: 'pi pi-exclamation-triangle',
+    accept: () => this.delete(user),
+  });
+}
+```
+
+- `message`: la pregunta. Puede tener HTML, que Angular limpia.
+- `header`: título.
+- `icon`: clases del ícono.
+- `acceptLabel` y `rejectLabel`: textos de los botones. Por defecto, `Yes` y `No`.
+- `accept`: lo que se hace si acepta.
+- `reject`: lo que se hace si no acepta, o si cierra la ventana con la X o con Escape.
+
+El foco empieza en el botón que acepta. Si un componente tiene su propio `<mc-confirm-dialog />` y la app también tiene uno, agregar `providers: [MCConfirmationService]` en ese componente: si no, la pregunta aparece en los dos.
+
 ### Date picker
 
 Campo de fecha para formularios de Angular. La fecha se escribe o se elige en un calendario, que se abre con el foco y va en el `body`.
@@ -241,6 +286,9 @@ imports: [MCDialogComponent],
 - `dismissableMask`: si también se cierra con un click afuera. Por defecto, `false`.
 - `footer`: un `<ng-template>` que va debajo del contenido y no se mueve con su scroll, por ejemplo para los botones.
 - `panelClass` y `panelStyle`: clases y estilos de la ventana, que está en el `body`.
+- `panelRole`: `dialog` (por defecto) o `alertdialog`, si el usuario tiene que responder algo.
+- `ariaDescribedby`: el `id` del elemento que la describe, para los lectores de pantalla.
+- Al abrirla, el foco va al primer elemento del contenido, o al que tenga el atributo `data-autofocus`.
 - `close()`: la cierra.
 
 Las listas que el contenido abre en el `body`, como las de un select, se ven por encima. Por eso no es un `<dialog>` nativo: el navegador las dejaría detrás.

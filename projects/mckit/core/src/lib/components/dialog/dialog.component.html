@@ -1,8 +1,8 @@
 @if (visible()) {
   <div #mask class="mc-dialog-mask" [attr.data-position]="position()" (mousedown)="onMaskPress($event)" animate.leave="mc-dialog-leave">
     <span tabindex="0" aria-hidden="true" (focus)="onEdgeFocus($event, 'start')"></span>
-    <div #panel role="dialog" aria-modal="true" tabindex="-1" class="mc-dialog" [class]="panelClass()" [style]="panelStyle()" [style.width]="width()"
-      [attr.aria-labelledby]="header() ? titleId : null" [attr.aria-label]="header() ? null : ariaLabel()">
+    <div #panel [attr.role]="panelRole()" aria-modal="true" tabindex="-1" class="mc-dialog" [class]="panelClass()" [style]="panelStyle()" [style.width]="width()"
+      [attr.aria-labelledby]="header() ? titleId : null" [attr.aria-label]="header() ? null : ariaLabel()" [attr.aria-describedby]="ariaDescribedby()">
       @if (header() || closable()) {
         <div class="mc-dialog-header">
           <span class="mc-dialog-title" [id]="titleId">{{ header() }}</span>

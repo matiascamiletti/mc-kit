@@ -1,0 +1,26 @@
+@import "../../styles/button.css";
+@source inline("mc-button mc-button-primary mc-button-text-primary");
+
+/* The page is laid out as if this element was not there. */
+:host {
+  display: contents;
+}
+
+/* Here and below, each value is the one of the theme of the application (`--p-*`) or a default one. */
+.mc-confirm-dialog {
+  display: flex;
+  align-items: center;
+  gap: var(--p-confirmdialog-content-gap, 0.875rem);
+}
+
+.mc-confirm-dialog-icon {
+  flex-shrink: 0;
+  color: var(--p-confirmdialog-icon-color, var(--p-overlay-modal-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff))));
+  font-size: var(--p-confirmdialog-icon-size, 1.5rem);
+}
+
+.mc-confirm-dialog-message {
+  color: var(--p-confirmdialog-message-color, var(--p-content-color, light-dark(var(--p-surface-700, #334155), var(--p-surface-0, #fff))));
+  font-size: var(--p-confirmdialog-message-font-size, var(--p-typography-font-size, 0.875rem));
+  font-weight: var(--p-confirmdialog-message-font-weight, var(--p-typography-font-weight, 400));
+}

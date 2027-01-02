@@ -15,6 +15,8 @@ This abstract component provides a base for creating tables that interact with O
 
 Its errors are shown in the toast of `@mckit/core`: add `MCToastComponent` to the `imports` of your component and `<mc-toast />` to its template, unless the main component of your application already has one. `MCOdataSignalTableComponent` needs it too.
 
+`onRemoveConfirm(id)` asks the user before deleting, in the confirm dialog of `@mckit/core`: add `MCConfirmDialogComponent` to the `imports` of your component and `<mc-confirm-dialog />` to its template, unless the main component of your application already has one. Without it, nobody is asked and nothing is deleted.
+
 ### MCOdataSignalTableComponent
 
 Similar to `MCOdataTableComponent`, but uses Angular signals for state management.
