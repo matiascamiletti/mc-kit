@@ -37,6 +37,15 @@ describe('MenuComponent', () => {
     expect(links[1].textContent).toContain('Docs');
   });
 
+  it('should clip what does not fit in the links, without the ripple of PrimeNG', () => {
+    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    for (const link of links) {
+      expect(link).toHaveClass('relative');
+      expect(link).toHaveClass('overflow-hidden');
+      expect(link).not.toHaveClass('p-ripple');
+    }
+  });
+
   it('should call onClickItem when a link is clicked', () => {
     const spy = spyOn(component, 'onClickItem').and.callThrough();
     const firstLink: HTMLElement = fixture.nativeElement.querySelector('a');
