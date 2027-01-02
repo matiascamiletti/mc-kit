@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MCSelectComponent } from '../components/select/select.component';
 
 /** The HTML inside of the fields of PrimeNG comes from another component, so it does not have the attribute of this one. */
 @Component({
   selector: 'mc-test-other-field',
   changeDetection: ChangeDetectionStrategy.Eager,
-  template: `<span class="p-select-label">One</span><span class="p-multiselect-label">Two</span><input class="p-inputtext" />`
+  template: `<span class="p-multiselect-label">Two</span><input class="p-inputtext" />`
 })
 class OtherField {}
 
 @Component({
-  imports: [OtherField],
+  imports: [OtherField, MCSelectComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: '@import "./input-text.css"; @import "./ifta-label.css";',
   template: `
@@ -19,6 +20,7 @@ class OtherField {}
       <label for="name">Name</label>
     </div>
     <div id="area" class="mc-ifta-label"><textarea></textarea><label>Area</label></div>
+    <div id="select" class="mc-ifta-label"><mc-select inputId="option" [options]="['One']" /><label for="option">Option</label></div>
     <div id="other" class="mc-ifta-label"><mc-test-other-field /><label>Other</label></div>`
 })
 class IftaLabelPage {}
@@ -49,9 +51,9 @@ describe('ifta-label.css', () => {
     expect(getComputedStyle(find('#own > label')).right).toBe('10px');
   });
 
-  it('should leave room for the label in the fields of PrimeNG', () => {
-    ['.p-select-label', '.p-multiselect-label', '.p-inputtext'].forEach((selector) => {
-      const { paddingTop, paddingBottom } = getComputedStyle(find(`#other ${selector}`));
+  it('should leave room for the label in the select and in the fields of PrimeNG', () => {
+    ['#option', '#other .p-multiselect-label', '#other .p-inputtext'].forEach((selector) => {
+      const { paddingTop, paddingBottom } = getComputedStyle(find(selector));
       expect([paddingTop, paddingBottom]).withContext(selector).toEqual(['18px', '6px']);
     });
   });
@@ -66,14 +68,19 @@ describe('ifta-label.css', () => {
     find('#other input').focus();
     expect([color('own'), color('area'), color('other')]).toEqual([normal, normal, focused]);
 
-    find('#other input').blur();
+    find('#option').focus();
+    expect([color('select'), color('other')]).toEqual([focused, normal]);
+    find('#option').setAttribute('aria-expanded', 'true');
+    find('#option').blur();
+    expect(color('select')).withContext('open').toBe(focused);
+
     find('mc-test-other-field').classList.add('p-inputwrapper-focus');
     expect(color('other')).toBe(focused);
   });
 
   it('should show the error in the label, unless the field has the focus', () => {
     find('#name').setAttribute('aria-invalid', 'true');
-    find('#other .p-select-label').classList.add('p-invalid');
+    find('#other .p-multiselect-label').classList.add('p-invalid');
     expect([color('own'), color('area'), color('other')]).toEqual([invalid, normal, invalid]);
 
     find('#name').focus();
@@ -97,7 +104,8 @@ describe('ifta-label.css', () => {
     page.style.cssText += `--p-iftalabel-color: rgb(2, 2, 2); --p-iftalabel-position-x: 5px; --p-iftalabel-focus-color: rgb(3, 3, 3);
       --p-iftalabel-input-padding-top: 30px;`;
     expect([color('own'), getComputedStyle(find('#own > label')).left]).toEqual(['rgb(2, 2, 2)', '5px']);
-    expect(getComputedStyle(find('#other .p-select-label')).paddingTop).toBe('30px');
+    expect(getComputedStyle(find('#other .p-multiselect-label')).paddingTop).toBe('30px');
+    expect(getComputedStyle(find('#option')).paddingTop).toBe('30px');
     find('#name').focus();
     expect(color('own')).toBe('rgb(3, 3, 3)');
   });
