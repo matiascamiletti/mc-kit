@@ -1,0 +1,94 @@
+/*
+ * The checkbox of the libraries, as plain HTML: `<input type="checkbox" class="mc-checkbox">`. It is a native one, so it works
+ * with Angular forms and with its `<label>`. With `aria-invalid="true"` it has the border of a field with an error.
+ *
+ * Each component that has one imports this file in its stylesheet, so it is compiled along with the package and only
+ * reaches that component: applications have nothing to configure. A change here reaches the applications when each library
+ * that imports this file is published again.
+ *
+ * Each value is the one of the theme of the application (`--p-*`) or a default one. These rules are stronger than the ones of
+ * `input-text.css`: the CSS that an application has for its text fields, like `.my-form input { width: 100% }`, did not
+ * change the box of PrimeNG either.
+ */
+.mc-checkbox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--p-checkbox-width, 1.125rem);
+  height: var(--p-checkbox-height, 1.125rem);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--p-checkbox-border-color, var(--p-form-field-border-color, light-dark(#cbd5e1, #52525b)));
+  border-radius: var(--p-checkbox-border-radius, var(--p-border-radius-sm, 4px));
+  outline-color: transparent;
+  background: var(--p-checkbox-background, var(--p-form-field-background, light-dark(#fff, #09090b)));
+  box-shadow: var(--p-checkbox-shadow, var(--p-form-field-shadow, 0 1px 2px 0 rgb(18 18 23 / 5%)));
+  vertical-align: bottom;
+  appearance: none;
+  cursor: pointer;
+  transition: var(--p-checkbox-transition-duration, var(--p-form-field-transition-duration, var(--p-transition-duration, 0.2s))) ease;
+  transition-property: background, border-color, box-shadow, outline-color;
+}
+
+.mc-checkbox:enabled:hover {
+  border-color: var(--p-checkbox-hover-border-color, var(--p-form-field-hover-border-color, light-dark(#94a3b8, #71717a)));
+}
+
+.mc-checkbox:checked {
+  border-color: var(--p-checkbox-checked-border-color, var(--p-primary-color, light-dark(#10b981, #34d399)));
+  background: var(--p-checkbox-checked-background, var(--p-primary-color, light-dark(#10b981, #34d399)));
+  color: var(--p-checkbox-icon-checked-color, var(--p-primary-contrast-color, light-dark(#fff, #18181b)));
+}
+
+/* The tick is a shape and not an image, so it also works where the security policy of the application blocks `data:` images. */
+.mc-checkbox:checked::before {
+  content: "";
+  width: var(--p-checkbox-icon-size, 0.75rem);
+  height: var(--p-checkbox-icon-size, 0.75rem);
+  background: currentcolor;
+  clip-path: polygon(
+    12.65% 49.85%, 10% 48.75%, 7.35% 49.85%, 6.25% 52.5%, 7.35% 55.15%,
+    32.35% 80.15%, 35% 81.25%, 37.65% 80.15%,
+    92.65% 25.15%, 93.75% 22.5%, 92.65% 19.85%, 90% 18.75%, 87.35% 19.85%,
+    35% 72.2%
+  );
+}
+
+.mc-checkbox:checked:enabled:hover {
+  border-color: var(--p-checkbox-checked-hover-border-color, var(--p-primary-hover-color, light-dark(#059669, #6ee7b7)));
+  background: var(--p-checkbox-checked-hover-background, var(--p-primary-hover-color, light-dark(#059669, #6ee7b7)));
+  color: var(--p-checkbox-icon-checked-hover-color, var(--p-primary-contrast-color, light-dark(#fff, #18181b)));
+}
+
+.mc-checkbox:enabled:focus-visible {
+  border-color: var(--p-checkbox-focus-border-color, var(--p-form-field-border-color, light-dark(#cbd5e1, #52525b)));
+  outline: var(--p-checkbox-focus-ring-width, var(--p-focus-ring-width, 1px))
+    var(--p-checkbox-focus-ring-style, var(--p-focus-ring-style, solid))
+    var(--p-checkbox-focus-ring-color, var(--p-focus-ring-color, var(--p-primary-color, light-dark(#10b981, #34d399))));
+  outline-offset: var(--p-checkbox-focus-ring-offset, var(--p-focus-ring-offset, 2px));
+  box-shadow: var(--p-checkbox-focus-ring-shadow, var(--p-focus-ring-shadow, none));
+}
+
+.mc-checkbox:checked:enabled:focus-visible {
+  border-color: var(--p-checkbox-checked-focus-border-color, var(--p-primary-color, light-dark(#10b981, #34d399)));
+}
+
+.mc-checkbox[aria-invalid="true"] {
+  border-color: var(--p-checkbox-invalid-border-color, var(--p-form-field-invalid-border-color, light-dark(#f87171, #fca5a5)));
+}
+
+.mc-checkbox:disabled {
+  border-color: var(--p-checkbox-checked-disabled-border-color, var(--p-form-field-border-color, light-dark(#cbd5e1, #52525b)));
+  background: var(--p-checkbox-disabled-background, var(--p-form-field-disabled-background, light-dark(#e2e8f0, #3f3f46)));
+  color: var(--p-checkbox-icon-disabled-color, var(--p-form-field-disabled-color, light-dark(#64748b, #a1a1aa)));
+  cursor: default;
+}
+
+/* The high contrast mode of the system replaces the backgrounds, and the tick is one. */
+@media (forced-colors: active) {
+  .mc-checkbox:checked::before {
+    background: CanvasText;
+  }
+}
