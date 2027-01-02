@@ -18,6 +18,7 @@ export * from './lib/entities/mc-dialog-ref';
 export * from './lib/entities/mc-select';
 export * from './lib/entities/mc-multi-select';
 export * from './lib/entities/mc-dropdown-menu-item';
+export * from './lib/entities/mc-confirmation';
 
 /**
  * Services
@@ -30,6 +31,7 @@ export * from './lib/services/api-rest-dto-http.service';
 export * from './lib/services/api-rest-dto-parent-http.service';
 export * from './lib/services/mc-toast.service';
 export * from './lib/services/mc-dialog.service';
+export * from './lib/services/mc-confirmation.service';
 
 /**
  * Directives
@@ -55,6 +57,7 @@ export * from './lib/components/toast/toast.component';
 export * from './lib/components/popover/popover.component';
 export * from './lib/components/dropdown-menu/dropdown-menu.component';
 export * from './lib/components/dialog/dialog.component';
+export * from './lib/components/confirm-dialog/confirm-dialog.component';
 export * from './lib/components/password/password.component';
 export * from './lib/components/select/select.component';
 export * from './lib/components/multi-select/multi-select.component';

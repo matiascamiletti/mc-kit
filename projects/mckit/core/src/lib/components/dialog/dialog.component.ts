@@ -33,6 +33,10 @@ export class MCDialogComponent {
   readonly header = input<string>();
   /** Its name for screen readers, when it has no title. */
   readonly ariaLabel = input<string>();
+  /** The id of the element that describes it, for screen readers. */
+  readonly ariaDescribedby = input<string>();
+  /** `alertdialog` when the user has to answer something before going on. */
+  readonly panelRole = input<'dialog' | 'alertdialog'>('dialog');
   /** Any CSS width. Without it, the dialog is as wide as its content. */
   readonly width = input<string>();
   readonly position = input<MCDialogPosition>('center');
@@ -126,6 +130,12 @@ export class MCDialogComponent {
   /** A field can open its list as soon as it gets the focus, and while the dialog grows the list would be out of place. */
   private focusWhenStill(signal: AbortSignal): void {
     const panel = this.panel()?.nativeElement;
+    // Unless the content says which element gets it, with `data-autofocus`: that one is ready from the start.
+    const chosen = panel?.querySelector<HTMLElement>('[data-autofocus]');
+    if (chosen) {
+      chosen.focus();
+      return;
+    }
     // The tests of an application may run without a real browser.
     const animations = panel?.getAnimations?.() ?? [];
     if (!panel || !animations.length) {

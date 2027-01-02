@@ -14,6 +14,9 @@ import { MCDialogComponent } from './dialog.component';
         <input class="first">
         <button type="button" class="last" (click)="inner.set(true)">Last</button>
       }
+      @if (hasChosen()) {
+        <button type="button" class="chosen" data-autofocus>Chosen</button>
+      }
       <p>Text</p>
       <mc-dialog [(visible)]="inner" ariaLabel="Inner">Inside</mc-dialog>
     </mc-dialog>
@@ -30,6 +33,7 @@ class TestDialogHostComponent {
   readonly dismissable = signal(false);
   readonly hasFields = signal(true);
   readonly hasFooter = signal(false);
+  readonly hasChosen = signal(false);
 }
 
 describe('MCDialogComponent', () => {
@@ -77,6 +81,17 @@ describe('MCDialogComponent', () => {
     expect(panel().offsetWidth).toBe(300);
     expect(panel().parentElement!.style.zIndex).toBe('1000');
     expect(document.body.style.overflow).toBe('hidden');
+  });
+
+  it('should give the focus to the element that its content chooses', () => {
+    open();
+    expect(document.activeElement).toBe(find('.first'));
+    find('[aria-label="Close"]').click();
+    fixture.detectChanges();
+
+    host.hasChosen.set(true);
+    open();
+    expect(document.activeElement).toBe(find('.chosen'));
   });
 
   it('should close with its button, and give back the scroll and the focus', () => {
