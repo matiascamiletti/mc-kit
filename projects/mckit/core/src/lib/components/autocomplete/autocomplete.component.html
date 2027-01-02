@@ -1,0 +1,36 @@
+<input #field type="text" class="mc-input-text mc-autocomplete-input" role="combobox" aria-autocomplete="list" autocomplete="off"
+  [class.mc-autocomplete-input-icon]="isSearching() || (showClear() && text())" [attr.id]="inputId()" [attr.aria-label]="ariaLabel()"
+  [attr.placeholder]="placeholder()" [attr.aria-expanded]="isOpen()" [attr.aria-controls]="isOpen() ? listId : null"
+  [attr.aria-activedescendant]="activeId()" [attr.aria-invalid]="isInvalid || null" [attr.aria-busy]="isSearching() || null"
+  [disabled]="isDisabled()" [value]="text()" (input)="onInput(field.value)" (keydown)="onKeydown($event)" (blur)="onBlur()" />
+
+@if (isSearching()) {
+  <svg class="mc-autocomplete-icon mc-select-spinner" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true">
+    <path d="M12,21A9,9,0,1,1,18.18,5.45a.75.75,0,0,1,0,1.06.74.74,0,0,1-1.06,0A7.51,7.51,0,1,0,19.5,12,.75.75,0,0,1,21,12,9,9,0,0,1,12,21Z" />
+  </svg>
+} @else if (showClear() && text() && !isDisabled()) {
+  <!-- With the keyboard, and for screen readers, the text is deleted in the field, which does not lose the focus with the click. -->
+  <svg class="mc-autocomplete-icon mc-autocomplete-clear" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
+    (mousedown)="$event.preventDefault()" (click)="onClear()">
+    <path d="M15.53 4.47a.75.75 0 0 1 0 1.06L11.06 10l4.47 4.47a.75.75 0 0 1-1.06 1.06L10 11.06l-4.47 4.47a.75.75 0 0 1-1.06-1.06L8.94 10 4.47 5.53a.75.75 0 0 1 1.06-1.06L10 8.94l4.47-4.47a.75.75 0 0 1 1.06 0Z" />
+  </svg>
+}
+
+<span class="mc-select-status" role="status">
+  {{ !isOpen() ? '' : visibleOptions().length ? visibleOptions().length + ' results available' : 'No results found' }}
+</span>
+
+@if (isOpen()) {
+  <div #panel class="mc-select-panel" animate.leave="mc-select-panel-leave">
+    <!-- A click in the list, or in its scrollbar, does not take the focus from the field. -->
+    <ul #list class="mc-select-list" role="listbox" aria-label="Options" tabindex="-1" [id]="listId" (mousedown)="$event.preventDefault()">
+      @for (option of visibleOptions(); track $index) {
+        <li class="mc-select-option" role="option" aria-selected="false" [id]="listId + '-' + $index"
+          [class.mc-select-option-active]="$index === activeIndex()" [attr.aria-disabled]="option.isDisabled || null"
+          (click)="choose(option)" (mouseenter)="activeIndex.set(option.isDisabled ? activeIndex() : $index)">{{ option.label }}</li>
+      } @empty {
+        <li class="mc-select-empty" role="option" aria-disabled="true" aria-selected="false">No results found</li>
+      }
+    </ul>
+  </div>
+}

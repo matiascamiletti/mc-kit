@@ -1,0 +1,52 @@
+@import "../select/option-list.css";
+@import "../../styles/input-text.css";
+
+:host {
+  display: inline-flex;
+  position: relative;
+}
+
+.mc-autocomplete-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* Room for the icon at the end. */
+.mc-autocomplete-input-icon.mc-input-text {
+  padding-inline-end: calc(var(--p-form-field-padding-x, 0.625rem) * 2 + var(--p-icon-size, 0.875rem));
+}
+
+.mc-autocomplete-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--p-autocomplete-padding-x, var(--p-form-field-padding-x, 0.625rem));
+  width: var(--p-icon-size, 0.875rem);
+  height: var(--p-icon-size, 0.875rem);
+  margin-top: calc(var(--p-icon-size, 0.875rem) / -2);
+}
+
+.mc-autocomplete-clear {
+  color: var(--p-form-field-icon-color, light-dark(#94a3b8, #a1a1aa));
+  cursor: pointer;
+}
+
+/* The theme of this field has its own variables for the list: each one takes the place of the one of the select. */
+.mc-select-panel {
+  --p-select-overlay-border-color: var(--p-autocomplete-overlay-border-color);
+  --p-select-overlay-border-radius: var(--p-autocomplete-overlay-border-radius);
+  --p-select-overlay-background: var(--p-autocomplete-overlay-background);
+  --p-select-overlay-shadow: var(--p-autocomplete-overlay-shadow);
+  --p-select-overlay-color: var(--p-autocomplete-overlay-color);
+  --p-select-list-gap: var(--p-autocomplete-list-gap);
+  --p-select-list-padding: var(--p-autocomplete-list-padding);
+  --p-select-option-padding: var(--p-autocomplete-option-padding);
+  --p-select-option-font-size: var(--p-autocomplete-option-font-size);
+  --p-select-option-font-weight: var(--p-autocomplete-option-font-weight);
+  --p-select-option-border-radius: var(--p-autocomplete-option-border-radius);
+  --p-select-option-color: var(--p-autocomplete-option-color);
+  --p-select-option-focus-background: var(--p-autocomplete-option-focus-background);
+  --p-select-option-focus-color: var(--p-autocomplete-option-focus-color);
+  --p-select-empty-message-padding: var(--p-autocomplete-empty-message-padding);
+}

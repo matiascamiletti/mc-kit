@@ -104,6 +104,37 @@ export const appConfig: ApplicationConfig = {
 
 ## Components
 
+### Autocomplete
+
+Campo de texto para formularios de Angular que sugiere opciones mientras se escribe. La lista va en el `body`, como la del [select](#select).
+
+#### - Import component
+
+```ts
+imports: [MCAutocompleteComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="city">City</label>
+<mc-autocomplete inputId="city" formControlName="city" [search]="searchCities" optionLabel="name" optionValue="id" />
+```
+
+```ts
+searchCities = (query: string) => this.http.get<City[]>('/cities', { params: { query } });
+```
+
+El formulario recibe lo que se va escribiendo y, al elegir una opción, su valor. Vacío queda en `null`.
+
+- `search`: función que recibe el texto y devuelve un `Observable` con las opciones. Se llama después de una pausa de 300 ms. Si se sigue escribiendo, la búsqueda anterior se cancela y su respuesta no se muestra. Los errores van al `ErrorHandler` de la aplicación.
+- `showClear`: botón para vaciar el campo.
+- `optionLabel`, `optionValue`, `placeholder`, `inputId`, `ariaLabel` y `disabled`: como en el select.
+
+Si el valor llega desde afuera y no es la opción entera, el campo muestra ese valor: no conoce el texto de su opción.
+
+Con el teclado: las flechas recorren la lista, Enter y Tab eligen, y Escape la cierra y deja el texto.
+
 ### Card
 
 Tarjeta con fondo y sombra para cualquier contenido, con título y subtítulo opcionales.
@@ -353,6 +384,30 @@ Con estas plantillas se cambia lo que muestra:
 Los lectores de pantalla siempre dicen el texto de las opciones, no el contenido de las plantillas.
 
 Con el teclado: las flechas, Inicio y Fin recorren la lista, Enter y Espacio agregan o quitan la opción, Shift con las flechas agrega varias, Ctrl + A las agrega todas, Tab pasa a la casilla y al buscador, y Escape cierra la lista.
+
+### Tags
+
+Campo para formularios de Angular donde se escribe una lista de textos.
+
+#### - Import component
+
+```ts
+imports: [MCTagsComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="keywords">Keywords</label>
+<mc-tags inputId="keywords" formControlName="keywords" />
+```
+
+El formulario recibe un array con los textos. No se agregan repetidos.
+
+- `placeholder`: texto mientras no hay ninguna etiqueta.
+- `inputId`, `ariaLabel` y `disabled`: como en el [select](#select).
+
+Con el teclado: Enter agrega lo escrito. Con el campo vacío, Backspace quita la última, y la flecha izquierda va a los botones de las etiquetas, donde Backspace, Supr, Enter o Espacio quitan la elegida.
 
 ### Toast
 

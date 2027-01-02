@@ -31,4 +31,17 @@ describe('TagsFieldComponent', () => {
     expect(component).toBeTruthy();
     expect(component.field().key).toBe('keywords');
   });
+
+  it('should show the tags, and give the form the ones that the user adds and removes', () => {
+    const element: HTMLElement = fixture.nativeElement;
+    const input = element.querySelector<HTMLInputElement>('input#keywords')!;
+    const labels = () => Array.from(element.querySelectorAll('.mc-tags-label')).map((label) => label.textContent);
+    expect(labels()).toEqual(['angular', 'testing']);
+
+    input.value = 'forms';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    element.querySelector<HTMLButtonElement>('button[aria-label="Remove angular"]')!.click();
+    fixture.detectChanges();
+    expect([component.control()?.value, labels()]).toEqual([['testing', 'forms'], ['testing', 'forms']]);
+  });
 });
