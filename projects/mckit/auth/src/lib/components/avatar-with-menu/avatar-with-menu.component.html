@@ -1,11 +1,12 @@
-<p-menu #menu [model]="items()" [popup]="true" [appendTo]="'body'" />
-@if (user() != undefined) {
-@if (user()!.photo != undefined && user()!.photo != '') {
-<mc-avatar [image]="user()!.photo" [label]="user()!.firstname" styleClass="topbar-avatar" [shape]="'circle'" [size]="'large'"
-  (click)="menu.toggle($event)" />
-} @else {
-<mc-avatar label="{{ user()! | initialName }}" styleClass="topbar-avatar" [shape]="'circle'" [size]="'large'"
-  (click)="menu.toggle($event)" />
-}
-
+@if (user(); as user) {
+  <button type="button" class="avatar-button" aria-label="User menu" aria-haspopup="menu"
+    [attr.aria-expanded]="menu.isOpen()" [attr.aria-controls]="menu.isOpen() ? menu.menuId : null"
+    (click)="menu.toggle($event)" (keydown.arrowdown)="openWithKey($event, menu)" (keydown.arrowup)="openWithKey($event, menu)">
+    @if (user.photo) {
+      <mc-avatar [image]="user.photo" [label]="user.firstname" styleClass="topbar-avatar" shape="circle" size="large" />
+    } @else {
+      <mc-avatar [label]="user | initialName" styleClass="topbar-avatar" shape="circle" size="large" />
+    }
+  </button>
+  <mc-dropdown-menu #menu ariaLabel="User menu" [items]="items()" />
 }
