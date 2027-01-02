@@ -1,13 +1,13 @@
 {
   "name": "@mckit/odata",
-  "version": "22.1.0",
+  "version": "22.1.1",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@mckit/core": "^22.1.0",
     "@mckit/filter": "^22.1.0",
     "@mckit/layout-core": "^22.1.0",
-    "@mckit/table": "^22.1.0",
+    "@mckit/table": "^22.1.1",
     "@mckit/loader": "^22.1.0"
   },
   "dependencies": {
