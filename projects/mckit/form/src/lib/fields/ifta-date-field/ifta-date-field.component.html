@@ -1,5 +1,5 @@
 <div class="mc-ifta-label">
-    <p-datepicker ngSkipHydration inputId="{{field().key}}" [formControl]="control()!" dateFormat="{{ field().config?.date_format }}"
-        appendTo="body" class="w-full" showIcon iconDisplay="input" dataType="string" />
+    <mc-date-picker class="w-full" [inputId]="field().key" [formControl]="control()!" [dateFormat]="field().config?.date_format"
+        [locale]="field().config?.locale" [firstDayOfWeek]="field().config?.first_day_of_week" />
     <label for="{{field().key}}">{{field().config.label}}</label>
 </div>
