@@ -5,7 +5,6 @@ import { MCPageTitleComponent } from '../../../../../mckit/layout-axis/src/publi
 import { OdataPageComponent } from '../odata-page/odata-page.component';
 import { MCActionsColumn, MCTdTemplateDirective, MCThTemplateDirective } from '../../../../../mckit/table/src/public-api';
 import { MCItemGridTemplateDirective, MCRightHeaderTemplateDirective } from '../../../../../mckit/odata/src/public-api';
-import { CheckboxModule } from 'primeng/checkbox';
 import { MCCardComponent } from '@mckit/core';
 
 @Component({
@@ -16,7 +15,7 @@ import { MCCardComponent } from '@mckit/core';
     MCOdataGridPage,
     MCItemGridTemplateDirective,
     MCCardComponent,
-    MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule
+    MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective
   ],
   templateUrl: './odata-grid-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,

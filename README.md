@@ -164,6 +164,13 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your preset customizes the `inputtext` component: declare the variables you need in your CSS, as explained above.
   - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `mc-ifta-currency-field { --p-inputtext-background: var(--p-form-field-filled-background); }`.
   - Only if you use the `cssLayer` option of PrimeNG: this field is not in that layer, so your CSS has to be stronger.
+- **Done:** the checkbox of the `CheckboxField` field, of `@mckit/form`, is now a native `<input type="checkbox">`, without `p-checkbox`. It works and looks the same, so no changes are needed when updating. `<mc-auth-sakai>` and `MCAuthSakaiSocialComponent`, of `@mckit/auth`, no longer load the one of PrimeNG, which they did not show.
+  - Only if the value of the field is not a boolean: the checkbox now follows the rule of Angular, so any value that JavaScript takes as true, such as `1` or the text `'false'`, shows it checked. Before, only `true` did. When the user changes it, the form still gets `true` or `false`.
+  - Only if your CSS or your tests use this field: `p-checkbox`, `.p-checkbox` and `.p-checkbox-box` are no longer there. Use `.mc-checkbox` in your tests, and the variables of the theme in your CSS, for example `lib-checkbox-field { --p-checkbox-border-radius: 0; }`.
+  - Only if your preset customizes the `checkbox` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `lib-checkbox-field { --p-checkbox-background: var(--p-form-field-filled-background); }`.
+  - Only if you use the `cssLayer` option of PrimeNG: this checkbox is not in that layer, so your CSS has to be stronger.
+  - Only if you have your own HTML with just the `p-checkbox` classes: use the `<p-checkbox>` component. PrimeNG only adds those styles to pages that show one of its own checkboxes, and the one of MC Kit no longer counts.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -309,6 +316,5 @@ npm run test
 
 - [Angular 22 Documentation](https://angular.dev)
 - [PrimeNG Components](https://primeng.org)
-- [PrimeNG Checkbox](https://primeng.org/checkbox)
 - [Apollo PrimeNG Template](https://apollo.primeng.org/)
 - [Angular Tutorial: First App](https://v17.angular.io/tutorial/first-app/first-app-lesson-10)

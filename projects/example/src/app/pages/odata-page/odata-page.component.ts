@@ -6,11 +6,10 @@ import { MCConfigFilter, MCFilter, MCItemFilter } from '../../../../../mckit/fil
 import { Observable, of } from 'rxjs';
 import { MCActionsColumn, MCTdTemplateDirective, MCThTemplateDirective } from '@mckit/table';
 import { TestService } from '../../services/test.service';
-import { CheckboxModule } from 'primeng/checkbox';
 
 @Component({
   selector: 'app-odata-page',
-  imports: [MCOdataPage, MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective, CheckboxModule],
+  imports: [MCOdataPage, MCThTemplateDirective, MCTdTemplateDirective, MCActionsColumn, MCRightHeaderTemplateDirective],
   templateUrl: './odata-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './odata-page.component.scss'
