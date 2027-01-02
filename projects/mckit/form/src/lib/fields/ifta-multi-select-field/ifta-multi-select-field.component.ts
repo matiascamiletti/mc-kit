@@ -1,7 +1,6 @@
 
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
-import { IftaLabelModule } from 'primeng/iftalabel';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCIftaField } from '../../entities/mc-ifta-field';
@@ -9,7 +8,7 @@ import { MCField } from '../../entities/mc-field';
 
 @Component({
   selector: 'mc-ifta-multi-select-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, MultiSelectModule],
+  imports: [ReactiveFormsModule, MultiSelectModule],
   templateUrl: './ifta-multi-select-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-multi-select-field.component.css'

@@ -1,3 +1,5 @@
+@import "../../../../../core/src/lib/styles/ifta-label.css";
+
 /*
  * A field with a block before or after it, which look like a single piece: only the two ends of the group are rounded.
  *
@@ -36,36 +38,36 @@
   border-end-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
 }
 
-/* The label and the number are still the ones of PrimeNG: they take the space that the blocks leave. */
-.mc-input-group > p-iftalabel {
+/* The number is still the one of PrimeNG: it takes the space that the blocks leave. */
+.mc-input-group > .mc-ifta-label {
   display: flex;
   align-items: stretch;
   width: 100%;
 }
 
-.mc-input-group > p-iftalabel > p-inputnumber,
-.mc-input-group > p-iftalabel > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label > p-inputnumber,
+.mc-input-group > .mc-ifta-label > p-inputnumber ::ng-deep > .p-inputtext {
   flex: 1 1 auto;
   width: 1%;
 }
 
-.mc-input-group > p-iftalabel > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label > p-inputnumber ::ng-deep > .p-inputtext {
   margin: 0;
   border-radius: 0;
 }
 
-.mc-input-group > p-iftalabel:first-child > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label:first-child > p-inputnumber ::ng-deep > .p-inputtext {
   border-start-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
   border-end-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
 }
 
-.mc-input-group > p-iftalabel:last-child > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label:last-child > p-inputnumber ::ng-deep > .p-inputtext {
   border-start-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
   border-end-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
 }
 
 /* The ring that some themes give to the field with the focus goes over the blocks, and the label over the field. */
-.mc-input-group > p-iftalabel > p-inputnumber:focus-within,
-.mc-input-group > p-iftalabel > label {
+.mc-input-group > .mc-ifta-label > p-inputnumber:focus-within,
+.mc-input-group > .mc-ifta-label > label {
   z-index: 1;
 }

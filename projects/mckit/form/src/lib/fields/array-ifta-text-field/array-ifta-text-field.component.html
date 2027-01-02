@@ -2,10 +2,10 @@
   @for (row of formArray().controls; track row; let i = $index) {
     <div>
       <div class="flex flex-row justify-between mc-array-group-form">
-        <p-iftalabel class="w-full">
+        <div class="mc-ifta-label w-full">
           <input id="{{field().key}}_{{i}}" class="mc-input-text mc-input-text-ifta w-full" [formControl]="row" />
           <label for="{{field().key}}_{{i}}">Param {{(i+1)}}</label>
-        </p-iftalabel>
+        </div>
         <button type="button" (click)="onClickRemove(i)" aria-label="Remove"
           class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round ml-3 shrink-0"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
       </div>

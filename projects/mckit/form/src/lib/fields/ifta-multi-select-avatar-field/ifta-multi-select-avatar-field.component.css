@@ -1,5 +1,7 @@
+@import "../../../../../core/src/lib/styles/ifta-label.css";
+
 :host,
-:host ::ng-deep p-iftalabel {
+.mc-ifta-label {
     display: block;
     width: 100%;
 }

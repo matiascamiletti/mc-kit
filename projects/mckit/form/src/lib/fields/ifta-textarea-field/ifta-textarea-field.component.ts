@@ -1,6 +1,5 @@
 
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { IftaLabelModule } from 'primeng/iftalabel';
 import { MCFieldComponent } from '../mc-field.component';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
@@ -8,7 +7,7 @@ import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 
 @Component({
   selector: 'mc-ifta-textarea-field',
-  imports: [ReactiveFormsModule, IftaLabelModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './ifta-textarea-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-textarea-field.component.css'

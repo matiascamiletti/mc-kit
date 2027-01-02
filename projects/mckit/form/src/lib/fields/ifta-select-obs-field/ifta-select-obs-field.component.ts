@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@
 import { MCFieldComponent } from '../mc-field.component';
 
 import { FormControl, FormGroup, ReactiveFormsModule, ValidatorFn } from '@angular/forms';
-import { IftaLabelModule } from 'primeng/iftalabel';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 import { SelectChangeEvent, SelectFilterEvent, SelectModule } from 'primeng/select';
@@ -10,7 +9,7 @@ import { Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'mc-ifta-select-obs-field',
-  imports: [ReactiveFormsModule, IftaLabelModule, SelectModule],
+  imports: [ReactiveFormsModule, SelectModule],
   templateUrl: './ifta-select-obs-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-select-obs-field.component.css'

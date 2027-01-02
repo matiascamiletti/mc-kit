@@ -1,6 +1,6 @@
 @if(isShow()){
-  <p-iftalabel>
+  <div class="mc-ifta-label">
     <input id="{{field().key}}" class="mc-input-text mc-input-text-ifta w-full" [formControl]="control()!" />
     <label for="{{field().key}}">{{field().config.label}}</label>
-  </p-iftalabel>
+  </div>
 }
