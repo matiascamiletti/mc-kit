@@ -1,18 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MCDatePickerComponent } from '../components/date-picker/date-picker.component';
 import { MCMultiSelectComponent } from '../components/multi-select/multi-select.component';
 import { MCSelectComponent } from '../components/select/select.component';
 
-/** The HTML inside of the field of PrimeNG comes from another component, so it does not have the attribute of this one. */
 @Component({
-  selector: 'mc-test-other-field',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  template: `<input class="p-inputtext" />`
-})
-class OtherField {}
-
-@Component({
-  imports: [OtherField, MCSelectComponent, MCMultiSelectComponent],
+  imports: [MCSelectComponent, MCMultiSelectComponent, MCDatePickerComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: '@import "./input-text.css"; @import "./ifta-label.css";',
   template: `
@@ -23,7 +16,7 @@ class OtherField {}
     <div id="area" class="mc-ifta-label"><textarea></textarea><label>Area</label></div>
     <div id="select" class="mc-ifta-label"><mc-select inputId="option" [options]="['One']" /><label for="option">Option</label></div>
     <div id="multi" class="mc-ifta-label"><mc-multi-select inputId="options" [options]="['One']" /><label for="options">Options</label></div>
-    <div id="other" class="mc-ifta-label"><mc-test-other-field /><label>Other</label></div>`
+    <div id="date" class="mc-ifta-label"><mc-date-picker inputId="day" /><label for="day">Date</label></div>`
 })
 class IftaLabelPage {}
 
@@ -53,40 +46,41 @@ describe('ifta-label.css', () => {
     expect(getComputedStyle(find('#own > label')).right).toBe('10px');
   });
 
-  it('should leave room for the label in the selects and in the field of PrimeNG', () => {
-    ['#option', '#options', '#other .p-inputtext'].forEach((selector) => {
+  it('should leave room for the label in the selects and in the date', () => {
+    ['#option', '#options', '#day'].forEach((selector) => {
       const { paddingTop, paddingBottom } = getComputedStyle(find(selector));
       expect([paddingTop, paddingBottom]).withContext(selector).toEqual(['18px', '6px']);
     });
   });
 
-  it('should show the focus in the label, in the fields of MC Kit and of PrimeNG', () => {
+  it('should show the focus in the label, in all the fields', () => {
     find('#name').focus();
-    expect([color('own'), color('area'), color('other')]).toEqual([focused, normal, normal]);
+    expect([color('own'), color('area'), color('date')]).toEqual([focused, normal, normal]);
 
     find('#area textarea').focus();
-    expect([color('own'), color('area'), color('other')]).toEqual([normal, focused, normal]);
+    expect([color('own'), color('area'), color('date')]).toEqual([normal, focused, normal]);
 
-    find('#other input').focus();
-    expect([color('own'), color('area'), color('other')]).toEqual([normal, normal, focused]);
+    find('#day').focus();
+    expect([color('own'), color('area'), color('date')]).toEqual([normal, normal, focused]);
 
     find('#option').focus();
-    expect([color('select'), color('other')]).toEqual([focused, normal]);
+    expect([color('select'), color('date')]).toEqual([focused, normal]);
     find('#option').setAttribute('aria-expanded', 'true');
     find('#option').blur();
     expect(color('select')).withContext('open').toBe(focused);
 
     find('#options').focus();
-    expect([color('multi'), color('other')]).toEqual([focused, normal]);
+    expect([color('multi'), color('date')]).toEqual([focused, normal]);
 
-    find('mc-test-other-field').classList.add('p-inputwrapper-focus');
-    expect(color('other')).toBe(focused);
+    find('#day').setAttribute('aria-expanded', 'true');
+    find('#options').blur();
+    expect(color('date')).withContext('open').toBe(focused);
   });
 
   it('should show the error in the label, unless the field has the focus', () => {
     find('#name').setAttribute('aria-invalid', 'true');
-    find('#other .p-inputtext').classList.add('p-invalid');
-    expect([color('own'), color('area'), color('other')]).toEqual([invalid, normal, invalid]);
+    find('#day').setAttribute('aria-invalid', 'true');
+    expect([color('own'), color('area'), color('date')]).toEqual([invalid, normal, invalid]);
 
     find('#name').focus();
     expect(color('own')).toBe(focused);
@@ -109,7 +103,7 @@ describe('ifta-label.css', () => {
     page.style.cssText += `--p-iftalabel-color: rgb(2, 2, 2); --p-iftalabel-position-x: 5px; --p-iftalabel-focus-color: rgb(3, 3, 3);
       --p-iftalabel-input-padding-top: 30px;`;
     expect([color('own'), getComputedStyle(find('#own > label')).left]).toEqual(['rgb(2, 2, 2)', '5px']);
-    expect(getComputedStyle(find('#other .p-inputtext')).paddingTop).toBe('30px');
+    expect(getComputedStyle(find('#day')).paddingTop).toBe('30px');
     expect(getComputedStyle(find('#option')).paddingTop).toBe('30px');
     find('#name').focus();
     expect(color('own')).toBe('rgb(3, 3, 3)');

@@ -6,8 +6,8 @@
  *     <label for="name">Name</label>
  *   </div>
  *
- * The field can also be `mc-select`, `mc-multi-select` or the one of PrimeNG (`p-datepicker`), which do not need any class:
- * here they get the room for the label.
+ * The field can also be `mc-select`, `mc-multi-select` or `mc-date-picker`, which do not need any class: here they get the
+ * room for the label.
  *
  * Each component that has one imports this file in its stylesheet, along with `input-text.css` if its field is the one of MC
  * Kit. That file explains how these files work.
@@ -33,16 +33,11 @@
   transition: all var(--p-iftalabel-transition-duration, 0.2s) ease;
 }
 
-/* `.p-invalid` and `.p-inputwrapper-focus` are the ones of the fields of PrimeNG. The color of the focus wins. */
-*:where(.mc-ifta-label):has(.p-invalid, [aria-invalid="true"]) > label {
+/* The color of the focus wins. */
+*:where(.mc-ifta-label):has([aria-invalid="true"]) > label {
   color: var(--p-iftalabel-invalid-color, var(--p-form-field-float-label-invalid-color, light-dark(#dc2626, #f87171)));
 }
 
-*:where(.mc-ifta-label):has(input:focus, input:-webkit-autofill, textarea:focus, button[role="combobox"]:is(:focus, [aria-expanded="true"]), .p-inputwrapper-focus) > label {
+*:where(.mc-ifta-label):has(input:focus, input:-webkit-autofill, textarea:focus, [role="combobox"]:is(:focus, [aria-expanded="true"])) > label {
   color: var(--p-iftalabel-focus-color, var(--p-form-field-float-label-focus-color, light-dark(var(--p-primary-600, #059669), var(--p-primary-color, #34d399))));
-}
-
-/* The field of PrimeNG. */
-*:where(.mc-ifta-label) ::ng-deep .p-inputtext {
-  padding-block: var(--mc-ifta-label-padding);
 }
