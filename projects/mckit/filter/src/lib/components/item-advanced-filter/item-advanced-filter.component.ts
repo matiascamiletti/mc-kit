@@ -2,15 +2,11 @@ import { Component, computed, input, output, OnInit, signal, inject, DestroyRef,
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCConditionResult, MCResultFilter } from '../../entities/result';
 
-import { MCMultiSelectComponent, MCSelectComponent, MCSelectFilterEvent } from '@mckit/core';
+import { MCAutocompleteComponent, MCMultiSelectComponent, MCSelectComponent, MCSelectFilterEvent } from '@mckit/core';
 import { FormsModule } from '@angular/forms';
-import {
-  AutoCompleteCompleteEvent,
-  AutoCompleteModule,
-} from 'primeng/autocomplete';
 import { MCItemFilter } from '../../entities/item-filter';
-import { Subscription } from 'rxjs';
-import { switchMap, catchError, tap } from 'rxjs/operators';
+import { EMPTY, Observable, Subscription } from 'rxjs';
+import { switchMap, catchError, map } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { MCFilterStore } from '../../stores/filter.store';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -28,7 +24,7 @@ interface OptionGroup {
   imports: [
     FormsModule,
     TypeFilterTextComponent,
-    AutoCompleteModule,
+    MCAutocompleteComponent,
     MCSelectComponent,
     MCMultiSelectComponent
 ],
@@ -183,9 +179,19 @@ export class ItemAdvancedFilterComponent implements OnInit {
     }
   }
 
-  onFilterAutocomplete(
-    event: AutoCompleteCompleteEvent | MCSelectFilterEvent
-  ) {
+  /** Options for the field that suggests them, which handles the wait and the cancellation of each search. */
+  protected readonly searchSuggestions = (query: string): Observable<MCItemFilter[]> => {
+    const suggestions: Observable<MCItemFilter[]> = this.result().filter?.data?.filter?.(query) ?? EMPTY;
+    return suggestions.pipe(
+      map((options) => this.sortAlphabetically([...options])),
+      catchError((err: Error) => {
+        console.error('Error loading autocomplete options:', err);
+        return EMPTY;
+      })
+    );
+  };
+
+  onFilterAutocomplete(event: MCSelectFilterEvent) {
     const currentResult = this.result();
     if (!currentResult?.filter) return;
 
@@ -198,7 +204,7 @@ export class ItemAdvancedFilterComponent implements OnInit {
       currentResult.filter?.type === MCTypeFilter.MULTISELECT_AUTOCOMPLETE &&
       currentResult.filter?.data?.filter
     ) {
-      const query = 'query' in event ? event.query : event.filter;
+      const query = event.filter;
 
       // Set loading state to true before making the request
       this.isLoading = true;
@@ -245,26 +251,6 @@ export class ItemAdvancedFilterComponent implements OnInit {
               ...filteredAvailableOptions,
             ];
 
-            this.isLoading = false;
-            return of(data);
-          }),
-          catchError((err: Error) => {
-            console.error('Error loading autocomplete options:', err);
-            this.isLoading = false;
-            return of([]);
-          })
-        )
-        .subscribe();
-    } else if (currentResult?.filter?.data?.filter) {
-      const query = 'query' in event ? event.query : event.filter;
-
-      this.isLoading = true;
-
-      this.currentSubscription = currentResult.filter.data
-        .filter(query)
-        .pipe(
-          switchMap((data: Array<MCItemFilter>) => {
-            this.filteredOptions = this.sortAlphabetically([...data]);
             this.isLoading = false;
             return of(data);
           }),

@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { StorageMap } from '@ngx-pwa/local-storage';
-import { of, Subject, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import { ItemAdvancedFilterComponent } from './item-advanced-filter.component';
 import { MCFilterStore } from '../../stores/filter.store';
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
+import { MCItemFilter } from '../../entities/item-filter';
 import { MCConditionResult, MCResultFilter } from '../../entities/result';
 
 describe('ItemAdvancedFilterComponent', () => {
@@ -83,17 +84,7 @@ describe('ItemAdvancedFilterComponent', () => {
     expect(result.selectedOptions).toEqual([]);
   });
 
-  it('should filter autocomplete for AUTOCOMPLETE and MULTISELECT_AUTOCOMPLETE', () => {
-    const autoFilter = MCFilter.autocomplete({
-      title: 'Tag',
-      key: 'tag',
-      filter: () => of([{ label: 'Zebra', value: 'z' }, { label: 'Alpha', value: 'a' }])
-    });
-    result.filter = autoFilter;
-
-    component.onFilterAutocomplete({ query: 'a', originalEvent: new Event('input') });
-    expect(component.filteredOptions.map((o) => o.label)).toEqual(['Alpha', 'Zebra']);
-
+  it('should search the options of MULTISELECT_AUTOCOMPLETE', () => {
     const multiAuto = MCFilter.multiselectAutocomplete({
       title: 'Tags',
       key: 'tags',
@@ -103,16 +94,15 @@ describe('ItemAdvancedFilterComponent', () => {
     result.value = [1];
     component.availableOptions = [{ label: 'Alpha', value: 1 }];
 
-    component.onFilterAutocomplete({ filter: 'b', originalEvent: new Event('input') });
+    component.onFilterAutocomplete({ filter: 'b' });
     expect(component.filteredOptions.length).toBe(2);
 
-    const errAuto = MCFilter.autocomplete({
+    result.filter = MCFilter.multiselectAutocomplete({
       title: 'Err',
       key: 'err',
       filter: () => throwError(() => new Error('Network error'))
     });
-    result.filter = errAuto;
-    component.onFilterAutocomplete({ query: 'x', originalEvent: new Event('input') });
+    component.onFilterAutocomplete({ filter: 'x' });
     expect(component.isLoading).toBeFalse();
   });
 
@@ -179,6 +169,45 @@ describe('ItemAdvancedFilterComponent', () => {
       expect([result.filter, result.value]).toEqual([status, undefined]);
       await choose('Value', 'Active');
       expect(result.value).toBe(1);
+    });
+  });
+
+  describe('suggestions', () => {
+    const field = (): HTMLInputElement => fixture.nativeElement.querySelector('input[aria-label="Value"]');
+    const options = () => Array.from(document.querySelectorAll<HTMLElement>('body > .mc-select-panel [role="option"]'));
+    const write = async (text: string) => {
+      field().value = text;
+      field().dispatchEvent(new Event('input'));
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      await fixture.whenStable();
+    };
+    const show = async (filter: (query: string) => Observable<MCItemFilter[]>) => {
+      result.filter = MCFilter.autocomplete({ title: 'Tag', key: 'tag', placeholder: 'A placeholder that is too long', filter });
+      fixture.autoDetectChanges();
+      await fixture.whenStable();
+      field().focus();
+    };
+
+    it('should show them in order, and give the value of the chosen one', async () => {
+      const queries: string[] = [];
+      await show((query) => { queries.push(query); return of([{ label: 'Zebra', value: 'z' }, { label: 'Alpha', value: 'a' }]); });
+      expect(field().placeholder).toBe('A placeholder that i...');
+      await write('al');
+      expect([queries, result.value, options().map((option) => option.textContent)]).toEqual([['al'], 'al', ['Alpha', 'Zebra']]);
+      options()[0].click();
+      await fixture.whenStable();
+      expect([result.value, field().value]).toEqual(['a', 'Alpha']);
+
+      fixture.nativeElement.querySelector('.mc-autocomplete-clear').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      await fixture.whenStable();
+      expect([result.value, field().value]).toEqual([null, '']);
+    });
+
+    it('should keep the text when the search fails', async () => {
+      const log = spyOn(console, 'error');
+      await show(() => throwError(() => new Error('Network error')));
+      await write('al');
+      expect([log.calls.count(), result.value, options().length, field().getAttribute('aria-busy')]).toEqual([1, 'al', 0, null]);
     });
   });
 
