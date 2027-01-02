@@ -26,14 +26,6 @@
 
                   <mc-password inputId="password1" formControlName="password" name="password" autocomplete="current-password" class="mb-5 w-full" inputClass="w-full p-3 md:w-30rem" [placeholder]="config().passwordPlaceholder ?? 'Password'" (keyup.enter)="onClickSubmit()" />
 
-                  <!--<div class="flex align-items-center items-center justify-between mb-5 gap-5">
-                      <div class="flex align-items-center items-center">
-                          <p-checkbox id="rememberme1" [binary]="true" class="mr-2"></p-checkbox>
-                          <label for="rememberme1">Remember me</label>
-                      </div>
-                      <a class="font-medium no-underline ml-2 text-right cursor-pointer" style="color: var(--primary-color)">Forgot password?</a>
-                  </div>-->
-
                   @for (message of messages(); track message; let first = $first) {
                     <mc-message [severity]="message.severity" [ngClass]="{ 'mt-4': !first }">{{ message.text }}</mc-message>
                   }

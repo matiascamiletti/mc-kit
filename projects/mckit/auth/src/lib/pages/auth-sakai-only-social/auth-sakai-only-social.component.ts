@@ -2,14 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MCMessageComponent } from '@mckit/core';
-import { CheckboxModule } from 'primeng/checkbox';
 import { MCBaseAuthPage } from '../base-auth-page.component';
 import { MCAuthModel } from '../../entities/mc-auth-model';
 import { MCAuthSakaiConfig } from '../auth-sakai/auth-sakai.component';
 
 @Component({
     selector: 'mc-auth-sakai-social',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, CheckboxModule, MCMessageComponent],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, MCMessageComponent],
 
     templateUrl: './auth-sakai-only-social.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
