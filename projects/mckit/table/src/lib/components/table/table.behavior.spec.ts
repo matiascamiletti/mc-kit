@@ -15,7 +15,7 @@ const makeRows = (count: number, from = 1): Row[] =>
   imports: [MCTable, MCThTemplateDirective, MCTdTemplateDirective],
   template: `
     <mc-table [columns]="columns" [response]="response()" [paginator]="paginator()" [selectionMode]="mode()"
-      [sortField]="sortField()" [sortOrder]="sortOrder()" (onPage)="log('page', $event)" (onSort)="log('sort', $event)"
+      [sortField]="sortField()" [sortOrder]="sortOrder()" [first]="first()" [pageSize]="pageSize()" (onPage)="log('page', $event)" (onSort)="log('sort', $event)"
       (onRowSelect)="log('select', $event)" (onRowUnselect)="log('unselect', $event)" (onRowClick)="log('click', $event)">
       <ng-template mcThTemplate="custom"><b>Custom header</b> <button type="button">filter</button></ng-template>
       <ng-template mcTdTemplate="custom" let-row let-same="row" let-index="rowIndex">
@@ -36,6 +36,8 @@ class Host {
   mode = signal<'single' | 'multiple' | undefined>(undefined);
   sortField = signal<string | undefined>(undefined);
   sortOrder = signal(-1);
+  first = signal(0);
+  pageSize = signal<number | undefined>(undefined);
   events: LoggedEvent[] = [];
   log(name: string, value: any) { this.events = [...this.events, [name, value]]; }
 }
@@ -48,6 +50,7 @@ describe('MCTable behaviour', () => {
   const rows = () => all('tbody tr');
   const headers = () => all('th');
   const selectedIds = () => all('tr.p-datatable-row-selected').map(row => Number(row.children[0].textContent));
+  const currentPage = () => all('.p-paginator-page-selected')[0].textContent!.trim();
   const takeEvents = () => { const { events } = host; host.events = []; return events; };
   const update = (change: () => void) => { change(); fixture.detectChanges(); };
   const click = (element: HTMLElement, init: MouseEventInit = {}) =>
@@ -115,6 +118,44 @@ describe('MCTable behaviour', () => {
       update(() => host.response.update(response => ({ ...response, per_page: 20 })));
       expect(all('.p-select-label')[0].textContent).toBe('20');
       expect(all('.p-paginator-page').length).toBe(3);
+    });
+
+    it('should start in the page of the application, without asking for it', () => {
+      fixture = TestBed.createComponent(Host);
+      host = fixture.componentInstance;
+      host.first.set(20);
+      fixture.detectChanges();
+
+      expect(currentPage()).toBe('3');
+      expect(rows()[0].textContent).toContain('1/1/20');
+      expect(takeEvents()).toEqual([]);
+
+      click(all('.p-paginator-next')[0]);
+      expect(takeEvents()).toEqual([['page', { first: 30, rows: 10 }]]);
+    });
+
+    it('should follow the page of the application, and remember the one that the user chooses', () => {
+      update(() => host.first.set(20));
+      expect(currentPage()).toBe('3');
+      expect(takeEvents()).toEqual([]);
+
+      click(all('.p-paginator-next')[0]);
+      update(() => host.response.update(response => ({ ...response })));
+      expect(currentPage()).toBe('4');
+
+      update(() => host.first.set(0));
+      expect(currentPage()).toBe('1');
+    });
+
+    it('should use the page size of the application only when the response has none', () => {
+      update(() => host.pageSize.set(5));
+      expect(all('.p-select-label')[0].textContent).toBe('10');
+
+      update(() => host.response.set({ data: makeRows(5), total: 50 }));
+      expect(all('.p-select-label')[0].textContent).toBe('5');
+
+      update(() => host.pageSize.set(undefined));
+      expect(all('.p-select-label')[0].textContent).toBe('50');
     });
   });
 
@@ -190,6 +231,16 @@ describe('MCTable behaviour', () => {
       expect('index' in select[1]).toBeFalse();
       click(rows()[0], { shiftKey: true });
       expect(selectedIds()).toEqual([1, 2]);
+    });
+
+    it('should not extend a range from a row of another page when the application changes the page', () => {
+      update(() => { host.mode.set('multiple'); host.first.set(10); });
+      click(rows()[3]);
+      update(() => { host.first.set(0); host.response.set({ data: makeRows(5, 21), total: 50, per_page: 10 }); });
+      takeEvents();
+
+      click(rows()[1], { shiftKey: true });
+      expect(selectedIds()).toEqual([22]);
     });
 
     it('should report the right rows for ranges after the first page', () => {

@@ -4,7 +4,14 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Paginator
 
-`<mc-table>` already has a paginator. To add the same one to any other content, such as a grid of cards, add `MCPaginator` to the `imports` of your component:
+`<mc-table>` already has a paginator. It starts in the first page and remembers what the user chooses. Two optional inputs change that:
+
+| Name         | Description                                                                                                                                    |
+| :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[first]`    | Index of the first record of the page, `0` by default. Use it when the table is created with the records of another page, or to change the page from your code. It does not emit `(onPage)`. |
+| `[pageSize]` | Page size when the response has no `per_page`, `50` by default.                                                                                 |
+
+To add the same paginator to any other content, such as a grid of cards, add `MCPaginator` to the `imports` of your component:
 
 ```html
 <mc-paginator [rows]="20" [totalRecords]="total()" (onPageChange)="load($event)" />
