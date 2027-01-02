@@ -1,3 +1,4 @@
+@import "../../../../../core/src/lib/styles/input-text.css";
 @import "../../../../../core/src/lib/styles/ifta-label.css";
 
 /*
@@ -38,36 +39,32 @@
   border-end-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
 }
 
-/* The number is still the one of PrimeNG: it takes the space that the blocks leave. */
+/* The field takes the space that the blocks leave. */
 .mc-input-group > .mc-ifta-label {
   display: flex;
   align-items: stretch;
   width: 100%;
 }
 
-.mc-input-group > .mc-ifta-label > p-inputnumber,
-.mc-input-group > .mc-ifta-label > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label > .mc-input-text {
   flex: 1 1 auto;
   width: 1%;
-}
-
-.mc-input-group > .mc-ifta-label > p-inputnumber ::ng-deep > .p-inputtext {
   margin: 0;
   border-radius: 0;
 }
 
-.mc-input-group > .mc-ifta-label:first-child > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label:first-child > .mc-input-text {
   border-start-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
   border-end-start-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
 }
 
-.mc-input-group > .mc-ifta-label:last-child > p-inputnumber ::ng-deep > .p-inputtext {
+.mc-input-group > .mc-ifta-label:last-child > .mc-input-text {
   border-start-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
   border-end-end-radius: var(--p-inputgroup-addon-border-radius, var(--p-form-field-border-radius, 6px));
 }
 
 /* The ring that some themes give to the field with the focus goes over the blocks, and the label over the field. */
-.mc-input-group > .mc-ifta-label > p-inputnumber:focus-within,
+.mc-input-group > .mc-ifta-label > .mc-input-text:focus,
 .mc-input-group > .mc-ifta-label > label {
   z-index: 1;
 }
