@@ -311,6 +311,49 @@ También funciona con `[(ngModel)]`.
 
 Con el teclado: las flechas, Inicio y Fin recorren la lista, Enter, Espacio y Tab eligen, Escape la cierra, y al escribir va a la opción que empieza con ese texto.
 
+### Multi select
+
+Campo para formularios de Angular que elige varias opciones de una lista. Se ve y funciona como el [select](#select), pero la lista queda abierta mientras se elige.
+
+#### - Import component
+
+```ts
+imports: [MCMultiSelectComponent, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<label for="countries">Countries</label>
+<mc-multi-select inputId="countries" formControlName="countries" [options]="countries" optionLabel="name" optionValue="code" [filter]="true" />
+```
+
+El formulario recibe un array con lo elegido, en el orden en que se eligió. Además de las opciones del select (`options`, `optionLabel`, `optionValue`, `placeholder`, `inputId`, `ariaLabel`, `disabled`, `loading`, `filter` y `(onFilter)`), tiene:
+
+- `maxSelectedLabels`: si hay más elegidas que este número (3 por defecto), el campo muestra solo cuántas son. Con `null` las muestra siempre.
+- `showToggleAll`: casilla para elegir todas las opciones de la lista o ninguna. Está por defecto; con `false` no se muestra. Si hay una búsqueda, solo cambia las que se ven.
+- `showClear`: botón para vaciar el campo, que queda en `null`.
+- `group`: las opciones son grupos, `{ label, items }`.
+- `filterBy`: propiedades donde busca, separadas por comas, como `name,email`. Por defecto busca en el texto de la opción.
+- `resetFilterOnHide`: olvida la búsqueda al cerrar la lista.
+- `panelClass`: clases para la lista, que está en el `body`.
+- `(onChange)`: `{ value, itemValue }`, con todo lo elegido y la opción que se acaba de tocar. Si cambian varias a la vez, no hay `itemValue`.
+- `(onShow)`: cuando se abre la lista.
+
+Con estas plantillas se cambia lo que muestra:
+
+```html
+<mc-multi-select formControlName="users" [options]="users" optionLabel="name" optionValue="id">
+  <ng-template #selectedItems let-users>{{ users.length }} users</ng-template>
+  <ng-template #option let-user><img [src]="user.photo" alt="" /> {{ user.name }}</ng-template>
+  <ng-template #empty>No users</ng-template>
+</mc-multi-select>
+```
+
+Los lectores de pantalla siempre dicen el texto de las opciones, no el contenido de las plantillas.
+
+Con el teclado: las flechas, Inicio y Fin recorren la lista, Enter y Espacio agregan o quitan la opción, Shift con las flechas agrega varias, Ctrl + A las agrega todas, Tab pasa a la casilla y al buscador, y Escape cierra la lista.
+
 ### Toast
 
 Muestra mensajes por unos segundos en la esquina superior derecha de la pantalla, por encima de todo, incluso de las ventanas modales. Con el mouse o el foco encima, los mensajes se despliegan y esperan.
