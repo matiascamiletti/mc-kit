@@ -24,7 +24,7 @@ This resolver hides the loading state when a route is resolved.
 
 #### MCSpinnerComponent
 
-A circle that turns while something is loading. It needs neither PrimeNG nor Tailwind CSS in your application, and it follows the theme of PrimeNG if there is one.
+A circle that turns while something is loading. It does not need Tailwind CSS in your application, and it follows the theme of `@mckit/core` if there is one.
 
 ```html
 <mc-spinner />

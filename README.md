@@ -1,24 +1,44 @@
 # 🛠️ MC Kit
 
-> A modern, modular library suite designed to build premium, responsive, and feature-rich applications in **Angular 22** using **PrimeNG 22** and **Tailwind CSS v4**.
+> A modern, modular library suite designed to build premium, responsive, and feature-rich applications in **Angular 22** using **Tailwind CSS v4**.
 
 MC Kit provides pre-configured layout wrappers, advanced form fields, OData bindings, authentication systems, chat components, multi-tenant helpers, and much more. It's structured as a monorepo containing individual libraries scoped under `@mckit/*`.
 
 ---
 
-## 📣 Roadmap: Moving Away from PrimeNG
+## 📣 Roadmap: Moving Away from PrimeNG (finished)
 
 Starting with version 22, PrimeNG changed its license: it is no longer MIT and now requires a PrimeUI license key in every application that uses it.
 
-Because of this change, I will start removing the PrimeNG dependency from MC Kit and building the components directly in this library. The migration will be gradual:
+Because of this change, MC Kit now has its own components and its own theme. **No `@mckit/*` library needs PrimeNG or `@primeuix/themes` any more**, and applications need no license key to use them. The icons are still the ones of PrimeIcons (`primeicons`), which is MIT.
 
-- **Today (22.x):** the `@mckit/*` libraries still depend on PrimeNG 22, so consuming applications need a valid PrimeUI license key (`providePrimeNG({ license: '...' })`).
+### Moving your application to the theme of MC Kit
+
+Before, PrimeNG added the variables of its theme (`--p-*`) to the page. Now they are in `@mckit/core`, with the same names and values as the Aura preset. Update all the `@mckit/*` libraries together, and then:
+
+1. Import the theme in your styles. The second file has the Tailwind CSS classes that `tailwindcss-primeui` gave, like `bg-surface-0` or `text-muted-color`, which `@mckit/auth` and `@mckit/form` use:
+   ```scss
+   @use "tailwindcss";
+   @use "primeicons/primeicons.css";
+   @use "@mckit/core/theme.css";
+   @use "@mckit/core/tailwind.css";
+   ```
+2. Remove `providePrimeNG({ ... })` and the import of your preset from `app.config.ts`, and `tailwindcss-primeui` from your styles and from `tailwind.config.js`.
+3. Uninstall what is left: `npm uninstall primeng @primeuix/themes tailwindcss-primeui`.
+
+- Only if your application has components of PrimeNG of its own: keep `primeng`, `@primeuix/themes`, `providePrimeNG` and your license key. MC Kit follows the theme of PrimeNG as before, so do not import `theme.css`. The notes below about the options of PrimeNG are for you.
+- Only if `darkModeSelector` is not `.dark`: add your selector to your styles, for example `.my-app-dark { color-scheme: dark; }`. To follow the system, use `:root { color-scheme: light dark; }`.
+- Only if you have your own preset: declare what it changes in your styles, after the theme. For example, for another main color: `:root { --p-primary-50: #eff6ff; /* ... */ --p-primary-950: #172554; }`. The variables of each component, like `--p-button-border-radius`, work too, and without them each component has its default value.
+- Only if you use the animations of `tailwindcss-primeui` (like `animate-fadein`) or its variants (like `p-selected:`): they are not in `tailwind.css`. You can keep that plugin, which is MIT, next to the theme of MC Kit.
+
+### What changed in each library
+
 - **Done:** `@mckit/table` no longer uses PrimeNG. The table (`<mc-table>`, with its paginator, sorting and row selection), the actions column (`<mc-actions-column>`) and the show columns button (`<mc-show-columns-button>`) are now built in MC Kit and styled with Tailwind CSS. They keep the same API and look, and they follow the theme of the application, so no changes are needed when updating. Their styles come compiled in the package: there is nothing to add to your Tailwind configuration.
   - Only if your CSS changes the look of these components: the table keeps the `p-*` tags and class names, so what you have still works. The actions column and the show columns button are now plain HTML without those names, so CSS for `.p-button` or `.p-multiselect` no longer reaches them. For the two buttons of the actions column, use `.mc-button`, as explained below for the other buttons, or the variables of the theme. For example: `mc-actions-column { --p-button-outlined-success-color: #0ea5e9; }` or, for the show columns button and its list, `[data-mc-table] { --p-multiselect-border-radius: 0; --p-multiselect-overlay-border-radius: 0; }`.
   - Only if your preset customizes the `datatable`, `paginator`, `select`, `multiselect`, `checkbox`, `button` or `tooltip` components, or is not based on Aura: PrimeNG no longer adds those variables for this package, so declare the ones you need in your CSS. For example: `:root { --p-datatable-header-cell-background: #f8fafc; }`.
   - Only if you use the `cssLayer` option of PrimeNG: declare the order of your layers in your CSS too, because PrimeNG only adds it to pages that show one of its own components. For example: `@layer theme, base, primeng, components, utilities;`.
   - Only if you use other global options of PrimeNG, such as `translation`, `inputVariant` or `ripple`: they no longer reach this package. Its own texts, like `4 items selected` in the show columns button, are in English. To keep the look of `inputVariant: 'filled'`, add this to your CSS: `[data-mc-table] { --p-select-background: var(--p-form-field-filled-background); --p-multiselect-background: var(--p-form-field-filled-background); --p-checkbox-background: var(--p-form-field-filled-background); }`.
-  - The actions column takes the tooltip from `@mckit/layout-core`, so your application needs that library too: npm installs it by itself, but with Yarn, or with the `--legacy-peer-deps` option of npm, you have to add it. PrimeNG also has to stay installed for now, because `@mckit/layout-core` still asks for it, although the table does not add it to your production build.
+  - The actions column takes the tooltip from `@mckit/layout-core`, so your application needs that library too: npm installs it by itself, but with Yarn, or with the `--legacy-peer-deps` option of npm, you have to add it.
 - **Done:** the tooltip is now the `mcTooltip` directive of `@mckit/core`, and any library or application can use it. Add `MCTooltipDirective` to the `imports` of your component and write `<button type="button" aria-label="Edit" mcTooltip="Edit">`. The text goes on the right of the element, or on the side you choose with `tooltipPosition` (`right`, `left`, `top` or `bottom`); when there is no room, it goes to another side. It follows the theme of the application. `@mckit/form` (in `IftaMultiSelectAvatarField`), `@mckit/layout-ai` (in the button of the sidebar) and the breadcrumb and the actions column use it instead of `pTooltip`. It looks the same and goes in the same place, so no changes are needed when updating, with a small improvement: screen readers now say what the button of the sidebar does and the names of all the selected users, also of those who do not fit.
   - `MCTooltipDirective` and `MCTooltipPosition` are also exported from `@mckit/layout-core`, so what already imports them from there still works. Update `@mckit/core` together with `@mckit/form`, `@mckit/layout-ai` and `@mckit/layout-core`.
   - Only if your CSS changes the look of these tooltips: CSS for `.p-tooltip` no longer reaches them. Use the variables of the theme instead, for example `:root { --p-tooltip-background: #0f172a; }`.
@@ -246,14 +266,14 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of these dialogs: CSS for `.p-dialog` no longer reaches them. Use the variables of the theme, for example `.mc-form-modal { --p-dialog-border-radius: 0; }`, or the `style` option.
   - Only if your preset customizes the `dialog` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these dialogs are not in that layer, so your CSS has to be stronger.
-- **Done:** `@mckit/tenant` no longer uses PrimeNG. The two buttons of `<mc-tenant-menu>` are now plain HTML, and the list of tenants is the new `<mc-dropdown-menu>` component of `@mckit/core`, which any application can use. It works and looks the same, so no changes are needed when updating. Update `@mckit/core` and `@mckit/tenant` together. Keep PrimeNG in your application for now: it adds the variables of the theme that these components follow.
+- **Done:** `@mckit/tenant` no longer uses PrimeNG. The two buttons of `<mc-tenant-menu>` are now plain HTML, and the list of tenants is the new `<mc-dropdown-menu>` component of `@mckit/core`, which any application can use. It works and looks the same, so no changes are needed when updating. Update `@mckit/core` and `@mckit/tenant` together.
   - To use the menu on your own, see the [README of `@mckit/core`](./projects/mckit/core/README.md#dropdown-menu). It has what MC Kit uses, and not the other options of `p-splitbutton` or `p-tieredmenu`, such as submenus.
   - Some details are better: when the list closes, the focus of the keyboard goes back to the button with the arrow; that button has a name for screen readers; and a list that is longer than the window can be scrolled.
   - Only if you extend `TenantMenuComponent`: its `items` are now `MCDropdownMenuItem`, of `@mckit/core`. The `MenuItem` of PrimeNG is still valid there, with the same limits as in the user menu, explained below.
   - Only if your CSS or your tests use these buttons or the list: `p-splitbutton` and the `.p-splitbutton*` and `.p-tieredmenu*` classes are no longer there. Use `.mc-split-button .mc-button` for the buttons, and `.mc-dropdown-menu` and `.mc-dropdown-menu-item` for the list, which is in the `body`. You can also use the variables of the theme, for example `:root { --p-tieredmenu-border-radius: 0; }`.
   - Only if your preset customizes the `splitbutton`, `tieredmenu` or `button` components, or is not based on Aura: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these buttons and the list are not in that layer, so your CSS has to be stronger.
-- **Done:** `@mckit/auth` no longer uses PrimeNG. The menu that opens from the avatar of the user, `MCAvatarWithMenu`, is now the `<mc-dropdown-menu>` of `@mckit/core`, which now also has links, separators, groups, and hidden and disabled items. It works and looks the same, and it takes the same items (a `MenuItem` of PrimeNG is valid), so no changes are needed when updating. Update `@mckit/core` and `@mckit/auth` together. Keep PrimeNG in your application for now: it adds the variables of the theme that this menu follows.
+- **Done:** `@mckit/auth` no longer uses PrimeNG. The menu that opens from the avatar of the user, `MCAvatarWithMenu`, is now the `<mc-dropdown-menu>` of `@mckit/core`, which now also has links, separators, groups, and hidden and disabled items. It works and looks the same, and it takes the same items (a `MenuItem` of PrimeNG is valid), so no changes are needed when updating. Update `@mckit/core` and `@mckit/auth` together.
   - The type of the items is now `MCDropdownMenuItem`, of `@mckit/core`. In `<mc-odata-page>` and `<mc-odata-grid-page>`, the one of the `breadcrumb` is now `MCBreadcrumbItem`, of `@mckit/layout-core`.
   - New: the avatar is now a button, so the menu can also be opened with the keyboard, and screen readers say what it is. When the menu closes, the focus goes back to it.
   - Only if your items have other options of `MenuItem`, such as `badge`, `tooltipOptions`, `escape`, `toggleable`, `title`, `id`, `automationId`, or classes and styles (`styleClass`, `linkClass`, `iconStyle`...): they have no effect.
@@ -287,8 +307,7 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if you use the `cssLayer` option of PrimeNG, or its `.p-hidden-accessible` class in your own HTML: PrimeNG only adds the order of its layers and that class to pages that show one of its own components, and this menu no longer counts. Declare the order of your layers in your CSS, as explained above for the table, and use `sr-only` of Tailwind CSS instead of that class.
 - **Done:** `@mckit/odata` no longer uses the types of the PrimeNG table. The events of `<mc-odata-page>`, `<mc-odata-grid-page>`, `MCOdataTableComponent`, `MCOdataSignalTableComponent` and `MCFilterProcessor` now have the types of `@mckit/table`. They have the same properties, so your code still compiles and works as before, and no changes are needed when updating. Update `@mckit/table` and `@mckit/odata` together.
   - You can still give these components the events of a `p-table` of PrimeNG, and your methods can still use its types. When you want to stop using them, change `TablePageEvent` to `MCTablePageEvent`, `SortMeta` to `MCTableSortEvent`, `TableRowSelectEvent` to `MCTableRowSelectEvent`, `TableRowUnSelectEvent` to `MCTableRowUnselectEvent`, `TableFilterEvent` to `MCTableFilterEvent` and `FilterMetadata` to `MCTableFilterMetadata`. The last two are new.
-- **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
-- **Goal:** MC Kit without any PrimeNG dependency.
+- **Done:** the theme is now in `@mckit/core` (`theme.css` and `tailwind.css`), and no library has `primeng` or `@primeuix/themes` in its `peerDependencies`. See [how to move your application](#moving-your-application-to-the-theme-of-mc-kit).
 
 ---
 
@@ -298,7 +317,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-dropdown-menu`, `mc-confirm-dialog`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-dropdown-menu`, `mc-confirm-dialog`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and the theme (`theme.css` and `tailwind.css`). |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |
@@ -328,7 +347,6 @@ To use or develop in this project, you need:
 
 - **Node.js** 22+
 - **Angular CLI** 22+
-- **PrimeNG** 22+
 - **Tailwind CSS** v4+
 
 ### Installation & Setup
@@ -384,14 +402,14 @@ The `example` application (`projects/example`) showcases real-life implementatio
 
 ## 📦 Tailwind CSS & Styling Integration
 
-MC Kit is styled using **Tailwind CSS v4** and **PrimeNG 21** with the **Aura** theme.
-Tailwind v4 is configured in `projects/example/src/styles.scss` using the modern `@use` and `@plugin` directives:
+MC Kit is styled using **Tailwind CSS v4** and its own theme, which has the look of **Aura**.
+Both are configured in `projects/example/src/styles.scss`. In an application, the theme is imported from the package:
 
 ```scss
 @use "tailwindcss";
 @use "primeicons/primeicons.css";
-
-@plugin "tailwindcss-primeui";
+@use "@mckit/core/theme.css";
+@use "@mckit/core/tailwind.css";
 
 // Tells Tailwind to scan MC Kit libraries for utilities
 @source "../../node_modules/@mckit/auth";
@@ -402,18 +420,7 @@ Tailwind v4 is configured in `projects/example/src/styles.scss` using the modern
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
-The PrimeNG configuration is bootstrapped inside `projects/example/src/app/app.config.ts`:
-
-```typescript
-providePrimeNG({
-  theme: {
-    preset: Aura,
-    options: {
-      darkModeSelector: ".dark",
-    },
-  },
-});
-```
+The theme is a list of CSS variables (`--p-*`). To change them, and for dark mode, see the [README of `@mckit/core`](./projects/mckit/core/README.md#4-theme).
 
 ---
 
@@ -430,6 +437,5 @@ npm run test
 ## 🔗 Reference Links & Resources
 
 - [Angular 22 Documentation](https://angular.dev)
-- [PrimeNG Components](https://primeng.org)
-- [Apollo PrimeNG Template](https://apollo.primeng.org/)
+- [PrimeIcons](https://primeng.org/icons)
 - [Angular Tutorial: First App](https://v17.angular.io/tutorial/first-app/first-app-lesson-10)
