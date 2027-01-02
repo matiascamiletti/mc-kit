@@ -144,7 +144,7 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of this field: CSS for `p-inputgroup`, `.p-inputgroup`, `p-inputgroup-addon` or `.p-inputgroupaddon` no longer reaches it. Use `.mc-input-group` and `.mc-input-group-addon` instead, or the variables of the theme, for example `mc-ifta-currency-field { --p-inputgroup-addon-background: #f1f5f9; }`.
   - Only if your preset customizes the `inputgroup` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these blocks are not in that layer, so your CSS has to be stronger.
-- **Done:** the text areas of `@mckit/form` (`IftaTextareaField` and the alternative text of each image of `GalleryField`) are now plain HTML, without the `pTextarea` directive. They work and look the same, so no changes are needed when updating. The button that uploads images is still the one of PrimeNG.
+- **Done:** the text areas of `@mckit/form` (`IftaTextareaField` and the alternative text of each image of `GalleryField`) are now plain HTML, without the `pTextarea` directive. They work and look the same, so no changes are needed when updating.
   - Only if your CSS changes the look of these fields: CSS for `.p-textarea` no longer reaches them. Use `.mc-textarea` instead, or the variables of the theme, for example `mc-ifta-textarea-field { --p-textarea-border-radius: 0; }`. These fields have the `.mc-input-text` class too, so your CSS for it also reaches them, except the variables `--p-inputtext-*`: here they are `--p-textarea-*`.
   - Only if your preset customizes the `textarea` component: declare the variables you need in your CSS, as explained above.
   - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `.mc-textarea { --p-textarea-background: var(--p-form-field-filled-background); }`.
@@ -219,6 +219,13 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS or your tests use this field: `p-editor` and the `.p-editor*` classes are no longer there. Use `.mc-quill-editor`, `.mc-quill-editor-toolbar` and `.mc-quill-editor-content`. The `.ql-*` classes of Quill are the same.
   - Only if your preset customizes the `editor` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: this field is not in that layer, so your CSS has to be stronger.
+- **Done:** the button that uploads images in `GalleryField`, of `@mckit/form`, is now plain HTML, without `p-fileupload`. It works and looks the same, so most applications need no changes when updating. Update `@mckit/core` together with `@mckit/form`.
+  - Files that are not images are no longer uploaded. Before, the field showed an error for them, but it uploaded them and added them to the form anyway. The error is now below the title of the field, with all its width.
+  - Only if your code calls `onUpload` of `GalleryFieldComponent`: it now takes a `MCFileSelectEvent` (`{ files }`), of `@mckit/form`. The `FileSelectEvent` of PrimeNG is still valid.
+  - Only if your CSS or your tests use this button: `p-fileupload` and the `.p-fileupload*` classes are no longer there. Use `.mc-gallery-field input[type="file"]` and `.mc-gallery-field .mc-button-text-primary`.
+  - Only if you use the `translation` option of PrimeNG: it no longer reaches the text of the button when the field has no `labelAddButton`, which is `Choose`.
+  - Only if your preset customizes the `button` or `message` components, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this button is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 

@@ -10,9 +10,15 @@
             @if(isSending()){
                 <span class="text-sm text-surface-400">Uploading...</span>
             }
-            <p-fileupload #fu mode="basic" chooseLabel="{{ field().config.labelAddButton }}" [auto]="true" [customUpload]="true" name="{{field().key}}_gallery_images[]" accept="image/*" [multiple]="true" (onSelect)="onUpload($event)" [chooseButtonProps]="{text: true, size: 'small'}" />
+            <input #fileInput type="file" accept="image/*" multiple hidden (change)="onSelectFiles(fileInput)" />
+            <button type="button" (click)="fileInput.click()"
+                class="mc-button mc-button-text-primary mc-button-sm min-w-min"><span class="mc-gallery-field-add-icon pi pi-plus" aria-hidden="true"></span>{{ field().config.labelAddButton || 'Choose' }}</button>
         }
     </div>
+
+    @for (name of invalidFiles(); track $index) {
+        <mc-message severity="error" class="my-2">{{ name }}: Invalid file type, allowed file types: image/*.</mc-message>
+    }
 
     @if (formArray().controls.length === 0) {
         <div class="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-surface-300 dark:border-surface-700 py-8 text-surface-400">

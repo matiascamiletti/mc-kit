@@ -1,16 +1,20 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
-import { MCFile, MCUploadFileService } from '@mckit/core';
+import { MCFile, MCMessageComponent, MCUploadFileService } from '@mckit/core';
 import { MCField } from '../../entities/mc-field';
 import { ArrayFieldComponent } from '../array-field/array-field.component';
 
 import { FormArray, FormControl, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
-import { FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
 import { concatMap, from, tap } from 'rxjs';
 import { HiddenField } from '../hidden-field/hidden-field.component';
 
+/** The files that the user chose. */
+export interface MCFileSelectEvent {
+  files: ArrayLike<File>;
+}
+
 @Component({
   selector: 'mc-gallery-field',
-  imports: [ReactiveFormsModule, FileUploadModule],
+  imports: [ReactiveFormsModule, MCMessageComponent],
   templateUrl: './gallery-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gallery-field.component.css'
@@ -19,7 +23,24 @@ export class GalleryFieldComponent extends ArrayFieldComponent {
 
   isSending = signal<boolean>(false);
 
-  onUpload(event: FileSelectEvent) {
+  /** The names of the last chosen files that are not images. */
+  invalidFiles = signal<string[]>([]);
+
+  onSelectFiles(input: HTMLInputElement) {
+    const files = Array.from(input.files ?? []);
+    // Without this, the browser does not tell when the same file is chosen again.
+    input.value = '';
+
+    // `accept` is only a suggestion: the user can still choose other files.
+    const images = files.filter((file) => file.type.startsWith('image/'));
+    this.invalidFiles.set(files.filter((file) => !images.includes(file)).map((file) => file.name));
+
+    if (images.length > 0) {
+      this.onUpload({ files: images });
+    }
+  }
+
+  onUpload(event: MCFileSelectEvent) {
     this.isSending.set(true);
 
     // Verify if the element is FormArray

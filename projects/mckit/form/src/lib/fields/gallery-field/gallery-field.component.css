@@ -1,4 +1,9 @@
 @import "../../../../../core/src/lib/styles/button.css";
 @import "../../../../../core/src/lib/styles/textarea.css";
-/* `shrink-0` is compiled here too, so that it does not depend on the Tailwind of the application: the buttons keep their width when the image leaves no room. */
-@source inline("mc-button mc-button-text-secondary mc-button-text-warn mc-button-text-danger mc-button-sm mc-button-icon-only mc-button-icon shrink-0");
+/* `shrink-0` and `min-w-min` are compiled here too, so that they do not depend on the Tailwind of the application: the buttons of an image keep their width when it leaves no room, and the one that uploads images does not cut its text. */
+@source inline("mc-button mc-button-text-primary mc-button-text-secondary mc-button-text-warn mc-button-text-danger mc-button-sm mc-button-icon-only mc-button-icon shrink-0 min-w-min");
+
+/* The icon of the button that uploads images is a bit larger than its text. */
+.mc-gallery-field-add-icon {
+  font-size: var(--p-icon-size, 0.875rem);
+}
