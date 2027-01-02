@@ -391,12 +391,12 @@ The project publishes packages to NPM. Use the following commands (or let CI han
 
 ## 🖥️ Playground / Example Application
 
-The `example` application (`projects/example`) showcases real-life implementations of the modules. You can explore the following layouts and features:
+The `example` application (`projects/example`) showcases real-life implementations of the modules. All its pages use the Axis layout (`@mckit/layout-axis`), except the authentication screens, which have no layout. You can explore the following features:
 
-- 🗂️ **Layouts**: Basic (`/basic`), Sakai (`/sakai`), Fuse (`/fuse`), AI (`/ai`), and Axis (`/axis`).
+- 🗂️ **Layout & Cards**: Page with the heading, the cards and the lists (`/test`, the default page), and the components of the Axis layout (`/axis-page`).
 - 🔑 **Authentication Screens**: Standard basic (`/login`), screen-split half (`/login-half`), Sakai-styled (`/login-sakai`), and split registration (`/register-split`).
-- 📋 **Components & Forms**: Monaco / Quill field integrations, Cron builders, and OData table integration (`/fuse/odata` and `/fuse/table`).
-- 💬 **Chat & Socket**: Real-time conversation layouts (`/fuse/conversation`).
+- 📋 **Components & Forms**: Form fields with Monaco (`/form`) and Quill (`/post` and `/product`), step-by-step form (`/wizard`), and OData table integration (`/odata`, `/odata-grid` and `/table`).
+- 💬 **Chat & Socket**: Real-time conversation layouts (`/conversation`).
 
 ---
 

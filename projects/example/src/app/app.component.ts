@@ -68,15 +68,16 @@ export class AppComponent implements OnInit {
       new MCSubtitle('Acerca de '),
       new MCSubtitle('Contacto'),
       new MCMenu([
-        { label: 'Item 1', link: '/basic', icon: 'pi pi-times' },
-        { label: 'Item 1', link: '/basic', icon: 'pi pi-times' },
-        {
-          label: 'Item 2', children: [
-            { label: 'Sub Item 1', link: '/basic' },
-            { label: 'Sub Item 2', link: '/basic' },
-            { label: 'Sub Item 3', link: '/basic' },
-          ]
-        }
+        { label: 'Test page', link: '/test', icon: 'pi pi-home' },
+        { label: 'Table', link: '/table', icon: 'pi pi-table' },
+        { label: 'OData', link: '/odata', icon: 'pi pi-database' },
+        { label: 'OData grid', link: '/odata-grid', icon: 'pi pi-th-large' },
+        { label: 'Form', link: '/form', icon: 'pi pi-pencil' },
+        { label: 'Form wizard', link: '/wizard', icon: 'pi pi-list-check' },
+        { label: 'Post', link: '/post', icon: 'pi pi-file-edit' },
+        { label: 'Product', link: '/product', icon: 'pi pi-box' },
+        { label: 'Conversation', link: '/conversation', icon: 'pi pi-comments' },
+        { label: 'Axis page', link: '/axis-page', icon: 'pi pi-id-card' },
       ])
     ]);
   }

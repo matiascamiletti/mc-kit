@@ -129,4 +129,4 @@ ng test @mckit/layout-axis           # vitest unit tests
 npm run publish-layout-axis          # build + publish to npm
 ```
 
-The playground app serves this layout at [http://localhost:4200/axis](http://localhost:4200/axis) (`npm start`).
+The playground app serves this layout at [http://localhost:4200](http://localhost:4200) (`npm start`).
