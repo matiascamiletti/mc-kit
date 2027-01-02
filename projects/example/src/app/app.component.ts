@@ -65,6 +65,7 @@ export class AppComponent implements OnInit {
       new MCSubtitle('MENU'),
       new MCMenu([
         { label: 'Dashboard', link: '/dashboard', icon: 'pi pi-home' },
+        { label: 'Notes', link: '/notes', icon: 'pi pi-bookmark' },
         { label: 'Test page', link: '/test', icon: 'pi pi-file' },
         { label: 'Table', link: '/table', icon: 'pi pi-table' },
         { label: 'OData', link: '/odata', icon: 'pi pi-database' },
