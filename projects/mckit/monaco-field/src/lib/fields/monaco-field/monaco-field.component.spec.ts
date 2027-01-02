@@ -122,17 +122,42 @@ describe('MonacoFieldComponent', () => {
     expect(look()).toEqual(['rgb(1, 1, 1)', '12px', '400', '12px']);
   });
 
-  it('should build theme colors as hex values and skip tokens that cannot be resolved', () => {
+  it('should give its box the look of a select without the theme, and follow the theme', () => {
+    const page: HTMLElement = fixture.nativeElement;
+    const box = page.appendChild(document.createElement('div'));
+    const scope = Array.from(document.querySelectorAll('style')).map((style) => /\.mc-monaco-field\[(_ngcontent[^\]]+)\]/.exec(style.textContent!)?.[1]).find(Boolean)!;
+    box.className = 'mc-monaco-field';
+    box.setAttribute(scope, '');
+    const look = (): string[] => {
+      const { borderTopColor, borderTopLeftRadius, backgroundColor } = getComputedStyle(box);
+      return [borderTopColor, borderTopLeftRadius, backgroundColor];
+    };
+
+    page.style.colorScheme = 'light';
+    expect(look()).toEqual(['rgb(203, 213, 225)', '6px', 'rgb(255, 255, 255)']);
+    page.style.colorScheme = 'dark';
+    expect(look()).toEqual(['rgb(82, 82, 91)', '6px', 'rgb(9, 9, 11)']);
+
+    page.style.cssText += '--p-form-field-border-color: rgb(1, 1, 1); --p-select-border-radius: 2px; --p-select-background: rgb(2, 2, 2);';
+    expect(look()).toEqual(['rgb(1, 1, 1)', '2px', 'rgb(2, 2, 2)']);
+  });
+
+  it('should build theme colors as hex values, with default ones, and skip tokens that cannot be resolved', () => {
     const root = document.documentElement;
-    root.style.setProperty('color-scheme', 'light');
-    root.style.setProperty('--p-form-field-color', 'light-dark(light-dark(#334155, #3f3f46), #ffffff)');
-    root.style.removeProperty('--p-select-background');
+    const names = ['color-scheme', '--p-form-field-color', '--p-form-field-background', '--p-select-background'];
+    const colors = (...values: string[]) => {
+      names.forEach((name, index) => root.style.setProperty(name, values[index] ?? ''));
+      return component.getThemeColors();
+    };
 
     try {
-      expect(component.getThemeColors()).toEqual({ 'editor.foreground': '#334155' });
+      expect(colors('light')).toEqual({ 'editor.foreground': '#334155', 'editor.background': '#ffffff' });
+      expect(colors('dark')).toEqual({ 'editor.foreground': '#ffffff', 'editor.background': '#09090b' });
+      expect(colors('light', 'light-dark(light-dark(#334155, #3f3f46), #ffffff)', '#111111')).toEqual({ 'editor.foreground': '#334155', 'editor.background': '#111111' });
+      expect(colors('light', '#222222', '#111111', '#333333')).toEqual({ 'editor.foreground': '#222222', 'editor.background': '#333333' });
+      expect(colors('light', '#222222', '', 'oklch(0.7 0.1 200)')).toEqual({ 'editor.foreground': '#222222' });
     } finally {
-      root.style.removeProperty('color-scheme');
-      root.style.removeProperty('--p-form-field-color');
+      names.forEach((name) => root.style.removeProperty(name));
     }
   });
 });
