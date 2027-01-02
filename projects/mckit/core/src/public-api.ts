@@ -13,6 +13,7 @@ export * from './lib/entities/mc-file';
 export * from './lib/entities/mc-toast-message';
 export * from './lib/entities/tooltip-position';
 export * from './lib/entities/dialog-position';
+export * from './lib/entities/mc-select';
 
 /**
  * Services
@@ -49,6 +50,7 @@ export * from './lib/components/toast/toast.component';
 export * from './lib/components/popover/popover.component';
 export * from './lib/components/dialog/dialog.component';
 export * from './lib/components/password/password.component';
+export * from './lib/components/select/select.component';
 
 /**
  * Modals

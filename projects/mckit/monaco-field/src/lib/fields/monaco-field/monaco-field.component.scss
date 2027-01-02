@@ -1,9 +1,10 @@
 .mc-monaco-field {
   position: relative;
-  border: 1px solid var(--p-select-border-color);
-  border-radius: var(--p-select-border-radius);
-  background: var(--p-select-background);
-  box-shadow: var(--p-select-shadow);
+  /* The variables of the theme for the selects, or the values of `core/src/lib/components/select/select.component.css`. */
+  border: 1px solid var(--p-select-border-color, var(--p-form-field-border-color, light-dark(#cbd5e1, #52525b)));
+  border-radius: var(--p-select-border-radius, var(--p-form-field-border-radius, 6px));
+  background: var(--p-select-background, var(--p-form-field-background, light-dark(#fff, #09090b)));
+  box-shadow: var(--p-select-shadow, var(--p-form-field-shadow, 0 1px 2px 0 rgb(18 18 23 / 5%)));
   padding-left: 10px;
   padding-right: 10px;
 

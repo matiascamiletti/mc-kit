@@ -32,14 +32,15 @@ export class MonacoFieldComponent extends MCFieldComponent {
 
   document = inject(DOCUMENT);
 
-  getColorFromCssByVar(variable: string): string | undefined {
-    return resolveCssVariableColor(variable, this.document);
+  getColorFromCssByVar(variable: string, fallback?: string): string | undefined {
+    return resolveCssVariableColor(variable, this.document, fallback);
   }
 
+  /** The colors of the theme, or the same ones by default as the box of the editor. */
   getThemeColors(): Record<string, string> {
     const colors: Array<[string, string | undefined]> = [
-      ['editor.foreground', this.getColorFromCssByVar('--p-form-field-color')],
-      ['editor.background', this.getColorFromCssByVar('--p-select-background')],
+      ['editor.foreground', this.getColorFromCssByVar('--p-form-field-color', 'light-dark(#334155, #fff)')],
+      ['editor.background', this.getColorFromCssByVar('--p-select-background', 'var(--p-form-field-background, light-dark(#fff, #09090b))')],
     ];
 
     return Object.fromEntries(colors.filter((entry): entry is [string, string] => entry[1] !== undefined));

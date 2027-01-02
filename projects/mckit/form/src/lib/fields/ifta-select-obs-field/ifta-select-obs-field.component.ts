@@ -4,12 +4,12 @@ import { MCFieldComponent } from '../mc-field.component';
 import { FormControl, FormGroup, ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
-import { SelectChangeEvent, SelectFilterEvent, SelectModule } from 'primeng/select';
+import { MCSelectChangeEvent, MCSelectComponent, MCSelectFilterEvent } from '@mckit/core';
 import { Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'mc-ifta-select-obs-field',
-  imports: [ReactiveFormsModule, SelectModule],
+  imports: [ReactiveFormsModule, MCSelectComponent],
   templateUrl: './ifta-select-obs-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-select-obs-field.component.css'
@@ -60,7 +60,7 @@ export class IftaSelectObsFieldComponent extends MCFieldComponent implements OnI
     });
   }
 
-  onChange(event: SelectChangeEvent) {
+  onChange(event: MCSelectChangeEvent) {
     if(this.field().config.extra_params == undefined){
       return;
     }
@@ -81,7 +81,7 @@ export class IftaSelectObsFieldComponent extends MCFieldComponent implements OnI
     }
   }
 
-  onFilter(event: SelectFilterEvent) {
+  onFilter(event: MCSelectFilterEvent) {
     if(this.field().config?.on_filter == undefined){
       return;
     }

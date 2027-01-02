@@ -52,6 +52,16 @@ describe('css-color utils', () => {
       expect(resolveCssVariableColor('--mc-missing-color', document)).toBeUndefined();
     });
 
+    it('should use the fallback only when the variable is not defined', () => {
+      document.documentElement.style.setProperty('color-scheme', 'dark');
+      const fallback = `var(${variable}, light-dark(#fff, #09090b))`;
+      expect(resolveCssVariableColor('--mc-missing-color', document, fallback)).toBe('#09090b');
+
+      document.documentElement.style.setProperty(variable, '#334155');
+      expect(resolveCssVariableColor('--mc-missing-color', document, fallback)).toBe('#334155');
+      expect(resolveCssVariableColor(variable, document, '#fff')).toBe('#334155');
+    });
+
     it('should not leave probe elements in the document', () => {
       const before = document.body.childElementCount;
 

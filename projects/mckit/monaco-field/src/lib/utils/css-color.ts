@@ -37,16 +37,17 @@ export function toHexColor(cssColor: string): string | undefined {
  * Resolves a CSS custom property holding a color to a hex value.
  * Theme tokens may be CSS functions such as light-dark(), so the variable is
  * applied to a probe element and the browser computes the final color.
+ * When the property is not defined, `fallback` is used instead: any CSS color, which may have other properties in it.
  */
-export function resolveCssVariableColor(variable: string, doc: Document): string | undefined {
+export function resolveCssVariableColor(variable: string, doc: Document, fallback?: string): string | undefined {
   const view = doc.defaultView;
-  if (!view || !view.getComputedStyle(doc.documentElement).getPropertyValue(variable).trim()) {
+  if (!view || (!fallback && !view.getComputedStyle(doc.documentElement).getPropertyValue(variable).trim())) {
     return undefined;
   }
 
   const probe = doc.createElement('span');
   probe.style.display = 'none';
-  probe.style.color = `var(${variable})`;
+  probe.style.color = fallback ? `var(${variable}, ${fallback})` : `var(${variable})`;
   doc.body.appendChild(probe);
   try {
     return toHexColor(view.getComputedStyle(probe).color);
