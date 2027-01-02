@@ -7,13 +7,13 @@ import { routes } from './app.routes';
 describe('routes', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter(routes)] }));
 
-  it('should open the test page in the Axis layout by default', async () => {
+  it('should open the dashboard in the Axis layout by default', async () => {
     const harness = await RouterTestingHarness.create();
 
     await harness.navigateByUrl('/', MCAxisLayoutComponent);
 
-    expect(TestBed.inject(Router).url).toBe('/test');
-    expect(harness.routeNativeElement?.querySelector('app-test-page')).not.toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/dashboard');
+    expect(harness.routeNativeElement?.querySelector('app-dashboard-page')).not.toBeNull();
   });
 
   it('should only have the Axis layout', () => {
