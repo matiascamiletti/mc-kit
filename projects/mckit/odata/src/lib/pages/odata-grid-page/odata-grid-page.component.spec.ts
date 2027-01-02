@@ -156,4 +156,17 @@ describe('MCOdataGridPage', () => {
       expect(colors()).toEqual([['rgb(1, 1, 1)', 'rgb(2, 2, 2)'], ['rgb(3, 3, 3)', 'rgb(4, 4, 4)']]);
     });
   });
+
+  it('should ask the user before deleting', () => {
+    const deleteSpy = spyOn(component, 'onDelete');
+    component.onClickRemove(9);
+    fixture.detectChanges();
+    const dialog = document.querySelector('[role="alertdialog"]')!;
+    expect(dialog.textContent).toContain('Delete Confirmation');
+    expect(deleteSpy).not.toHaveBeenCalled();
+
+    Array.from(dialog.querySelectorAll('button')).find(({ textContent }) => textContent === 'Yes')!.click();
+    fixture.detectChanges();
+    expect(deleteSpy).toHaveBeenCalledOnceWith(9);
+  });
 });

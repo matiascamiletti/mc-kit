@@ -1,14 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, contentChild, contentChildren, inject, input, OnDestroy, OnInit, output, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { MCApiRestHttpService, MCColumn, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
+import { MCApiRestHttpService, MCColumn, MCConfirmationService, MCConfirmDialogComponent, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
 import { MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
 import { MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
-import { ConfirmationService, SortMeta } from 'primeng/api';
+import { SortMeta } from 'primeng/api';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
 import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'primeng/table';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-template.directive';
 import { MCRightHeaderTemplateDirective } from '../../directives/right-header-template.directive';
 import { MCTopContentTemplateDirective } from '../../directives/top-content-template.directive';
@@ -24,11 +23,11 @@ export enum MCOdataGridLayoutType {
 
 @Component({
   selector: 'mc-odata-grid-page',
-  imports: [CommonModule, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, MCToastComponent, ConfirmDialogModule, PaginatorModule],
+  imports: [CommonModule, MCSearchField, MCFilterButton, ShowColumnsButton, MCTable, MCThTemplateDirective, MCTdTemplateDirective, MCToastComponent, MCConfirmDialogComponent, PaginatorModule],
   templateUrl: './odata-grid-page.component.html',
   styleUrl: './odata-grid-page.component.css',
   changeDetection: ChangeDetectionStrategy.Eager,
-  providers: [MCToastService, ConfirmationService]
+  providers: [MCToastService, MCConfirmationService]
 })
 export class MCOdataGridPage extends MCOdataPage {
 

@@ -2,11 +2,10 @@ import { Component, ChangeDetectionStrategy, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { StorageMap } from '@ngx-pwa/local-storage';
-import { ConfirmationService } from 'primeng/api';
 import { config as rxjsConfig, of, throwError } from 'rxjs';
 import { MCOdataPage } from './odata-page.component';
 import { MCFilter, MCConditionResult, MCResultFilter } from '@mckit/filter';
-import { MCToastComponent, MCToastMessage, MCToastService } from '@mckit/core';
+import { MCConfirmDialogComponent, MCToastComponent, MCToastMessage, MCToastService } from '@mckit/core';
 import { MCLoaderService } from '@mckit/loader';
 import { MCOdataTableComponent } from '../../components/odata-table.component';
 import { MCOdataSignalTableComponent } from '../../components/odata-signal-table.component';
@@ -48,8 +47,7 @@ describe('MCOdataPage & Table Base Components', () => {
       providers: [
         provideNoopAnimations(),
         { provide: StorageMap, useValue: storageSpy },
-        MCLoaderService,
-        ConfirmationService
+        MCLoaderService
       ]
     }).compileComponents();
 
@@ -108,11 +106,6 @@ describe('MCOdataPage & Table Base Components', () => {
     component.onDelete(5);
     expect(mockHttpService.delete).toHaveBeenCalledWith(5);
 
-    const confirmSpy = spyOn(component.confirmationService, 'confirm').and.callFake((opts: any) => opts.accept());
-    component.onClickRemove(9);
-    expect(confirmSpy).toHaveBeenCalled();
-    expect(mockHttpService.delete).toHaveBeenCalledWith(9);
-
     expect(component.isShowMoreOptions()).toBeFalse();
     component.toggleMoreOptions();
     expect(component.isShowMoreOptions()).toBeTrue();
@@ -129,6 +122,54 @@ describe('MCOdataPage & Table Base Components', () => {
 
     component.onRowClickChange({ id: 1 });
     expect(clickSpy).toHaveBeenCalledWith({ id: 1 });
+  });
+
+  describe('confirmation before deleting', () => {
+    const dialogs = () => document.querySelectorAll('[role="alertdialog"]');
+    const click = (name: string) => {
+      Array.from(dialogs()[0].querySelectorAll('button')).find(({ textContent }) => textContent === name)!.click();
+      fixture.detectChanges();
+    };
+
+    afterEach(() => fixture.destroy());
+
+    it('should only delete when the user accepts', () => {
+      component.onClickRemove(9);
+      fixture.detectChanges();
+      expect(dialogs()[0].textContent).toContain('Delete Confirmation');
+      expect(dialogs()[0].textContent).toContain('Are you sure that you want to proceed?');
+      click('No');
+      expect(mockHttpService.delete).not.toHaveBeenCalled();
+
+      component.onClickRemove(9);
+      fixture.detectChanges();
+      click('Yes');
+      expect(mockHttpService.delete).toHaveBeenCalledOnceWith(9);
+    });
+
+    it('should be asked in the page, and not in the window of the application too', () => {
+      const application = TestBed.createComponent(MCConfirmDialogComponent);
+      component.onClickRemove(9);
+      fixture.detectChanges();
+      application.detectChanges();
+      expect(dialogs().length).toBe(1);
+    });
+
+    it('should be asked by the tables in the window of the application, without adding a provider', () => {
+      const application = TestBed.createComponent(MCConfirmDialogComponent);
+      const tables: Type<ConcreteOdataTableComponent | ConcreteOdataSignalTableComponent>[] = [ConcreteOdataTableComponent, ConcreteOdataSignalTableComponent];
+      tables.forEach((table, index) => {
+        const { componentInstance } = TestBed.createComponent(table);
+        componentInstance.httpService = mockHttpService;
+        componentInstance.onRemoveConfirm(index);
+        application.detectChanges();
+        expect(mockHttpService.delete).not.toHaveBeenCalledWith(index);
+        click('Yes');
+        application.detectChanges();
+        expect(mockHttpService.delete).toHaveBeenCalledWith(index);
+      });
+      application.destroy();
+    });
   });
 
   describe('button of small screens', () => {

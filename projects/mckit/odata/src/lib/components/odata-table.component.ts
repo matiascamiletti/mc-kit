@@ -1,9 +1,9 @@
 import { Component, inject, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { MCLoaderService } from "@mckit/loader";
 import { StorageMap } from "@ngx-pwa/local-storage";
-import { ConfirmationService, SortMeta } from "primeng/api";
+import { SortMeta } from "primeng/api";
 import { MCOdata } from "../entities/mc-odata";
-import { MCApiRestHttpService, MCColumn, MCListResponse, MCToastService } from "@mckit/core";
+import { MCApiRestHttpService, MCColumn, MCConfirmationService, MCListResponse, MCToastService } from "@mckit/core";
 import { catchError, Observable, Subscription, tap } from "rxjs";
 import { TableFilterEvent, TablePageEvent } from "primeng/table";
 import { MCColumnsChangeEvent } from "@mckit/table";
@@ -17,7 +17,7 @@ import { MCColumnsChangeEvent } from "@mckit/table";
 export abstract class MCOdataTableComponent<T extends { id?: any }> implements OnInit {
   loaderService = inject(MCLoaderService);
   storageService = inject(StorageMap);
-  confirmationService = inject(ConfirmationService);
+  confirmationService = inject(MCConfirmationService);
   messageService = inject(MCToastService);
 
   httpService?: MCApiRestHttpService<T>;
@@ -132,9 +132,6 @@ export abstract class MCOdataTableComponent<T extends { id?: any }> implements O
       message: 'Are you sure that you want to proceed?',
       header: 'Delete Confirmation',
       icon: 'pi pi-exclamation-triangle',
-      acceptIcon: "none",
-      rejectIcon: "none",
-      rejectButtonStyleClass: "p-button-text",
       accept: () => {
         this.onDelete(id);
       },
