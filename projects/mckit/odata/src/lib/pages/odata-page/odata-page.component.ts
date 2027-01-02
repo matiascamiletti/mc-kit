@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, contentChild, contentChildren, inject, input, OnDestroy, OnInit, output, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MCApiRestHttpService, MCColumn, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
-import { MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
+import { MCBreadcrumbItem, MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
 import { MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
-import { ConfirmationService, MenuItem, SortMeta } from 'primeng/api';
+import { ConfirmationService, SortMeta } from 'primeng/api';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
 import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'primeng/table';
@@ -25,7 +25,7 @@ import { PaginatorState } from 'primeng/paginator';
 
 })
 export class MCOdataPage implements OnInit, OnDestroy {
-  breadcrumb = input<Array<MenuItem>>();
+  breadcrumb = input<Array<MCBreadcrumbItem>>();
 
   title = input<string>();
   subtitle = input<string>();

@@ -4,7 +4,7 @@ import { MCApiRestHttpService, MCColumn, MCListResponse, MCToastComponent, MCToa
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
 import { MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
 import { MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
-import { ConfirmationService, MenuItem, SortMeta } from 'primeng/api';
+import { ConfirmationService, SortMeta } from 'primeng/api';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
 import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'primeng/table';
@@ -44,12 +44,4 @@ export class MCOdataGridPage extends MCOdataPage {
   changeLayout(layout: MCOdataGridLayoutType) {
     this.layoutType.set(layout);
   }
-
-
-  // Borrar
-  //breadcrumb = input<Array<MenuItem>>();
-  //title = input<string>();
-  //subtitle = input<string>();
-
-
 }

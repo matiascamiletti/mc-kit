@@ -1,7 +1,7 @@
 
 import { Component, inject, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MCRightHeaderTemplateDirective, MCOdataPage } from '../../../../../mckit/odata/src/public-api';
-import { MenuItem } from 'primeng/api';
+import { MCBreadcrumbItem } from '@mckit/layout-core';
 import { MCConfigFilter, MCFilter, MCItemFilter } from '../../../../../mckit/filter/src/public-api';
 import { Observable, of } from 'rxjs';
 import { MCActionsColumn, MCTdTemplateDirective, MCThTemplateDirective } from '@mckit/table';
@@ -18,7 +18,7 @@ export class OdataPageComponent implements OnInit {
 
   odataPage = viewChild(MCOdataPage);
 
-  breadcrumb: MenuItem[] = [
+  breadcrumb: MCBreadcrumbItem[] = [
     { label: 'Home', routerLink: '/' },
     { label: 'Users' }
   ];
