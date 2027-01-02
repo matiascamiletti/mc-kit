@@ -10,6 +10,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
 - [Components](#components)
   - [Card](#card)
   - [Dialog](#dialog)
+  - [Input Number](#input-number)
   - [Loaded Object](#loaded-object)
   - [Message](#message)
   - [Popover](#popover)
@@ -153,6 +154,28 @@ imports: [MCDialogComponent],
 - `close()`: la cierra.
 
 Las listas que el contenido abre en el `body`, como las de un select, se ven por encima. Por eso no es un `<dialog>` nativo: el navegador las dejaría detrás.
+
+### Input Number
+
+Un número con formato en un `<input>`, para formularios de Angular. El campo muestra `$1,234.50` mientras se escribe, y el valor del formulario es `1234.5`, o `null` si está vacío.
+
+#### - Import directive
+
+```ts
+imports: [MCInputNumberDirective, ReactiveFormsModule],
+```
+
+#### - HTML
+
+```html
+<input type="text" mcInputNumber currency="USD" [maxFractionDigits]="9" formControlName="price" />
+```
+
+- `currency`: código de la moneda. Sin él, es un número sin símbolo.
+- `locale`: idioma del formato. Por defecto, `en-US`.
+- `maxFractionDigits`: cuántos decimales se pueden escribir. Por defecto, los de la moneda.
+
+Las flechas de arriba y abajo suman o restan uno.
 
 ### Loaded Object
 

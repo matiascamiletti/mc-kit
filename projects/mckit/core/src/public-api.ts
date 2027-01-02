@@ -29,6 +29,7 @@ export * from './lib/services/mc-toast.service';
  * Directives
  */
 export * from './lib/directives/tooltip.directive';
+export * from './lib/directives/input-number.directive';
 
 /** Components */
 export * from './lib/components/mc-core-component';

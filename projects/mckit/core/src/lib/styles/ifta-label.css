@@ -6,8 +6,8 @@
  *     <label for="name">Name</label>
  *   </div>
  *
- * The field can also be one of PrimeNG (`p-select`, `p-multiselect`, `p-inputnumber` or `p-datepicker`), which does not need
- * any class: here it gets the room for the label.
+ * The field can also be one of PrimeNG (`p-select`, `p-multiselect` or `p-datepicker`), which does not need any class: here it
+ * gets the room for the label.
  *
  * Each component that has one imports this file in its stylesheet, along with `input-text.css` if its field is the one of MC
  * Kit. That file explains how these files work.
