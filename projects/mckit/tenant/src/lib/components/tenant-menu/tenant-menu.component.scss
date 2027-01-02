@@ -1,7 +1,31 @@
-:host ::ng-deep p-splitbutton {
-    .p-splitbutton-button {
-        width: 100% !important;
+@import "../../../../../core/src/lib/styles/button.css";
+@source inline("mc-button mc-button-text-contrast mc-button-icon-only");
+
+/* Two buttons that look like one: the sides where they meet are straight. */
+.mc-split-button {
+    display: inline-flex;
+    width: 100%;
+
+    .mc-button:first-child {
+        width: 100%;
+        border-inline-end: 0;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
     }
+
+    .mc-button:last-child {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+
+    .mc-button:focus-visible {
+        z-index: 1;
+    }
+}
+
+.mc-split-button-arrow {
+    width: var(--p-icon-size, 0.875rem);
+    height: var(--p-icon-size, 0.875rem);
 }
 
 .tenant-image {

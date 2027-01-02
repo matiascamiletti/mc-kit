@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { onOverlayDismiss } from '../../helpers/overlay-dismiss.helper';
-import { overlayPlacement } from '../../helpers/overlay-placement.helper';
+import { placeOverlay } from '../../helpers/overlay-placement.helper';
 import { zIndexAbove } from '../../helpers/z-index.helper';
 
 /** Over the dialogs and the popovers, which start at 1000. */
@@ -101,12 +101,6 @@ export abstract class FieldPanelBase implements ControlValueAccessor {
 
   /** Below the field, or above it when there is no room. */
   private place(panel: HTMLElement): void {
-    const { documentElement } = panel.ownerDocument;
-    const viewport = { width: documentElement.clientWidth, height: documentElement.clientHeight };
-    const size = { width: panel.offsetWidth, height: panel.offsetHeight, gutter: GUTTER };
-    const { side, left, top } = overlayPlacement(this.host.getBoundingClientRect(), size, viewport, this.keepsSide && panel.hasAttribute('data-top'));
-    panel.style.left = `${left + documentElement.scrollLeft}px`;
-    panel.style.top = `${top + documentElement.scrollTop}px`;
-    panel.toggleAttribute('data-top', side === 'top');
+    placeOverlay(panel, this.host, GUTTER, this.keepsSide && panel.hasAttribute('data-top'));
   }
 }

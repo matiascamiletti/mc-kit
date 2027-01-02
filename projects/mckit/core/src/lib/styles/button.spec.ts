@@ -20,6 +20,7 @@ const LIGHT: Looks = {
   'text-info': ['none none #0ea5e9', '#f0f9ff none #0ea5e9', '#e0f2fe none #0ea5e9', '#0ea5e9'],
   'text-warn': ['none none #f97316', '#fff7ed none #f97316', '#ffedd5 none #f97316', '#f97316'],
   'text-danger': ['none none #ef4444', '#fef2f2 none #ef4444', '#fee2e2 none #ef4444', '#ef4444'],
+  'text-contrast': ['none none #020617', '#f8fafc none #020617', '#f1f5f9 none #020617', '#020617'],
   'link': ['none none #10b981', 'none none #10b981', 'none none #10b981', '#10b981']
 };
 
@@ -38,6 +39,7 @@ const DARK: Looks = {
   'text-info': ['none none #38bdf8', '#38bdf8/4 none #38bdf8', '#38bdf8/16 none #38bdf8', '#38bdf8'],
   'text-warn': ['none none #fb923c', '#fb923c/4 none #fb923c', '#fb923c/16 none #fb923c', '#fb923c'],
   'text-danger': ['none none #f87171', '#f87171/4 none #f87171', '#f87171/16 none #f87171', '#f87171'],
+  'text-contrast': ['none none #ffffff', '#27272a none #ffffff', '#3f3f46 none #ffffff', '#ffffff'],
   'link': ['none none #34d399', 'none none #34d399', 'none none #34d399', '#34d399']
 };
 
@@ -76,6 +78,7 @@ const VARIABLES: Looks = {
   'text-info': text('info'),
   'text-warn': text('warn'),
   'text-danger': text('danger'),
+  'text-contrast': text('contrast'),
   'link': ['none none link-color', 'none none link-hover-color', 'none none link-active-color', 'primary-focus-ring-color']
 };
 
@@ -84,7 +87,7 @@ const VARIABLES: Looks = {
   styles: `
     @import "./button.css";
     @source inline("mc-button mc-button-{primary,secondary,success,info,danger,outlined-primary,outlined-secondary,outlined-success,outlined-danger}");
-    @source inline("mc-button-{text-primary,text-secondary,text-info,text-warn,text-danger,link,icon,icon-right}");
+    @source inline("mc-button-{text-primary,text-secondary,text-info,text-warn,text-danger,text-contrast,link,icon,icon-right}");
   `,
   template: `
     @for (look of looks; track look) { <button type="button" [class]="'look mc-button mc-button-' + look">Button</button> }
@@ -221,13 +224,14 @@ describe('button.css', () => {
       'text-info': 'text-info-active-background none',
       'text-warn': 'text-warn-active-background none',
       'text-danger': 'text-danger-active-background none',
+      'text-contrast': 'text-contrast-active-background none',
       'link': 'primary 16% none'
     });
   });
 
   it('should take the shadow of the ring from the theme: the one of each kind of button or, without it, the one of the whole theme', () => {
     const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button.look'));
-    const kinds = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
+    const kinds = ['primary', 'secondary', 'success', 'info', 'warn', 'danger', 'contrast'];
     const kindOf = (look: string): string => look === 'link' ? 'primary' : look.split('-').at(-1)!;
     const shadows = (): Record<string, string> => Object.fromEntries(buttons.map((button, index) => {
       button.focus({ focusVisible: true } as FocusOptions);
@@ -264,8 +268,8 @@ describe('button.css', () => {
     const [text, background] = [keeping('color'), keeping('backgroundColor')];
     ofTheApplication.remove();
 
-    expect(text).toEqual(['outlined-secondary', 'outlined-success', 'outlined-danger', 'text-secondary', 'text-info', 'text-warn', 'text-danger']);
-    expect(background).toEqual(['text-secondary', 'text-info', 'text-warn', 'text-danger']);
+    expect(text).toEqual(['outlined-secondary', 'outlined-success', 'outlined-danger', 'text-secondary', 'text-info', 'text-warn', 'text-danger', 'text-contrast']);
+    expect(background).toEqual(['text-secondary', 'text-info', 'text-warn', 'text-danger', 'text-contrast']);
   });
 
   it('should underline a link under the mouse, and only its text when it has an icon too', () => {

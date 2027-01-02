@@ -246,6 +246,13 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of these dialogs: CSS for `.p-dialog` no longer reaches them. Use the variables of the theme, for example `.mc-form-modal { --p-dialog-border-radius: 0; }`, or the `style` option.
   - Only if your preset customizes the `dialog` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these dialogs are not in that layer, so your CSS has to be stronger.
+- **Done:** `@mckit/tenant` no longer uses PrimeNG. The two buttons of `<mc-tenant-menu>` are now plain HTML, and the list of tenants is the new `<mc-dropdown-menu>` component of `@mckit/core`, which any application can use. It works and looks the same, so no changes are needed when updating. Update `@mckit/core` and `@mckit/tenant` together. Your application still needs PrimeNG, because `@mckit/core` and `@mckit/auth`, which this library uses, still depend on it.
+  - To use the menu on your own, see the [README of `@mckit/core`](./projects/mckit/core/README.md#dropdown-menu). It has what MC Kit uses, and not the other options of `p-splitbutton` or `p-tieredmenu`, such as submenus, links or disabled items.
+  - Some details are better: when the list closes, the focus of the keyboard goes back to the button with the arrow; that button has a name for screen readers; and a list that is longer than the window can be scrolled.
+  - Only if you extend `TenantMenuComponent`: its `items` are now `MCDropdownMenuItem`, of `@mckit/core`. The `MenuItem` of PrimeNG is still valid there, but only its `label`, `icon` and `command` have an effect.
+  - Only if your CSS or your tests use these buttons or the list: `p-splitbutton` and the `.p-splitbutton*` and `.p-tieredmenu*` classes are no longer there. Use `.mc-split-button .mc-button` for the buttons, and `.mc-dropdown-menu` and `.mc-dropdown-menu-item` for the list, which is in the `body`. You can also use the variables of the theme, for example `:root { --p-tieredmenu-border-radius: 0; }`.
+  - Only if your preset customizes the `splitbutton`, `tieredmenu` or `button` components, or is not based on Aura: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: these buttons and the list are not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -257,7 +264,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-dropdown-menu`, `mc-card`, `mc-password`, `mc-select`, `mc-multi-select`, `mc-autocomplete`, `mc-tags`, `mc-date-picker`, `mc-color-picker`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |

@@ -1,0 +1,13 @@
+@if (trigger()) {
+  <ul #panel role="menu" tabindex="-1" class="mc-dropdown-menu" animate.leave="mc-dropdown-menu-leave"
+    [id]="menuId" [attr.aria-label]="ariaLabel()" (keydown)="onKeydown($event)">
+    @for (item of items(); track $index) {
+      <li role="none">
+        <button type="button" role="menuitem" tabindex="-1" class="mc-dropdown-menu-item" (click)="choose($event, item)">
+          @if (item.icon) { <span class="mc-dropdown-menu-icon" [class]="item.icon" aria-hidden="true"></span> }
+          <span class="mc-dropdown-menu-label">{{ item.label }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}

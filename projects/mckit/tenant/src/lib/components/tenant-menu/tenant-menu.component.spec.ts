@@ -78,6 +78,71 @@ describe('TenantMenuComponent', () => {
     expect(mockTenantService.clickCurrent).toHaveBeenCalledWith(tenantA);
   });
 
+  describe('buttons', () => {
+    let current: HTMLButtonElement;
+    let arrow: HTMLButtonElement;
+
+    const menu = () => document.querySelector<HTMLElement>('body > [role="menu"]');
+    const press = (element: Element, key: string) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      element.dispatchEvent(event);
+      fixture.detectChanges();
+      return event;
+    };
+    const expanded = () => [arrow.getAttribute('aria-expanded'), arrow.getAttribute('aria-controls')];
+
+    beforeEach(() => {
+      [current, arrow] = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button'));
+    });
+
+    afterEach(() => fixture.destroy());
+
+    it('should have a name and say if the menu is open', () => {
+      expect([current.type, arrow.type, current.textContent!.trim()]).toEqual(['button', 'button', 'Tenant A']);
+      expect([arrow.getAttribute('aria-label'), arrow.getAttribute('aria-haspopup')]).toEqual(['Change tenant', 'menu']);
+      expect(expanded()).toEqual(['false', null]);
+      arrow.click();
+      fixture.detectChanges();
+      expect(expanded()).toEqual(['true', menu()!.id]);
+      press(menu()!, 'Escape');
+      expect(expanded()).toEqual(['false', null]);
+    });
+
+    it('should choose the current tenant with the first one, without opening the menu', () => {
+      current.click();
+      fixture.detectChanges();
+      expect(mockTenantService.clickCurrent).toHaveBeenCalledOnceWith(tenantA);
+      expect(menu()).toBeNull();
+    });
+
+    it('should choose another tenant in the menu, which is as wide as both buttons', () => {
+      arrow.click();
+      fixture.detectChanges();
+      const items = Array.from(menu()!.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+      expect(items.map(item => item.textContent!.trim())).toEqual(['Tenant A', 'Tenant B', 'New tenant']);
+      expect(menu()!.offsetWidth).toBeGreaterThanOrEqual(arrow.parentElement!.offsetWidth);
+      items[1].click();
+      fixture.detectChanges();
+      expect(mockTenantService.clickTenant).toHaveBeenCalledOnceWith(tenantB);
+      expect(menu()).toBeNull();
+    });
+
+    it('should open the menu with the arrows of the keyboard, without moving the page', () => {
+      for (const key of ['ArrowDown', 'ArrowUp']) {
+        expect(press(arrow, key).defaultPrevented).toBeTrue();
+        expect(document.activeElement).toBe(menu());
+        press(menu()!, 'Escape');
+        expect(document.activeElement).toBe(arrow);
+      }
+    });
+
+    it('should look like one button', () => {
+      const radius = (button: Element) => getComputedStyle(button).borderRadius;
+      expect([radius(current), radius(arrow)]).toEqual(['6px 0px 0px 6px', '0px 6px 6px 0px']);
+      expect(current.getBoundingClientRect().right).toBeCloseTo(arrow.getBoundingClientRect().left, 1);
+    });
+  });
+
   it('should unsubscribe on destroy', () => {
     const unsubSpy = spyOn(component.currentSubscription!, 'unsubscribe');
     component.ngOnDestroy();

@@ -1,16 +1,13 @@
 
 import { Component, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
-import { MCComponent, MCCoreComponent } from '@mckit/core';
-import { MenuItem } from 'primeng/api';
-import { MenuModule } from 'primeng/menu';
-import { SplitButtonModule } from 'primeng/splitbutton';
+import { MCComponent, MCCoreComponent, MCDropdownMenuComponent, MCDropdownMenuItem } from '@mckit/core';
 import { MCTenantService } from '../../services/tenant.service';
 import { MCTenant } from '../../entities/mc_tenant';
 import { Subscription, tap } from 'rxjs';
 
 @Component({
   selector: 'mc-tenant-menu',
-  imports: [MenuModule, SplitButtonModule],
+  imports: [MCDropdownMenuComponent],
   templateUrl: './tenant-menu.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tenant-menu.component.scss'
@@ -24,7 +21,7 @@ export class TenantMenuComponent extends MCCoreComponent implements OnDestroy {
 
   isLoading = signal(true);
 
-  items = signal<MenuItem[]>([]);
+  items = signal<MCDropdownMenuItem[]>([]);
 
   ngOnInit() {
     this.loadCurrent();
@@ -39,7 +36,7 @@ export class TenantMenuComponent extends MCCoreComponent implements OnDestroy {
     this.tenantService.list('')
       .pipe(
         tap(response => {
-          const items: MenuItem[] = response.data.map(tenant => ({
+          const items: MCDropdownMenuItem[] = response.data.map(tenant => ({
             label: tenant.name,
             icon: 'pi pi-building',
             command: () => this.tenantService.clickTenant(tenant)
@@ -68,6 +65,12 @@ export class TenantMenuComponent extends MCCoreComponent implements OnDestroy {
 
   onClickCurrent() {
     this.tenantService.clickCurrent(this.current());
+  }
+
+  protected openWithKey(event: Event, menu: MCDropdownMenuComponent) {
+    // The page would scroll.
+    event.preventDefault();
+    menu.toggle(event);
   }
 }
 

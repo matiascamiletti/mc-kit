@@ -13,6 +13,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [Date picker](#date-picker)
   - [Dialog](#dialog)
   - [Dialog service](#dialog-service)
+  - [Dropdown menu](#dropdown-menu)
   - [Input Number](#input-number)
   - [Loaded Object](#loaded-object)
   - [Message](#message)
@@ -289,6 +290,40 @@ export class EditUserComponent {
 Para que el componente de adentro pueda inyectar lo que provee el que lo abre, agregar `providers: [MCDialogService]` en ese componente.
 
 Para formularios que se guardan en un endpoint, extender `MCBaseHttpFormModal` o `MCBaseHttpModelFormModal`, que ya tienen `dialogService` y `dialogRef`.
+
+### Dropdown menu
+
+Lista de acciones que se abre al lado de un botón. Va debajo del botón o, si no hay lugar, arriba. Se cierra al elegir una acción, con Escape, con Tab, con un click afuera, al cambiar el tamaño de la ventana y cuando un scroll la separa del botón. No es el menú de navegación lateral, que es `mc-menu`.
+
+#### - Import component
+
+```ts
+imports: [MCDropdownMenuComponent],
+```
+
+#### - HTML
+
+```html
+<button type="button" aria-haspopup="menu" [attr.aria-expanded]="menu.isOpen()" (click)="menu.toggle($event)">Options</button>
+
+<mc-dropdown-menu #menu ariaLabel="Options" [items]="items" />
+```
+
+```ts
+items: MCDropdownMenuItem[] = [
+  { label: 'Edit', icon: 'pi pi-pencil', command: () => this.edit() },
+  { label: 'Delete', icon: 'pi pi-trash', command: () => this.delete() },
+];
+```
+
+- `items`: las acciones. `command` recibe `{ originalEvent, item }` y se llama con el menú ya cerrado.
+- `ariaLabel`: nombre del menú para los lectores de pantalla.
+- `anchor`: elemento al lado del que va, y que le da el ancho mínimo. Por defecto, el botón que lo abre.
+- `toggle(event)`: abre el menú al lado del elemento del evento, o lo cierra si ya está ahí.
+- `hide()`: lo cierra.
+- `isOpen()` y `menuId`: si está abierto y su `id`, para `aria-expanded` y `aria-controls` del botón.
+
+Con el teclado: flechas, Inicio, Fin o las primeras letras para moverse, y Enter o espacio para elegir.
 
 ### Input Number
 

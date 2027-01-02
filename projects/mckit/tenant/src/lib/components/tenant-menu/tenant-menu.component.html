@@ -1,13 +1,20 @@
-<!--<p-menu #menu [model]="items" [popup]="true" />-->
 @if (current() != undefined) {
-    <p-splitbutton label="Save" severity="contrast" [model]="items()" [text]="true" [appendTo]="'body'" class="w-full" (onClick)="onClickCurrent()">
-        <ng-template #content class="w-full">
-            <p class="flex items-center font-bold w-full">
+    <div #group class="mc-split-button">
+        <button type="button" class="mc-button mc-button-text-contrast" (click)="onClickCurrent()">
+            <span class="flex items-center font-bold w-full">
                 @if (current()?.image_url) {
                     <img loading="lazy" [src]="current()?.image_url" alt="" width="40" height="40" class="tenant-image" />
                 }
                 <span class="ml-2">{{current()?.name}}</span>
-            </p>
-        </ng-template>
-    </p-splitbutton>
+            </span>
+        </button>
+        <button type="button" class="mc-button mc-button-text-contrast mc-button-icon-only" aria-label="Change tenant" aria-haspopup="menu"
+            [attr.aria-expanded]="menu.isOpen()" [attr.aria-controls]="menu.isOpen() ? menu.menuId : null"
+            (click)="menu.toggle($event)" (keydown.arrowdown)="openWithKey($event, menu)" (keydown.arrowup)="openWithKey($event, menu)">
+            <svg class="mc-split-button-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M14.47 6.97a.75.75 0 0 1 1.06 1.06l-5 5a.75.75 0 0 1-1.06 0l-5-5a.75.75 0 0 1 1.06-1.06L10 11.44Z" />
+            </svg>
+        </button>
+    </div>
+    <mc-dropdown-menu #menu ariaLabel="Tenants" [items]="items()" [anchor]="group" />
 }
