@@ -3,7 +3,7 @@ import { Component, contentChild, contentChildren, inject, input, OnDestroy, OnI
 import { MCApiRestHttpService, MCColumn, MCConfirmationService, MCConfirmDialogComponent, MCListResponse, MCToastComponent, MCToastService } from '@mckit/core';
 import { MCConfigFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '@mckit/filter';
 import { MCBreadcrumbItem, MCPageHeadingComponent, MCSearchField } from '@mckit/layout-core';
-import { MCTable, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
+import { MCTable, MCTablePageEvent, MCTdTemplateDirective, MCThTemplateDirective, ShowColumnsButton } from '@mckit/table';
 import { SortMeta } from 'primeng/api';
 import { catchError, Observable, Subscription, tap } from 'rxjs';
 import { MCOdata } from '../../entities/mc-odata';
@@ -11,7 +11,6 @@ import { TablePageEvent, TableRowSelectEvent, TableRowUnSelectEvent } from 'prim
 import { MCLeftHeaderTemplateDirective } from '../../directives/left-header-template.directive';
 import { MCRightHeaderTemplateDirective } from '../../directives/right-header-template.directive';
 import { MCTopContentTemplateDirective } from '../../directives/top-content-template.directive';
-import { PaginatorState } from 'primeng/paginator';
 
 
 @Component({
@@ -86,12 +85,12 @@ export class MCOdataPage implements OnInit, OnDestroy {
   }
 
   onPage(event: TablePageEvent) {
-    this.data.setPageByPrimeNg(event);
+    this.data.setPageByEvent(event);
     this.loadItems();
   }
 
-  onPageOnly(event: PaginatorState) {
-    this.data.setPageByPrimeNg(event);
+  onPageOnly(event: MCTablePageEvent) {
+    this.data.setPageByEvent(event);
     this.loadItems();
   }
 

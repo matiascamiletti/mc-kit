@@ -284,9 +284,11 @@ describe('MCFilterProcessor & MCOdata', () => {
       expect(cloned.orderBy).toBe('created_at desc');
       expect(cloned.expands).toBe('category,tags');
 
-      odata.setPageByPrimeNg({ first: 10, rows: 10 });
-      expect(odata.skip).toBe(10);
-      expect(odata.top).toBe(10);
+      odata.setPageByEvent({ first: 10, rows: 10 });
+      expect([odata.skip, odata.top]).toEqual([10, 10]);
+
+      odata.setPageByPrimeNg({ first: 40, rows: 20 });
+      expect([odata.skip, odata.top]).toEqual([40, 20]);
 
       odata.cleanPage();
       expect(odata.skip).toBe(0);

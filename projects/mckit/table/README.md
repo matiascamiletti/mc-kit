@@ -2,6 +2,26 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.0.
 
+## Paginator
+
+`<mc-table>` already has a paginator. To add the same one to any other content, such as a grid of cards, add `MCPaginator` to the `imports` of your component:
+
+```html
+<mc-paginator [rows]="20" [totalRecords]="total()" (onPageChange)="load($event)" />
+```
+
+| Name                   | Description                                                                                     |
+| :--------------------- | :---------------------------------------------------------------------------------------------- |
+| `[rows]`               | Page size. Required. Also `[(rows)]`.                                                           |
+| `[totalRecords]`       | How many records there are in all the pages. Required.                                          |
+| `[first]`              | Index of the first record of the page, `0` by default. Also `[(first)]`.                        |
+| `[rowsPerPageOptions]` | Page sizes to choose from, `[5, 10, 20, 50]` by default.                                        |
+| `(onPageChange)`       | The user asked for another page or page size. Gives an `MCTablePageEvent`: `{ first, rows }`.    |
+
+It remembers what the user chooses, so `[first]` is only needed to change the page from your code.
+
+It follows the theme of the application. To change its look, use the variables of the theme, for example `mc-paginator { --p-paginator-background: transparent; }`.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

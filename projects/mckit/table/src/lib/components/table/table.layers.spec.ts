@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, output } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MCPaginator } from '../paginator/paginator.component';
 import { MCTable } from './table.component';
 
 const COLUMNS = [{ field: 'id', title: 'ID' }];
@@ -13,6 +14,9 @@ class App implements AfterViewInit {
   readonly rendered = output<void>();
   ngAfterViewInit() { this.rendered.emit(); }
 }
+
+@Component({ imports: [MCPaginator], template: '<mc-paginator [rows]="10" [totalRecords]="95" />' })
+class PaginatorApp {}
 
 describe('MCTable in applications with CSS layers', () => {
   let styles: HTMLStyleElement[];
@@ -45,6 +49,15 @@ describe('MCTable in applications with CSS layers', () => {
       expect(headerStyle(fixture).color).toBe('rgb(1, 2, 3)');
       expect(headerStyle(fixture).paddingLeft).not.toBe('0px');
     });
+  });
+
+  it('should put the paginator that is used without the table in that layer too', () => {
+    addStyle(`@layer reset, ui, later; @layer reset { .p-paginator { gap: 9px } } @layer later { .p-paginator { padding: 3px } }`);
+    addTheme('ui');
+    const fixture = TestBed.createComponent(PaginatorApp);
+    fixture.detectChanges();
+    const { columnGap, padding } = getComputedStyle(fixture.nativeElement.querySelector('p-paginator'));
+    expect([columnGap, padding]).toEqual(['4px', '3px']);
   });
 
   it('should win over every layer when the theme is not in one', () => {

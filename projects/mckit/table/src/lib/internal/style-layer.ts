@@ -3,9 +3,9 @@ export type TableStyleVariant = '' | 'layered';
 
 const THEME_STYLE = 'style[data-primeng-style-id="semantic-variables"]';
 const THEME_LAYER = /^\s*@layer\s+([^\s{;,]+)\s*\{/;
-/** Layer of the layered variant as it is published: see `table-view.component.scss`. */
+/** Layer of the layered variant as it is published: see `_variants.scss`. */
 const TABLE_LAYER = /@layer\s+primeng(?=\s*\{)/g;
-const TABLE_SCOPE = 'p-table[data-mc-table';
+const TABLE_SCOPE = /(p-table|mc-paginator)\[data-mc-table/;
 
 /**
  * Applications can ask PrimeNG to put its styles inside a CSS layer (`cssLayer`), and then rely on their own rules,
@@ -21,7 +21,7 @@ export function followThemeLayer({ head }: Document): TableStyleVariant {
 /** The layer of the theme can have any name, so it is not known until the application is running. */
 function moveTableStyles(style: HTMLStyleElement, layer: string): void {
   const css = style.textContent ?? '';
-  if (!css.includes(TABLE_SCOPE)) return;
+  if (!TABLE_SCOPE.test(css)) return;
   const moved = css.replace(TABLE_LAYER, () => `@layer ${layer}`);
   if (moved !== css) style.textContent = moved;
 }

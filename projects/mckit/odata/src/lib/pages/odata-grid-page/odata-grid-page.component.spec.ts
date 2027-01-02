@@ -157,6 +157,51 @@ describe('MCOdataGridPage', () => {
     });
   });
 
+  describe('paginator of the grid', () => {
+    let users: ComponentFixture<UsersPage>;
+    let list: jasmine.Spy;
+
+    const element = (selector: string): HTMLElement => users.nativeElement.querySelector(selector);
+    const click = (selector: string): void => {
+      element(selector).click();
+      users.detectChanges();
+    };
+    const currentPage = (): string => element('[aria-current="page"]').textContent!.trim();
+
+    beforeEach(() => {
+      users = TestBed.createComponent(UsersPage);
+      users.detectChanges();
+      const page = users.componentInstance.page();
+      list = spyOn(page.httpService(), 'list').and.callFake(() => of({ data: [{ id: 1, name: 'Ana' }], total: 95, per_page: page.data.top! }));
+      page.data.top = 10;
+      page.loadItems();
+      page.changeLayout(MCOdataGridLayoutType.GRID);
+      users.detectChanges();
+      list.calls.reset();
+    });
+
+    it('should load the page and the page size that the user chooses', () => {
+      click('.p-paginator-next');
+      expect(list.calls.mostRecent().args[0]).toContain('$top=10&$skip=10');
+      expect(currentPage()).toBe('2');
+
+      click('.p-select');
+      const sizes = Array.from(element('[role="listbox"]').children).map(({ textContent }) => textContent!.trim());
+      expect(sizes).toEqual(['5', '10', '20', '50']);
+
+      click('[role="option"][aria-label="5"]');
+      expect(list.calls.mostRecent().args[0]).toContain('$top=5&$skip=10');
+      expect(currentPage()).toBe('3');
+      expect(list).toHaveBeenCalledTimes(2);
+    });
+
+    it('should be laid out as part of the page, as before', () => {
+      const [box, paginator] = ['.odata-grid-paginator', 'p-paginator'].map(selector => element(selector).getBoundingClientRect());
+      expect(getComputedStyle(element('mc-paginator')).display).toBe('contents');
+      expect(paginator.left + paginator.width / 2).toBeCloseTo(box.left + box.width / 2, 0);
+    });
+  });
+
   it('should ask the user before deleting', () => {
     const deleteSpy = spyOn(component, 'onDelete');
     component.onClickRemove(9);

@@ -51,7 +51,7 @@ export abstract class MCOdataSignalTableComponent<T extends { id?: any }> implem
   }
 
   pageChange(event: TablePageEvent) {
-    this.data.setPageByPrimeNg(event);
+    this.data.setPageByEvent(event);
     this.loadItems();
   }
 

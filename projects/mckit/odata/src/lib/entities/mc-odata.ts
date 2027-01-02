@@ -1,6 +1,5 @@
-import { TablePageEvent } from "primeng/table";
+import { MCTablePageEvent } from "@mckit/table";
 import { MCFilterProcessor } from "./mc-filter-processor";
-import { PaginatorState } from "primeng/paginator";
 
 /**
  * Represents the MCOdata class.
@@ -36,7 +35,18 @@ export class MCOdata {
     this.skip = (page - 1) * pageSize;
   }
 
-  setPageByPrimeNg(event: TablePageEvent | PaginatorState): void {
+  /**
+   * Set the page that the user chose in `mc-table` or `mc-paginator`.
+   */
+  setPageByEvent(event: MCTablePageEvent): void {
+    this.top = event.rows;
+    this.skip = event.first;
+  }
+
+  /**
+   * @deprecated Use `setPageByEvent`. This one also takes the events of PrimeNG.
+   */
+  setPageByPrimeNg(event: Partial<MCTablePageEvent>): void {
     this.top = event.rows;
     this.skip = event.first;
   }

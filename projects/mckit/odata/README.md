@@ -33,6 +33,8 @@ A multi-select component that interacts with OData services. It supports searchi
 
 Represents the OData query parameters such as top, skip, orderBy, filters, and expands. It includes methods for setting pagination and converting the parameters to a query string.
 
+`setPageByEvent(event)` takes the event of `<mc-table>` (`onPage`) or `<mc-paginator>` (`onPageChange`). `setPageByPrimeNg` does the same, but it is deprecated.
+
 ### MCFilterProcessor
 
 Handles the conversion of table filters to OData filter strings. It supports various filter operations like equals, notEquals, startsWith, contains, and endsWith.

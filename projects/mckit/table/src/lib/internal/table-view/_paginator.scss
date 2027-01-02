@@ -1,15 +1,11 @@
 @use './mixins' as *;
 
-@mixin styles($table) {
-  $paginator: '#{$table} > p-paginator';
+/* `$parent` is the component that contains the paginator: the table or `mc-paginator`. */
+@mixin styles($parent) {
+  $paginator: '#{$parent} > p-paginator';
   $duration: var(--p-paginator-transition-duration, var(--p-transition-duration, 0.2s));
   $step: ':where(#{$paginator}) :is(.p-paginator-first, .p-paginator-prev, .p-paginator-next, .p-paginator-last)';
   $page: ':where(#{$paginator}) .p-paginator-page';
-
-  .p-datatable-paginator-bottom:where(#{$paginator}) {
-    @apply border-pager-border [border-style:solid]
-      [border-width:var(--p-datatable-paginator-bottom-border-width,0_0_1px)];
-  }
 
   .p-paginator:where(#{$paginator}) {
     @apply flex flex-wrap items-center justify-center bg-pager text-pager-text rounded-pager

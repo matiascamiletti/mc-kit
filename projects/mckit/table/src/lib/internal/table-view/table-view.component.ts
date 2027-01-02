@@ -1,21 +1,21 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  afterNextRender, ChangeDetectionStrategy, Component, computed, contentChild, DoCheck, DOCUMENT, inject, input,
-  linkedSignal, OnChanges, output, signal, SimpleChanges, TemplateRef, ViewEncapsulation,
+  ChangeDetectionStrategy, Component, computed, contentChild, input, linkedSignal, OnChanges, output, signal,
+  SimpleChanges, TemplateRef, ViewEncapsulation,
 } from '@angular/core';
 import {
   MCTablePageEvent, MCTableRowSelectEvent, MCTableRowUnselectEvent, MCTableSelectionMode, MCTableSortEvent,
 } from '../../entities/table-events';
+import { ROWS_PER_PAGE_OPTIONS } from '../paginator/page-math';
 import { TablePaginator } from '../paginator/paginator.component';
 import {
   EMPTY_SELECTION, RowSelectionChange, RowSelectionState, selectAllRows, selectRowRange, toggleRow,
 } from '../row-selection';
-import { followThemeLayer, TableStyleVariant } from '../style-layer';
+import { ThemeLayer } from '../theme-layer.directive';
 import { uniqueId } from '../unique-id';
 
 type SortState = { readonly field: string | undefined; readonly order: number };
 
-const ROWS_PER_PAGE_OPTIONS: readonly number[] = [5, 10, 20, 50];
 const DEFAULT_SORT_ORDER = 1;
 
 /**
@@ -34,12 +34,9 @@ const DEFAULT_SORT_ORDER = 1;
   host: {
     class: 'p-component p-datatable',
     '[class.p-datatable-hoverable]': '!!selectionMode()',
-    '[attr.data-mc-table]': 'styleVariant()',
   },
 })
-export class TableView implements OnChanges, DoCheck {
-  private readonly document = inject(DOCUMENT);
-
+export class TableView extends ThemeLayer implements OnChanges {
   readonly rows = input.required<readonly any[]>();
   readonly total = input.required<number>();
   readonly pageSizeInput = input.required<number>({ alias: 'pageSize' });
@@ -58,7 +55,6 @@ export class TableView implements OnChanges, DoCheck {
 
   protected readonly tableId = `${uniqueId('mc-table')}-table`;
   protected readonly rowsPerPageOptions = ROWS_PER_PAGE_OPTIONS;
-  protected readonly styleVariant = signal<TableStyleVariant>('');
 
   protected readonly first = signal(0);
   protected readonly pageSize = linkedSignal(() => this.pageSizeInput());
@@ -71,19 +67,9 @@ export class TableView implements OnChanges, DoCheck {
   readonly selection = computed(() => this.selectionState().selection);
   readonly anchorIndex = computed(() => this.selectionState().anchorIndex);
 
-  constructor() {
-    // The theme may be added to the page while the first view is being rendered.
-    afterNextRender(() => this.followTheme());
-  }
-
   ngOnChanges({ sortField, sortOrder }: SimpleChanges) {
     if (sortField) this.applySortInput({ ...this.currentSort, field: sortField.currentValue }, sortField.firstChange);
     if (sortOrder) this.applySortInput({ ...this.currentSort, order: sortOrder.currentValue }, sortOrder.firstChange);
-  }
-
-  ngDoCheck() {
-    // Applications may also load their theme later on.
-    if (!this.styleVariant()) this.followTheme();
   }
 
   /** Rows are read on every check, because applications may update the response in place. */
@@ -139,10 +125,6 @@ export class TableView implements OnChanges, DoCheck {
 
   selectAll(originalEvent: Event) {
     this.applySelection(originalEvent, selectAllRows(this.selectionState(), this.visibleRows()));
-  }
-
-  private followTheme() {
-    this.styleVariant.set(followThemeLayer(this.document));
   }
 
   private rangeTo(state: RowSelectionState, index: number): RowSelectionChange {

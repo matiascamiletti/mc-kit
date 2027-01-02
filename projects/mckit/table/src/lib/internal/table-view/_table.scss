@@ -92,4 +92,9 @@
     @include focus-ring('datatable-header-cell', '', 1px, solid, $primary-color,
       var(--p-datatable-header-cell-focus-ring-offset, -1px));
   }
+
+  .p-datatable-paginator-bottom:where(#{$table} > p-paginator) {
+    @apply border-pager-border [border-style:solid]
+      [border-width:var(--p-datatable-paginator-bottom-border-width,0_0_1px)];
+  }
 }
