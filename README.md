@@ -397,6 +397,7 @@ The `example` application (`projects/example`) showcases real-life implementatio
 - 📝 **Notes**: Notes that can be searched, filtered, pinned, created, edited and deleted, in the cards of the Axis layout (`/notes`). They are only in memory.
 - 📬 **Mailbox**: Mailbox with folders, search, a reading pane, and mails that can be starred, archived, deleted, written and replied, in the cards of the Axis layout (`/mailbox`). They are sample data, only in memory: nothing is sent.
 - 📁 **File Manager**: Folders and files that can be searched, uploaded (also by dropping them), renamed and deleted, and the space they use, in the cards of the Axis layout (`/file-manager`). They are sample data, only in memory: nothing is sent.
+- 👥 **Contacts**: Contacts that can be searched, filtered by group, marked as favorites, created, edited and deleted, with their details next to the list, in the cards of the Axis layout (`/contacts`). They are sample data, only in memory.
 - 🗂️ **Layout & Cards**: Page with the heading, the cards and the lists (`/test`), and the components of the Axis layout (`/axis-page`).
 - 🔑 **Authentication Screens**: Standard basic (`/login`), screen-split half (`/login-half`), Sakai-styled (`/login-sakai`), and split registration (`/register-split`).
 - 📋 **Components & Forms**: Form fields with Monaco (`/form`) and Quill (`/post` and `/product`), step-by-step form (`/wizard`), and OData table integration (`/odata`, `/odata-grid` and `/table`).
