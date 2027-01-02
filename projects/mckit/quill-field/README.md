@@ -1,63 +1,61 @@
-# QuillField
+# @mckit/quill-field
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
+A rich text field for the forms of MC Kit, made with [Quill](https://quilljs.com) 2. It does not use PrimeNG.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
 ```bash
-ng generate component component-name
+npm install @mckit/quill-field quill
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The styles of Quill (snow theme) come with the package, so there is nothing to import in your CSS. Quill is loaded only in the
+browser, so the field also works with server-side rendering.
+
+## In a form of MC Kit
+
+```typescript
+import { QuillField } from '@mckit/quill-field';
+
+config.fields = [
+  QuillField.init('content'),
+  QuillField.init('notes', { height: 400 }),
+];
+```
+
+`height` is the height of the text in pixels, without the toolbar: 250 by default.
+
+## On its own
+
+Add `MCQuillEditorComponent` to the `imports` of your component. It works with `formControl`, `formControlName` and `ngModel`:
+
+```html
+<mc-quill-editor formControlName="content" [height]="300" />
+```
+
+## Value
+
+The form gets the text as HTML, or `null` when the editor is empty, so `Validators.required` works. What the form writes does not
+change until the user edits it. The HTML comes from the user: sanitize it in your server, and before showing it out of Angular.
+
+## Styles
+
+The colors are the ones of the theme of the application, or the ones of Aura when there is none. To change them, use these variables:
+
+| Variables | What they change |
+| :-- | :-- |
+| `--p-editor-toolbar-background`, `-border-color`, `-border-radius` | The toolbar |
+| `--p-editor-toolbar-item-color`, `-hover-color`, `-active-color` | Its buttons and menus |
+| `--p-editor-overlay-background`, `-border-color`, `-border-radius`, `-shadow`, `-padding` | The list of a menu |
+| `--p-editor-overlay-option-color`, `-focus-color`, `-focus-background`, `-padding`, `-border-radius` | Its options |
+| `--p-editor-content-background`, `-border-color`, `-border-radius`, `-color` | The text |
+
+```css
+mc-quill-field { --p-editor-toolbar-background: #f8fafc; }
+```
+
+## Development
 
 ```bash
-ng generate --help
+npm run test-quill-field
+ng build @mckit/quill-field
 ```
-
-## Building
-
-To build the library, run:
-
-```bash
-ng build quill-field
-```
-
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
-
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-   ```bash
-   cd dist/quill-field
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

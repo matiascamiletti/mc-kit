@@ -1,0 +1,42 @@
+<div #toolbar class="mc-quill-editor-toolbar" [attr.inert]="disabled() ? '' : null">
+  <span class="ql-formats">
+    <select class="ql-header">
+      <option value="1">Heading</option>
+      <option value="2">Subheading</option>
+      <option selected>Normal</option>
+    </select>
+    <select class="ql-font">
+      <option selected>Sans Serif</option>
+      <option value="serif">Serif</option>
+      <option value="monospace">Monospace</option>
+    </select>
+  </span>
+  <span class="ql-formats">
+    <button type="button" class="ql-bold" aria-label="Bold"></button>
+    <button type="button" class="ql-italic" aria-label="Italic"></button>
+    <button type="button" class="ql-underline" aria-label="Underline"></button>
+  </span>
+  <span class="ql-formats">
+    <select class="ql-color"></select>
+    <select class="ql-background"></select>
+  </span>
+  <span class="ql-formats">
+    <button type="button" class="ql-list" value="ordered" aria-label="Ordered List"></button>
+    <button type="button" class="ql-list" value="bullet" aria-label="Unordered List"></button>
+    <select class="ql-align">
+      <option selected></option>
+      <option value="center">center</option>
+      <option value="right">right</option>
+      <option value="justify">justify</option>
+    </select>
+  </span>
+  <span class="ql-formats">
+    <button type="button" class="ql-link" aria-label="Insert Link"></button>
+    <button type="button" class="ql-image" aria-label="Insert Image"></button>
+    <button type="button" class="ql-code-block" aria-label="Insert Code Block"></button>
+  </span>
+  <span class="ql-formats">
+    <button type="button" class="ql-clean" aria-label="Remove Styles"></button>
+  </span>
+</div>
+<div #content class="mc-quill-editor-content" [style.height.px]="height()"></div>

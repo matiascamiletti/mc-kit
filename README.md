@@ -211,6 +211,14 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your preset customizes the `datepicker` or `inputtext` components: declare the variables you need in your CSS, as explained above.
   - Only if you use other global options of PrimeNG: `inputVariant` and `ripple` no longer reach this field.
   - Only if you use the `cssLayer` option of PrimeNG: this field is not in that layer, so your CSS has to be stronger.
+- **Done:** the rich text field, `QuillField` of `@mckit/quill-field`, now uses Quill directly, in the new `<mc-quill-editor>` component, without `p-editor`. It has the same tools, look and `height`, and the form still gets HTML, so most applications need no changes when updating. The package no longer needs PrimeNG nor `@primeuix/themes`.
+  - To use it on your own, see the [README of `@mckit/quill-field`](./projects/mckit/quill-field/README.md). It has what MC Kit uses, and not the other options of `p-editor`, such as its own toolbar, `placeholder`, `formats` or `modules`.
+  - The styles of Quill now come with the package: you can remove `quill/dist/quill.snow.css` from your CSS, unless you use Quill somewhere else. Keeping it does no harm.
+  - When the user deletes all the text, the form now gets `null`. Before, it got `<p></p>`, so `Validators.required` took it as filled. Only if your code compares the value with `<p></p>`: change it.
+  - Some details are better: a disabled control can no longer be edited; undo no longer takes away the text that the form loaded; the field is also marked as touched when the focus leaves it; and the lists no longer show a number over their dots.
+  - Only if your CSS or your tests use this field: `p-editor` and the `.p-editor*` classes are no longer there. Use `.mc-quill-editor`, `.mc-quill-editor-toolbar` and `.mc-quill-editor-content`. The `.ql-*` classes of Quill are the same.
+  - Only if your preset customizes the `editor` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use the `cssLayer` option of PrimeNG: this field is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -235,7 +243,7 @@ The workspace is structured around a core library and multiple feature/utility s
 | **`@mckit/odata`**        | Seamless OData API binding              | OData table binding, server-side pagination/filtering/sorting, and multi-select OData helpers.         |
 | **`@mckit/form`**         | Dynamic and reactive form components    | Base inputs, validations, helper modules, and custom forms.                                            |
 | **`@mckit/monaco-field`** | Monaco Code Editor input control        | Embedded Monaco editor with Angular Forms integration.                                                 |
-| **`@mckit/quill-field`**  | Quill Rich-Text Editor input control    | Pre-configured WYSIWYG editor for standard HTML text formats.                                          |
+| **`@mckit/quill-field`**  | Quill Rich-Text Editor input control    | `mc-quill-editor`, a pre-configured WYSIWYG editor for standard HTML text formats.                     |
 | **`@mckit/tenant`**       | Multi-tenant context and layout helpers | Switchers, interceptors, and hooks for SaaS environments.                                              |
 | **`@mckit/chat`**         | Real-time chat elements                 | Bubbles, list of conversations, input bars, and message templates.                                     |
 | **`@mckit/socket`**       | Socket.io integration layer             | Pre-configured providers, services, and RxJS-friendly socket events.                                   |
@@ -314,7 +322,6 @@ Tailwind v4 is configured in `projects/example/src/styles.scss` using the modern
 ```scss
 @use "tailwindcss";
 @use "primeicons/primeicons.css";
-@use "quill/dist/quill.snow.css";
 
 @plugin "tailwindcss-primeui";
 

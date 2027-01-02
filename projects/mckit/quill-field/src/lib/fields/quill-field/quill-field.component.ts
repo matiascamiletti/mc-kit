@@ -2,11 +2,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MCField, MCFieldComponent } from '@mckit/form';
-import { EditorModule } from 'primeng/editor';
+import { MCQuillEditorComponent } from '../../components/quill-editor/quill-editor.component';
 
 @Component({
   selector: 'mc-quill-field',
-  imports: [ReactiveFormsModule, EditorModule],
+  imports: [ReactiveFormsModule, MCQuillEditorComponent],
   templateUrl: './quill-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './quill-field.component.css'
