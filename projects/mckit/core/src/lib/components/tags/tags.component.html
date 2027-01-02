@@ -1,0 +1,23 @@
+@if (labels().length) {
+  <ul class="mc-tags-list" role="list" aria-label="Tags">
+    @for (label of labels(); track $index) {
+      <li class="mc-tags-tag">
+        <span class="mc-tags-label">{{ label }}</span>
+        <!-- The Tab key goes to the field, and the arrows go from there to the buttons. -->
+        <button #button type="button" class="mc-tags-remove" tabindex="-1" [attr.aria-label]="'Remove ' + label" [disabled]="isDisabled()"
+          (click)="remove($index)" (keydown)="onTagKeydown($event, $index)" (blur)="onBlur()">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" />
+            <path d="m7.5 7.5 5 5m0-5-5 5" />
+          </svg>
+        </button>
+      </li>
+    }
+  </ul>
+}
+
+<input #field type="text" class="mc-tags-input" autocomplete="off" [attr.id]="inputId()" [attr.aria-label]="ariaLabel()"
+  [attr.placeholder]="labels().length ? null : placeholder()" [attr.aria-invalid]="isInvalid || null" [disabled]="isDisabled()"
+  (keydown)="onFieldKeydown($event)" (blur)="onBlur()" />
+
+<span class="mc-tags-status" role="status">{{ status() }}</span>
