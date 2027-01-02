@@ -43,7 +43,8 @@
         }
 
         <mc-table [columns]="selectedColumns()" [response]="items()" [paginator]="hasPagination()"
-            (onPage)="onPage($event)" (onSort)="onSort($event)" [sortField]="sortField()" [sortOrder]="sortOrder()"
+            [first]="data.skip ?? 0" [pageSize]="data.top" (onPage)="onPage($event)" (onSort)="onSort($event)"
+            [sortField]="sortField()" [sortOrder]="sortOrder()"
             [selectionMode]="selectionMode()" (onRowSelect)="onRowSelectChange($event)"
             (onRowUnselect)="onRowUnselectChange($event)" (onRowClick)="onRowClickChange($event)">
 
@@ -79,8 +80,8 @@
 
     @if (hasPagination()) {
     <div class="odata-grid-paginator mt-3 w-full flex justify-center">
-        <mc-paginator (onPageChange)="onPageOnly($event)" [rows]="items().per_page ?? 50"
-            [totalRecords]="items().total ?? 0" />
+        <mc-paginator (onPageChange)="onPageOnly($event)" [first]="data.skip ?? 0"
+            [rows]="items().per_page ?? data.top ?? 50" [totalRecords]="items().total ?? 0" />
     </div>
     }
 
