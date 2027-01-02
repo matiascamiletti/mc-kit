@@ -3,6 +3,7 @@ import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page.co
 import { NotesPageComponent } from './pages/notes-page/notes-page.component';
 import { MailboxPageComponent } from './pages/mailbox-page/mailbox-page.component';
 import { FileManagerPageComponent } from './pages/file-manager-page/file-manager-page.component';
+import { ContactsPageComponent } from './pages/contacts-page/contacts-page.component';
 import { TestPageComponent } from './pages/test-page/test-page.component';
 import { AuthBasicComponent } from './pages/auth-basic/auth-basic.component';
 import { AuthHalfComponent } from './pages/auth-half/auth-half.component';
@@ -44,6 +45,11 @@ export const routes: Routes = [
         path: 'file-manager',
         component: FileManagerPageComponent,
         title: 'File Manager',
+      },
+      {
+        path: 'contacts',
+        component: ContactsPageComponent,
+        title: 'Contacts',
       },
       {
         path: 'test',

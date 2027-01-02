@@ -1,0 +1,219 @@
+@let contact = selected();
+
+<mc-page-title [pretitle]="'MC Kit'" [title]="'Contactos'" [subtitle]="'Clientes, equipo y proveedores en un solo lugar, con datos de ejemplo.'">
+  <button actions type="button" (click)="openForm()" class="contacts-new axis-button mc-button mc-button-primary">
+    <span class="mc-button-icon pi pi-user-plus" aria-hidden="true"></span>
+    Nuevo contacto
+  </button>
+</mc-page-title>
+
+<!-- In small screens, the open contact takes the place of the filters and the list. -->
+<div class="contacts-filters flex-wrap gap-2 mt-6" [class]="contact ? 'hidden lg:flex' : 'flex'" role="group" aria-label="Filtrar contactos">
+  @for (option of filters; track option.id) {
+    @let isActive = filter() === option.id;
+    <button type="button" (click)="filter.set(option.id)" [attr.aria-pressed]="isActive"
+      class="px-3 py-1.5 rounded-full border text-sm font-semibold transition-colors cursor-pointer"
+      [class]="isActive
+        ? 'border-[#4A72A4] bg-[#4A72A4] text-white dark:border-blue-600 dark:bg-blue-600'
+        : 'border-slate-200 bg-white text-slate-600 hover:border-[#4A72A4] hover:text-[#4A72A4] dark:border-zinc-700 dark:bg-zinc-900 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400'">
+      {{ option.label }}
+    </button>
+  }
+</div>
+
+<div class="grid items-start gap-4 xl:gap-6 mt-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[26rem_minmax(0,1fr)]">
+  <section class="contacts-list min-w-0 outline-none" [class]="contact ? 'hidden lg:block' : 'block'" tabindex="-1" aria-label="Lista de contactos">
+    <mc-card-rounded [title]="'Contactos'">
+      <p card-header-right class="contacts-count text-sm text-slate-600 dark:text-slate-400" role="status">
+        {{ visibleContacts().length }} {{ visibleContacts().length === 1 ? 'contacto' : 'contactos' }}
+      </p>
+
+      <div class="mc-icon-field">
+        <span class="mc-icon-field-icon pi pi-search" aria-hidden="true"></span>
+        <input #searchInput type="search" class="mc-input-text mc-input-text-icon w-full" placeholder="Buscar contactos" aria-label="Buscar contactos"
+          [value]="search()" (input)="search.set(searchInput.value)" />
+      </div>
+
+      @if (sections().length) {
+        <div class="mt-4 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8">
+          @for (section of sections(); track section.letter) {
+            <h2 id="contacts-section-{{ $index }}"
+              class="contacts-letter px-6 sm:px-8 py-1.5 border-t border-slate-100 bg-slate-50 text-xs font-bold text-slate-600 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-slate-400">{{ section.letter }}</h2>
+            <ul [attr.aria-labelledby]="'contacts-section-' + $index">
+              @for (item of section.contacts; track item.id) {
+                @let isOpen = item.id === contact?.id;
+                <li class="contacts-item border-t border-slate-100 dark:border-zinc-800 transition-colors"
+                  [class]="isOpen ? 'bg-blue-50 dark:bg-blue-950/40' : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50'">
+                  <button type="button" id="contact-{{ item.id }}" (click)="open(item)" [attr.aria-current]="isOpen ? 'true' : null"
+                    class="flex items-center w-full gap-3 py-3 px-6 sm:px-8 text-left cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4A72A4] dark:focus-visible:outline-blue-400">
+                    <mc-avatar class="shrink-0" [image]="item.image" [label]="item.image ? null : initials(item.name)" shape="circle" aria-hidden="true" />
+                    <span class="min-w-0 flex-1">
+                      <span class="contacts-name block truncate text-sm font-semibold text-slate-900 dark:text-white">{{ item.name }}</span>
+                      <span class="block truncate text-sm text-slate-600 dark:text-slate-400">{{ job(item) || item.email || item.phone }}</span>
+                    </span>
+                    @if (item.isFavorite) {
+                      <span class="pi pi-star-fill text-[#4A72A4] dark:text-blue-400" aria-hidden="true"></span>
+                      <span class="sr-only">Favorito</span>
+                    }
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      } @else {
+        <div class="contacts-empty flex flex-col items-center gap-3 pt-10 pb-4 text-center">
+          <i class="pi pi-users text-4xl! text-slate-400 dark:text-zinc-500" aria-hidden="true"></i>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ isFiltering() ? 'No encontramos contactos' : 'Todavía no hay contactos' }}</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            {{ isFiltering() ? 'Probá con otra búsqueda u otro filtro.' : 'Creá el primero para empezar.' }}
+          </p>
+          @if (isFiltering()) {
+            <button type="button" (click)="clearFilters()" class="mc-button mc-button-secondary">Limpiar filtros</button>
+          }
+        </div>
+      }
+    </mc-card-rounded>
+  </section>
+
+  @if (contact) {
+    <article class="contacts-detail min-w-0 scroll-mt-20 outline-none lg:sticky lg:top-20" tabindex="-1" aria-labelledby="contact-name">
+      <mc-card-rounded>
+        <button card-header-left type="button" (click)="close()" mcTooltip="Volver a la lista" tooltipPosition="top" aria-label="Volver a la lista"
+          class="-ml-2 mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-arrow-left" aria-hidden="true"></span></button>
+
+        <div card-header-right class="flex gap-1 -mr-2">
+          <button type="button" (click)="toggleFavorite(contact)" mcTooltip="{{ contact.isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos' }}" tooltipPosition="top"
+            aria-label="Favorito" [attr.aria-pressed]="contact.isFavorite" class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round">
+            <span class="mc-button-icon pi" [class]="contact.isFavorite ? 'pi-star-fill text-[#4A72A4] dark:text-blue-400' : 'pi-star'" aria-hidden="true"></span>
+          </button>
+          <button type="button" (click)="openForm(contact)" mcTooltip="Editar" tooltipPosition="top" aria-label="Editar"
+            class="mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span></button>
+          <button type="button" (click)="remove(contact)" mcTooltip="Eliminar" tooltipPosition="top" aria-label="Eliminar"
+            class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="flex items-center gap-4 pb-6 border-b border-slate-100 dark:border-zinc-800">
+          <mc-avatar class="shrink-0" [image]="contact.image" [label]="contact.image ? null : initials(contact.name)" size="xlarge" shape="circle" aria-hidden="true" />
+          <div class="min-w-0">
+            <h2 id="contact-name" class="text-xl font-bold leading-snug text-slate-900 dark:text-white wrap-anywhere">{{ contact.name }}</h2>
+            @if (job(contact)) {
+              <p class="contacts-job text-sm text-slate-600 dark:text-slate-400 wrap-anywhere">{{ job(contact) }}</p>
+            }
+            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-[#4A72A4]/10 text-xs font-semibold text-[#335684] dark:bg-blue-500/15 dark:text-blue-400">{{ contact.group }}</span>
+          </div>
+        </div>
+
+        <dl class="grid sm:grid-cols-2 gap-6 mt-6 text-sm">
+          <div class="min-w-0">
+            <dt class="font-semibold text-slate-500 dark:text-zinc-400">Correo</dt>
+            <dd class="contacts-email mt-1 wrap-anywhere">
+              @if (contact.email) {
+                <a href="mailto:{{ contact.email }}" class="font-semibold text-[#4A72A4] hover:text-[#335684] dark:text-blue-400 dark:hover:text-blue-300 transition-colors">{{ contact.email }}</a>
+              } @else {
+                <span class="text-slate-600 dark:text-slate-400">Sin correo</span>
+              }
+            </dd>
+          </div>
+          <div class="min-w-0">
+            <dt class="font-semibold text-slate-500 dark:text-zinc-400">Teléfono</dt>
+            <dd class="contacts-phone mt-1 wrap-anywhere">
+              @if (contact.phone) {
+                <a href="tel:{{ contact.phone.replaceAll(' ', '') }}" class="font-semibold text-[#4A72A4] hover:text-[#335684] dark:text-blue-400 dark:hover:text-blue-300 transition-colors">{{ contact.phone }}</a>
+              } @else {
+                <span class="text-slate-600 dark:text-slate-400">Sin teléfono</span>
+              }
+            </dd>
+          </div>
+          @if (contact.notes) {
+            <div class="min-w-0 sm:col-span-2">
+              <dt class="font-semibold text-slate-500 dark:text-zinc-400">Notas</dt>
+              <dd class="contacts-notes mt-1 leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line wrap-anywhere">{{ contact.notes }}</dd>
+            </div>
+          }
+        </dl>
+      </mc-card-rounded>
+    </article>
+  } @else {
+    <mc-card-rounded class="contacts-none hidden lg:block lg:sticky lg:top-20">
+      <div class="flex flex-col items-center gap-3 py-20 text-center">
+        <i class="pi pi-user text-4xl! text-slate-400 dark:text-zinc-500" aria-hidden="true"></i>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Elegí un contacto para ver sus datos.</p>
+      </div>
+    </mc-card-rounded>
+  }
+</div>
+
+<!-- Out of the dialog: the hydration cannot find them in there while it is closed. -->
+@let name = form.controls.name;
+@let email = form.controls.email;
+@let phone = form.controls.phone;
+@let isNameInvalid = name.touched && name.invalid;
+@let isEmailInvalid = email.touched && email.invalid;
+@let isPhoneInvalid = phone.touched && phone.invalid;
+<mc-dialog [(visible)]="isFormOpen" [header]="editing() ? 'Editar contacto' : 'Nuevo contacto'" [width]="'min(36rem, calc(100vw - 2rem))'" [footer]="formButtons">
+  <form id="contact-form" class="grid sm:grid-cols-2 items-start gap-4" [formGroup]="form" (ngSubmit)="save()">
+    <div class="sm:col-span-2">
+      <div class="mc-ifta-label">
+        <input type="text" id="contact-form-name" formControlName="name" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off" aria-required="true"
+          [attr.aria-invalid]="isNameInvalid" [attr.aria-describedby]="isNameInvalid ? 'contact-name-error' : null" />
+        <label for="contact-form-name">Nombre</label>
+      </div>
+      @if (isNameInvalid) {
+        <p id="contact-name-error" class="mt-1 text-xs text-red-600 dark:text-red-400" role="alert">
+          {{ name.hasError('maxlength') ? 'El nombre puede tener hasta ' + nameMaxLength + ' caracteres.' : 'Escribí un nombre.' }}
+        </p>
+      }
+    </div>
+
+    <div>
+      <div class="mc-ifta-label">
+        <input type="email" id="contact-form-email" formControlName="email" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off"
+          [attr.aria-invalid]="isEmailInvalid" [attr.aria-describedby]="isEmailInvalid ? 'contact-email-error' : null" />
+        <label for="contact-form-email">Correo</label>
+      </div>
+      @if (isEmailInvalid) {
+        <p id="contact-email-error" class="mt-1 text-xs text-red-600 dark:text-red-400" role="alert">Escribí un correo válido, como nombre&#64;ejemplo.com.</p>
+      }
+    </div>
+
+    <div>
+      <div class="mc-ifta-label">
+        <input type="tel" id="contact-form-phone" formControlName="phone" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off"
+          [attr.aria-invalid]="isPhoneInvalid" [attr.aria-describedby]="isPhoneInvalid ? 'contact-phone-error' : null" />
+        <label for="contact-form-phone">Teléfono</label>
+      </div>
+      @if (isPhoneInvalid) {
+        <p id="contact-phone-error" class="mt-1 text-xs text-red-600 dark:text-red-400" role="alert">Escribí un teléfono válido, como +54 11 5555-0100.</p>
+      }
+    </div>
+
+    <div class="mc-ifta-label">
+      <input type="text" id="contact-form-company" formControlName="company" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off" />
+      <label for="contact-form-company">Empresa</label>
+    </div>
+
+    <div class="mc-ifta-label">
+      <input type="text" id="contact-form-position" formControlName="position" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off" />
+      <label for="contact-form-position">Cargo</label>
+    </div>
+
+    <div class="mc-ifta-label sm:col-span-2">
+      <mc-select inputId="contact-form-group" formControlName="group" [options]="groups" class="w-full" />
+      <label for="contact-form-group">Grupo</label>
+    </div>
+
+    <div class="mc-ifta-label sm:col-span-2">
+      <textarea id="contact-form-notes" formControlName="notes" rows="3" class="mc-input-text mc-textarea mc-input-text-ifta block w-full resize-none"></textarea>
+      <label for="contact-form-notes">Notas</label>
+    </div>
+  </form>
+</mc-dialog>
+
+<ng-template #formButtons>
+  <button type="button" (click)="isFormOpen.set(false)" class="mc-button mc-button-secondary">Cancelar</button>
+  <button type="submit" form="contact-form" class="axis-button mc-button mc-button-primary">Guardar</button>
+</ng-template>
+
+<mc-toast />
+<mc-confirm-dialog />
