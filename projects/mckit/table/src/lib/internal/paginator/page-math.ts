@@ -1,5 +1,8 @@
 const PAGE_LINK_COUNT = 5;
 
+/** Page sizes to choose from, unless the application gives others. */
+export const ROWS_PER_PAGE_OPTIONS: readonly number[] = [5, 10, 20, 50];
+
 export function pageCount(total: number, rows: number): number {
   return Math.ceil(total / rows);
 }

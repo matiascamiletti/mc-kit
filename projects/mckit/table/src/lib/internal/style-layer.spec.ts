@@ -1,8 +1,8 @@
 import { followThemeLayer } from './style-layer';
 
 const theme = (css: string) => `<style data-primeng-style-id="semantic-variables">${css}</style>`;
-const tableStyle = (layer: string) => {
-  const block = `@layer ${layer} {.p-datatable:where(p-table[data-mc-table=layered]){display:block}}`;
+const tableStyle = (layer: string, tag = 'p-table') => {
+  const block = `@layer ${layer} {.p-datatable:where(${tag}[data-mc-table=layered]){display:block}}`;
   return `<style id="table">${block}${block}</style>`;
 };
 const documentWith = (head: string) => new DOMParser().parseFromString(`<head>${head}</head>`, 'text/html');
@@ -20,6 +20,12 @@ describe('followThemeLayer', () => {
       expect([followThemeLayer(page), followThemeLayer(page)]).toEqual(['layered', 'layered']);
       expect(page.querySelector('#table')!.outerHTML).toBe(tableStyle(layer));
     });
+  });
+
+  it('should move the paginator that is used without the table too', () => {
+    const page = documentWith(tableStyle('primeng', 'mc-paginator') + theme('@layer ui{:root{}}'));
+    followThemeLayer(page);
+    expect(page.querySelector('#table')!.outerHTML).toBe(tableStyle('ui', 'mc-paginator'));
   });
 
   it('should work on the server, where lists of elements can only be read by position', () => {

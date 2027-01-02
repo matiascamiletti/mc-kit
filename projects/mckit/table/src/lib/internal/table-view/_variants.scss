@@ -1,0 +1,19 @@
+/*
+ * Writes the styles of `$tag`, the component that has the `data-mc-table` attribute, once for each of its values.
+ *
+ * Each selector weighs the same as the class names it is made of: the scope goes inside `:where()`, which adds
+ * nothing. That keeps the overrides applications already have working, and leaves alone any other component
+ * with the same class names placed inside a cell.
+ */
+@mixin each-variant($tag) {
+  @content ('#{$tag}[data-mc-table=""]', var(--p-anchor-gutter, 2px));
+
+  /*
+   * For applications that keep their component styles inside a CSS layer. When it has another name, `style-layer.ts`
+   * moves these styles to it.
+   * There, lists that open downwards have never had a gap between them and their field.
+   */
+  @layer primeng {
+    @content ('#{$tag}[data-mc-table="layered"]', 0px);
+  }
+}

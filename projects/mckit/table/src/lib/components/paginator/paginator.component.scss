@@ -1,0 +1,13 @@
+@use '../../internal/table-view/theme';
+@use '../../internal/table-view/variants' as *;
+@use '../../internal/table-view/paginator' as paginator;
+@use '../../internal/table-view/rows-select' as rows-select;
+
+mc-paginator {
+  display: block;
+}
+
+@include each-variant('mc-paginator') using ($parent, $gap-below) {
+  @include paginator.styles($parent);
+  @include rows-select.styles($parent, $gap-below);
+}
