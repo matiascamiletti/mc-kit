@@ -99,6 +99,25 @@ describe('MCOdataPage & Table Base Components', () => {
     expect(component.data.filters.odata).toBe("name eq 'Alice'");
   });
 
+  it('should go back to the first page, also in the paginator, when the user searches or filters', () => {
+    mockHttpService.list.and.returnValue(of({ data: [{ id: 1, name: 'Row 1' }], total: 50, per_page: 10 }));
+    const currentPage = () => fixture.nativeElement.querySelector('[aria-current="page"]').textContent.trim();
+    component.loadItems();
+    fixture.detectChanges();
+
+    [() => component.onSearch('Row'), () => component.onFilter([])].forEach((change) => {
+      fixture.nativeElement.querySelector('.p-paginator-next').click();
+      fixture.detectChanges();
+      expect(currentPage()).toBe('2');
+      expect(mockHttpService.list.calls.mostRecent().args[0]).toContain('$skip=10');
+
+      change();
+      fixture.detectChanges();
+      expect(currentPage()).toBe('1');
+      expect(mockHttpService.list.calls.mostRecent().args[0]).not.toContain('$skip');
+    });
+  });
+
   it('should handle column changes, delete, row events, and toggleMoreOptions', () => {
     component.onChangeColumns([{ field: 'id', title: 'ID' }]);
     expect(component.selectedColumns().length).toBe(1);

@@ -118,9 +118,9 @@ export class MCOdataPage implements OnInit, OnDestroy {
 
   onSearch(query: string) {
     this.data.filters.cleanPostpend();
-    this.data.cleanPage();
 
     if (query == '' || this.searchFieldsKey()?.length == 0) {
+      this.data.cleanPage();
       this.loadItems();
       return;
     }
@@ -136,6 +136,7 @@ export class MCOdataPage implements OnInit, OnDestroy {
       return;
     }
 
+    this.data.cleanPage();
     this.data.filters.setPostpend(filters.join(' or '));
 
     this.loadItems();
@@ -144,6 +145,7 @@ export class MCOdataPage implements OnInit, OnDestroy {
   onFilter(filters: Array<MCResultFilter>) {
     let filterOdata = this.odataConverter.convert(filters);
 
+    this.data.cleanPage();
     this.data.filters.cleanOdata();
     this.data.filters.setOdata(filterOdata);
 

@@ -40,6 +40,7 @@ export class TableView extends ThemeLayer implements OnChanges {
   readonly rows = input.required<readonly any[]>();
   readonly total = input.required<number>();
   readonly pageSizeInput = input.required<number>({ alias: 'pageSize' });
+  readonly firstInput = input(0, { alias: 'first' });
   readonly paginator = input(true);
   readonly sortField = input<string>();
   readonly sortOrder = input(DEFAULT_SORT_ORDER);
@@ -56,7 +57,7 @@ export class TableView extends ThemeLayer implements OnChanges {
   protected readonly tableId = `${uniqueId('mc-table')}-table`;
   protected readonly rowsPerPageOptions = ROWS_PER_PAGE_OPTIONS;
 
-  protected readonly first = signal(0);
+  protected readonly first = linkedSignal(() => this.firstInput());
   protected readonly pageSize = linkedSignal(() => this.pageSizeInput());
 
   private currentSort: SortState = { field: undefined, order: DEFAULT_SORT_ORDER };
@@ -67,7 +68,8 @@ export class TableView extends ThemeLayer implements OnChanges {
   readonly selection = computed(() => this.selectionState().selection);
   readonly anchorIndex = computed(() => this.selectionState().anchorIndex);
 
-  ngOnChanges({ sortField, sortOrder }: SimpleChanges) {
+  ngOnChanges({ firstInput, sortField, sortOrder }: SimpleChanges) {
+    if (firstInput && !firstInput.firstChange) this.resetAnchor();
     if (sortField) this.applySortInput({ ...this.currentSort, field: sortField.currentValue }, sortField.firstChange);
     if (sortOrder) this.applySortInput({ ...this.currentSort, order: sortOrder.currentValue }, sortOrder.firstChange);
   }

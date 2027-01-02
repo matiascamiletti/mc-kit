@@ -44,7 +44,8 @@
     <ng-container [ngTemplateOutlet]="topContentTemplate()!.template"></ng-container>
     }
 
-    <mc-table [columns]="selectedColumns()" [response]="items()" [paginator]="hasPagination()" (onPage)="onPage($event)"
+    <mc-table [columns]="selectedColumns()" [response]="items()" [paginator]="hasPagination()"
+      [first]="data.skip ?? 0" [pageSize]="data.top" (onPage)="onPage($event)"
       (onSort)="onSort($event)" [sortField]="sortField()" [sortOrder]="sortOrder()" [selectionMode]="selectionMode()"
       (onRowSelect)="onRowSelectChange($event)" (onRowUnselect)="onRowUnselectChange($event)"
       (onRowClick)="onRowClickChange($event)">

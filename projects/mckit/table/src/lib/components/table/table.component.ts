@@ -28,6 +28,10 @@ export class MCTable {
   tdTemplates = contentChildren(MCTdTemplateDirective);
 
   paginator = input<boolean>(true);
+  /** Index of the first record of the page that is shown. The table remembers the page that the user chooses. */
+  first = input<number>(0);
+  /** Page size when the response has no `per_page`. */
+  pageSize = input<number>();
   onPage = output<MCTablePageEvent>();
 
   onSort = output<any>();

@@ -16,7 +16,7 @@ interface User {
   imports: [MCItemGridTemplateDirective, MCOdataGridPage],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <mc-odata-grid-page [columns]="columns" [httpService]="httpService" [gridDisabled]="isGridDisabled()">
+    <mc-odata-grid-page [columns]="columns" [httpService]="httpService" [gridDisabled]="isGridDisabled()" [searchFieldsKey]="searchFieldsKey()">
       <ng-template mcItemGridTemplate let-user><p class="user">{{ user.name }}</p></ng-template>
     </mc-odata-grid-page>`
 })
@@ -24,6 +24,7 @@ class UsersPage {
   readonly columns: MCColumn[] = [{ field: 'name', title: 'Name', isShow: true }];
   readonly httpService = { list: () => of({ data: [{ id: 1, name: 'Ana' }], total: 1 }) } as unknown as MCApiRestHttpService<User>;
   readonly isGridDisabled = signal(false);
+  readonly searchFieldsKey = signal<string[] | undefined>(undefined);
   readonly page = viewChild.required(MCOdataGridPage);
 }
 
@@ -199,6 +200,121 @@ describe('MCOdataGridPage', () => {
       const [box, paginator] = ['.odata-grid-paginator', 'p-paginator'].map(selector => element(selector).getBoundingClientRect());
       expect(getComputedStyle(element('mc-paginator')).display).toBe('contents');
       expect(paginator.left + paginator.width / 2).toBeCloseTo(box.left + box.width / 2, 0);
+    });
+  });
+
+  describe('page when the layout changes', () => {
+    const { TABLE, GRID } = MCOdataGridLayoutType;
+    const TOTAL = 95;
+    let users: ComponentFixture<UsersPage>;
+    let list: jasmine.Spy;
+    let hasPageSize: boolean;
+
+    const element = (selector: string): HTMLElement => users.nativeElement.querySelector(selector);
+    const page = (): MCOdataGridPage => users.componentInstance.page();
+    const click = (selector: string): void => {
+      element(selector).click();
+      users.detectChanges();
+    };
+    const show = (layout: MCOdataGridLayoutType): void => click(`button[aria-label="${layout === GRID ? 'Grid' : 'Table'}"]`);
+    const chooseSize = (size: number): void => {
+      click('.p-select');
+      click(`[role="option"][aria-label="${size}"]`);
+    };
+    /** Page and page size of the paginator, and the first record that is shown. */
+    const state = (): string[] => [
+      element('[aria-current="page"]').textContent!.trim(), element('.p-select-label').textContent!.trim(),
+      element('.user, tbody td').textContent!.trim()
+    ];
+    const lastRequest = (): string => list.calls.mostRecent().args[0];
+
+    beforeEach(() => {
+      hasPageSize = true;
+      users = TestBed.createComponent(UsersPage);
+      users.detectChanges();
+      page().onChangeColumns([{ field: 'name', title: 'Name' }]);
+      list = spyOn(page().httpService(), 'list').and.callFake((query?: string) => {
+        const params = new URLSearchParams(query);
+        const [top, skip] = [Number(params.get('$top')), Number(params.get('$skip') ?? 0)];
+        const data = Array.from({ length: Math.min(top, TOTAL - skip) }, (_, i) => ({ id: skip + i, name: `User ${skip + i}` }));
+        return of({ data, total: TOTAL, ...(hasPageSize ? { per_page: top } : {}) });
+      });
+      page().loadItems();
+      users.detectChanges();
+    });
+
+    [{ name: 'from the table to the grid', from: TABLE, to: GRID }, { name: 'from the grid to the table', from: GRID, to: TABLE }].forEach(({ name, from, to }) => {
+      [true, false].forEach((withSize) => {
+        it(`should keep the page and the page size ${name}, ${withSize ? 'with' : 'without'} the page size in the response`, () => {
+          hasPageSize = withSize;
+          show(from);
+          chooseSize(5);
+          click('.p-paginator-next');
+          expect(state()).toEqual(['2', '5', 'User 5']);
+          list.calls.reset();
+
+          show(to);
+          expect(state()).toEqual(['2', '5', 'User 5']);
+          show(from);
+          expect(state()).toEqual(['2', '5', 'User 5']);
+          expect(list).not.toHaveBeenCalled();
+        });
+      });
+
+      it(`should ask for the right page with every button after going ${name}`, () => {
+        const requests = [['next', '$top=5&$skip=15', '4'], ['prev', '$top=5&$skip=5', '2'], ['last', '$top=5&$skip=90', '19'], ['first', '$top=5&$filter', '1']];
+        show(from);
+        chooseSize(5);
+
+        requests.forEach(([button, query, current]) => {
+          page().onPage({ first: 10, rows: 5 });
+          users.detectChanges();
+          show(to);
+          click(`.p-paginator-${button}`);
+          expect(lastRequest()).withContext(button).toContain(query);
+          expect(state()[0]).withContext(button).toBe(current);
+          show(from);
+          expect(state()[0]).withContext(button).toBe(current);
+        });
+      });
+    });
+
+    [TABLE, GRID].forEach((layout) => {
+      it(`should go back to the first page when the user searches or filters in the ${MCOdataGridLayoutType[layout]}`, () => {
+        users.componentInstance.searchFieldsKey.set(['name']);
+        show(layout);
+        [() => page().onSearch('User'), () => page().onSearch(''), () => page().onFilter([])].forEach((change) => {
+          page().onPage({ first: 10, rows: 5 });
+          users.detectChanges();
+          expect(state()).toEqual(['3', '5', 'User 10']);
+
+          change();
+          users.detectChanges();
+          expect(state()).toEqual(['1', '5', 'User 0']);
+          expect(lastRequest()).not.toContain('$skip');
+        });
+      });
+    });
+
+    it('should stay in the page when there is nothing to search in, because the records do not change', () => {
+      page().onPage({ first: 10, rows: 5 });
+      list.calls.reset();
+      page().onSearch('User');
+      users.detectChanges();
+
+      expect(list).not.toHaveBeenCalled();
+      expect(state()).toEqual(['3', '5', 'User 10']);
+    });
+
+    it('should go back to the first page when the user sorts, also in the grid', () => {
+      page().onPage({ first: 10, rows: 5 });
+      users.detectChanges();
+      page().onSort({ field: 'name', order: 1 });
+      users.detectChanges();
+      expect(state()).toEqual(['1', '5', 'User 0']);
+
+      show(GRID);
+      expect(state()).toEqual(['1', '5', 'User 0']);
     });
   });
 

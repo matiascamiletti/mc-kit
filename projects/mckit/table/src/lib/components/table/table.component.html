@@ -1,5 +1,6 @@
-<p-table class="w-full" [rows]="items()" [paginator]="paginator()" [pageSize]="response()?.per_page ?? 50"
-  [total]="response()?.total ?? 0" [sortField]="sortField()" [sortOrder]="sortOrder()" [selectionMode]="selectionMode()"
+<p-table class="w-full" [rows]="items()" [paginator]="paginator()" [first]="first()"
+  [pageSize]="response()?.per_page ?? pageSize() ?? 50" [total]="response()?.total ?? 0"
+  [sortField]="sortField()" [sortOrder]="sortOrder()" [selectionMode]="selectionMode()"
   (page)="onPageChange($event)" (sortChange)="onSortChange($event)" (rowSelect)="onRowSelectChange($event)"
   (rowUnselect)="onRowUnselectChange($event)">
   <ng-template #header>
