@@ -1,0 +1,52 @@
+<div class="flex gap-4 text-xs text-slate-500 dark:text-zinc-400">
+  <div class="flex flex-col justify-between h-56 -my-2 text-right tabular-nums" aria-hidden="true">
+    @for (tick of ticks(); track tick) {
+      <span class="h-4 leading-4">{{ axisFormat()(tick) }}</span>
+    }
+  </div>
+
+  <div class="flex-1 min-w-0 pr-3">
+    <div class="relative h-52 touch-pan-y rounded-sm outline-offset-8 focus-visible:outline-2 focus-visible:outline-[#4A72A4] dark:focus-visible:outline-blue-500"
+      role="slider" tabindex="0" aria-readonly="true" aria-valuemin="0" [attr.aria-label]="ariaLabel()" [attr.aria-valuemax]="points().length - 1"
+      [attr.aria-valuenow]="currentIndex()" [attr.aria-valuetext]="current() ? current().label + ': ' + format()(current().value) : null"
+      (pointerdown)="onPointer($event)" (pointermove)="onPointer($event)" (pointerleave)="onPointerLeave($event)"
+      (focus)="onFocus()" (blur)="onBlur()" (keydown)="onKeydown($event)">
+      <div class="absolute inset-0 flex flex-col justify-between">
+        @for (tick of ticks(); track tick) {
+          <div class="h-px -my-[0.5px] bg-slate-200 dark:bg-zinc-800"></div>
+        }
+      </div>
+
+      @if (active(); as mark) {
+        <div class="absolute inset-y-0 w-px -translate-x-1/2 bg-slate-400 dark:bg-zinc-500" [style.left.%]="mark.x"></div>
+      }
+
+      <svg class="absolute inset-0 size-full overflow-visible text-[#4A72A4] dark:text-blue-500" viewBox="0 0 100 100" preserveAspectRatio="none"
+        fill="none" aria-hidden="true">
+        <path [attr.d]="area()" fill="currentColor" fill-opacity="0.1" />
+        <path [attr.d]="line()" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      </svg>
+
+      @if (current(); as mark) {
+        <div class="absolute size-3 -translate-1/2 rounded-full border-2 border-white dark:border-zinc-900 bg-[#4A72A4] dark:bg-blue-500"
+          [style.left.%]="mark.x" [style.top.%]="mark.y"></div>
+      }
+
+      @if (active(); as mark) {
+        <!-- It moves along with its point, from one side of the chart to the other, so it never goes out of it. -->
+        <div class="line-chart-tooltip absolute bottom-full z-10 mb-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 shadow-md whitespace-nowrap pointer-events-none"
+          [style.left.%]="mark.x" [style.transform]="'translateX(-' + mark.x + '%)'">
+          <span class="text-sm font-bold text-slate-900 dark:text-white">{{ format()(mark.value) }}</span>
+          <span class="ml-2">{{ mark.label }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="relative h-4 mt-3" aria-hidden="true">
+      @for (mark of marks(); track $index) {
+        <!-- On small screens there is only room for half of them. -->
+        <span class="absolute -translate-x-1/2" [class]="$index % 2 ? 'hidden sm:inline' : ''" [style.left.%]="mark.x">{{ mark.label }}</span>
+      }
+    </div>
+  </div>
+</div>
