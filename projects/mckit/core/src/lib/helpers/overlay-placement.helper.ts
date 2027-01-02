@@ -36,3 +36,16 @@ export function overlayPlacement(host: Rect, overlay: OverlaySize, viewport: Siz
     top: fitsBelow ? below : Math.max(0, above),
   };
 }
+
+/**
+ * Puts a panel of the body next to its host, as `overlayPlacement` says, and marks it with `data-top` while it is above.
+ */
+export function placeOverlay(panel: HTMLElement, host: Element, gutter: number, isAbove = false): void {
+  const { documentElement } = panel.ownerDocument;
+  const viewport = { width: documentElement.clientWidth, height: documentElement.clientHeight };
+  const size = { width: panel.offsetWidth, height: panel.offsetHeight, gutter };
+  const { side, left, top } = overlayPlacement(host.getBoundingClientRect(), size, viewport, isAbove);
+  panel.style.left = `${left + documentElement.scrollLeft}px`;
+  panel.style.top = `${top + documentElement.scrollTop}px`;
+  panel.toggleAttribute('data-top', side === 'top');
+}

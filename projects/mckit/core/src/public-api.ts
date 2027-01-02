@@ -17,6 +17,7 @@ export * from './lib/entities/mc-dialog-config';
 export * from './lib/entities/mc-dialog-ref';
 export * from './lib/entities/mc-select';
 export * from './lib/entities/mc-multi-select';
+export * from './lib/entities/mc-dropdown-menu-item';
 
 /**
  * Services
@@ -52,6 +53,7 @@ export * from './lib/components/card/card.component';
 export * from './lib/components/loaded-object/loaded-object.component';
 export * from './lib/components/toast/toast.component';
 export * from './lib/components/popover/popover.component';
+export * from './lib/components/dropdown-menu/dropdown-menu.component';
 export * from './lib/components/dialog/dialog.component';
 export * from './lib/components/password/password.component';
 export * from './lib/components/select/select.component';
