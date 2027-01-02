@@ -5,20 +5,13 @@
   background-color: #f9f9f9;
 }
 
-::ng-deep .p-multiselect-option span {
-  white-space: normal !important;
-  overflow: visible;
-  text-overflow: unset;
-  line-height: 1.2;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+/* The list of the multiple values goes in the body. It is only wider than the field up to a limit, and shows the whole options. */
+::ng-deep .mc-filter-options {
+  max-width: 20rem;
 }
 
-::ng-deep .p-multiselect-label {
-  display: inline-block;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  max-width: 23ch;
-  vertical-align: middle;
+::ng-deep .mc-filter-options .mc-select-option span {
+  padding-block: 0.5rem;
+  line-height: 1.2;
+  white-space: normal;
 }

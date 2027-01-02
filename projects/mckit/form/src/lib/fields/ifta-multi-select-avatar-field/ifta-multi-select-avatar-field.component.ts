@@ -1,14 +1,10 @@
-import { Component, ChangeDetectionStrategy, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IftaSelectObsFieldComponent } from '../ifta-select-obs-field/ifta-select-obs-field.component';
 import { isObservable, Observable, of } from 'rxjs';
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
-import { MCTooltipDirective } from '@mckit/core';
+import { MCMultiSelectComponent, MCTooltipDirective } from '@mckit/core';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { MultiSelectPassThroughOptions } from 'primeng/types/multiselect';
-import { PassThroughOption, SharedModule } from 'primeng/api';
-import { CommonModule } from '@angular/common';
 
 export interface IftaMultiSelectAvatarConfig {
   validators?: ValidatorFn[];
@@ -29,11 +25,9 @@ export interface IftaMultiSelectAvatarConfig {
 @Component({
   selector: 'mc-ifta-multi-select-avatar-field',
   imports: [
-    CommonModule,
     ReactiveFormsModule,
-    MultiSelectModule,
-    MCTooltipDirective,
-    SharedModule
+    MCMultiSelectComponent,
+    MCTooltipDirective
   ],
   templateUrl: './ifta-multi-select-avatar-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -42,15 +36,6 @@ export interface IftaMultiSelectAvatarConfig {
 export class IftaMultiSelectAvatarFieldComponent extends IftaSelectObsFieldComponent {
 
   private imgErrors = new Set<string>();
-
-  selectedId = computed(() => `${this.field().key ?? ''}-selected`);
-  /**
-   * The avatars do not take the focus, so screen readers read their names as the description of the field. The type of
-   * PrimeNG does not include `hiddenInput`, the element that has the focus, although its template uses it.
-   */
-  multiSelectPt = computed((): MultiSelectPassThroughOptions & { hiddenInput: PassThroughOption } => ({
-    hiddenInput: { 'aria-describedby': this.selectedId() },
-  }));
 
   override loadOptions(): void {
     const optionSource = this.field()?.config?.optionObs;

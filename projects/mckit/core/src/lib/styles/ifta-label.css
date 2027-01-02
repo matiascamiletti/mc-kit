@@ -6,8 +6,8 @@
  *     <label for="name">Name</label>
  *   </div>
  *
- * The field can also be `mc-select` or one of PrimeNG (`p-multiselect` or `p-datepicker`), which do not need any class: here
- * they get the room for the label.
+ * The field can also be `mc-select`, `mc-multi-select` or the one of PrimeNG (`p-datepicker`), which do not need any class:
+ * here they get the room for the label.
  *
  * Each component that has one imports this file in its stylesheet, along with `input-text.css` if its field is the one of MC
  * Kit. That file explains how these files work.
@@ -42,7 +42,7 @@
   color: var(--p-iftalabel-focus-color, var(--p-form-field-float-label-focus-color, light-dark(var(--p-primary-600, #059669), var(--p-primary-color, #34d399))));
 }
 
-/* The fields of PrimeNG. */
-*:where(.mc-ifta-label) ::ng-deep :is(.p-inputtext, .p-multiselect-label) {
+/* The field of PrimeNG. */
+*:where(.mc-ifta-label) ::ng-deep .p-inputtext {
   padding-block: var(--mc-ifta-label-padding);
 }

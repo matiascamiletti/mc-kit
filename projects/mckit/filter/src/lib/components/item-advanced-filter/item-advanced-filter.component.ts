@@ -2,14 +2,13 @@ import { Component, computed, input, output, OnInit, signal, inject, DestroyRef,
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCConditionResult, MCResultFilter } from '../../entities/result';
 
-import { MCSelectComponent } from '@mckit/core';
+import { MCMultiSelectComponent, MCSelectComponent, MCSelectFilterEvent } from '@mckit/core';
 import { FormsModule } from '@angular/forms';
 import {
   AutoCompleteCompleteEvent,
   AutoCompleteModule,
 } from 'primeng/autocomplete';
 import { MCItemFilter } from '../../entities/item-filter';
-import { MultiSelectModule, MultiSelectFilterEvent } from 'primeng/multiselect';
 import { Subscription } from 'rxjs';
 import { switchMap, catchError, tap } from 'rxjs/operators';
 import { of } from 'rxjs';
@@ -30,8 +29,8 @@ interface OptionGroup {
     FormsModule,
     TypeFilterTextComponent,
     AutoCompleteModule,
-    MultiSelectModule,
-    MCSelectComponent
+    MCSelectComponent,
+    MCMultiSelectComponent
 ],
   templateUrl: './item-advanced-filter.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -185,7 +184,7 @@ export class ItemAdvancedFilterComponent implements OnInit {
   }
 
   onFilterAutocomplete(
-    event: AutoCompleteCompleteEvent | MultiSelectFilterEvent
+    event: AutoCompleteCompleteEvent | MCSelectFilterEvent
   ) {
     const currentResult = this.result();
     if (!currentResult?.filter) return;

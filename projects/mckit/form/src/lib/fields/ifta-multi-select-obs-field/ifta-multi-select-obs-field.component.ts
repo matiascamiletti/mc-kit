@@ -3,13 +3,13 @@ import { IftaSelectObsFieldComponent } from '../ifta-select-obs-field/ifta-selec
 import { Observable } from 'rxjs';
 
 import { ReactiveFormsModule, ValidatorFn } from '@angular/forms';
-import { MultiSelectModule } from 'primeng/multiselect';
+import { MCMultiSelectComponent } from '@mckit/core';
 import { MCField } from '../../entities/mc-field';
 import { MCIftaField } from '../../entities/mc-ifta-field';
 
 @Component({
   selector: 'mc-ifta-multi-select-obs-field',
-  imports: [ReactiveFormsModule, MultiSelectModule],
+  imports: [ReactiveFormsModule, MCMultiSelectComponent],
   templateUrl: './ifta-multi-select-obs-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ifta-multi-select-obs-field.component.css'

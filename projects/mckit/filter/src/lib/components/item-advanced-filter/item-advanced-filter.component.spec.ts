@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { StorageMap } from '@ngx-pwa/local-storage';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { ItemAdvancedFilterComponent } from './item-advanced-filter.component';
 import { MCFilterStore } from '../../stores/filter.store';
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
@@ -179,6 +179,59 @@ describe('ItemAdvancedFilterComponent', () => {
       expect([result.filter, result.value]).toEqual([status, undefined]);
       await choose('Value', 'Active');
       expect(result.value).toBe(1);
+    });
+  });
+
+  describe('multiple values', () => {
+    const field = (): HTMLElement => fixture.nativeElement.querySelector('button[aria-label="Value"]');
+    const panel = () => document.querySelector<HTMLElement>('body > .mc-select-panel');
+    const groups = () => Array.from(panel()!.querySelectorAll<HTMLElement>('[role="group"]')).map((group) =>
+      [group.getAttribute('aria-label'), ...Array.from(group.querySelectorAll('[role="option"]')).map((option) => option.textContent?.trim())]);
+    const choose = async (text: string) => {
+      Array.from(panel()!.querySelectorAll<HTMLElement>('[role="option"]')).find((option) => option.textContent?.trim() === text)!.click();
+      await fixture.whenStable();
+    };
+    const open = async (filter: MCFilter) => {
+      result.filter = filter;
+      result.value = [];
+      fixture.autoDetectChanges();
+      await fixture.whenStable();
+      field().click();
+      await fixture.whenStable();
+    };
+
+    it('should have the selected ones first, and show how many they are', async () => {
+      await open(MCFilter.multiselect({ title: 'Tags', key: 'tags', options: [{ label: 'B', value: 2 }, { label: 'A', value: 1 }, { label: 'C', value: 3 }] }));
+      expect(groups()).toEqual([['Available', 'A', 'B', 'C']]);
+      await choose('B');
+      expect(groups()).toEqual([['Selected', 'B'], ['Available', 'A', 'C']]);
+      expect([result.value, field().textContent?.trim()]).toEqual([[2], 'B']);
+      await choose('A');
+      expect([result.value, field().textContent?.trim()]).toEqual([[2, 1], '2 items selected']);
+    });
+
+    it('should ask for the options that the user looks for, and keep the ones that were chosen', async () => {
+      const response = new Subject<{ label: string; value: number }[]>();
+      const queries: string[] = [];
+      await open(MCFilter.multiselectAutocomplete({ title: 'Tags', key: 'tags', filter: (query: string) => { queries.push(query); return response; } }));
+      const search = panel()!.querySelector('input[type="text"]') as HTMLInputElement;
+      search.value = 'on';
+      search.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+      expect([queries, panel()!.querySelector('.mc-select-empty')?.textContent?.trim()]).toEqual([['on'], 'Loading results...']);
+
+      response.next([{ label: 'Two', value: 2 }, { label: 'One', value: 1 }]);
+      fixture.componentRef.changeDetectorRef.markForCheck();
+      await fixture.whenStable();
+      expect(groups()).withContext('only the ones with that text').toEqual([['Available', 'One']]);
+      await choose('One');
+      expect(result.selectedOptions).toEqual([{ label: 'One', value: 1 }]);
+
+      field().click();
+      await fixture.whenStable();
+      field().click();
+      await fixture.whenStable();
+      expect(groups()).toEqual([['Selected', 'One'], ['Available', 'Two']]);
     });
   });
 

@@ -1,0 +1,103 @@
+<button #field type="button" role="combobox" class="mc-select-label" [class.mc-select-placeholder]="!selectedItems().length && placeholder()"
+  [attr.id]="inputId()" [attr.aria-label]="ariaLabel() || (inputId() ? null : text() || placeholder())" aria-haspopup="listbox"
+  [attr.aria-expanded]="isOpen()" [attr.aria-controls]="isOpen() ? listId : null" [attr.aria-activedescendant]="activeId()"
+  [attr.aria-invalid]="isInvalid || null" [attr.aria-busy]="loading() || null" [disabled]="isDisabled()"
+  (keydown)="onKeydown($event)" (keyup)="onKeyup($event)" (blur)="onBlur()">
+  @if (selectedItemsTemplate(); as template) {
+    @if (selectedItems().length) {
+      <span class="mc-multi-select-items" aria-hidden="true">
+        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: selectedItems() }" />
+      </span>
+      <span class="mc-select-status">{{ names().join(', ') }}</span>
+    } @else {
+      {{ placeholder() || '&nbsp;' }}
+    }
+  } @else {
+    {{ text() || placeholder() || '&nbsp;' }}
+  }
+</button>
+
+@if (showClear() && values().length && !isDisabled()) {
+  <!-- With the keyboard, and for screen readers, the options are unselected in the list. -->
+  <span class="mc-multi-select-clear" aria-hidden="true" (click)="onClear($event)">
+    <svg viewBox="0 0 20 20" fill="currentColor">
+      <path d="M15.53 4.47a.75.75 0 0 1 0 1.06L11.06 10l4.47 4.47a.75.75 0 0 1-1.06 1.06L10 11.06l-4.47 4.47a.75.75 0 0 1-1.06-1.06L8.94 10 4.47 5.53a.75.75 0 0 1 1.06-1.06L10 8.94l4.47-4.47a.75.75 0 0 1 1.06 0Z" />
+    </svg>
+  </span>
+}
+
+<span class="mc-select-trigger" aria-hidden="true">
+  @if (loading()) {
+    <svg class="mc-select-spinner" viewBox="2 2 20 20" fill="currentColor">
+      <path d="M12,21A9,9,0,1,1,18.18,5.45a.75.75,0,0,1,0,1.06.74.74,0,0,1-1.06,0A7.51,7.51,0,1,0,19.5,12,.75.75,0,0,1,21,12,9,9,0,0,1,12,21Z" />
+    </svg>
+  } @else {
+    <svg viewBox="0 0 20 20" fill="currentColor">
+      <path d="M14.47 6.97a.75.75 0 0 1 1.06 1.06l-5 5a.75.75 0 0 1-1.06 0l-5-5a.75.75 0 0 1 1.06-1.06L10 11.44Z" />
+    </svg>
+  }
+</span>
+
+@if (isOpen()) {
+  <div #panel class="mc-select-panel" [class]="panelClass()" animate.leave="mc-select-panel-leave">
+    @if (filter() || showToggleAll()) {
+      <div class="mc-select-header mc-multi-select-header">
+        @if (showToggleAll()) {
+          <input #toggleAll type="checkbox" class="mc-checkbox" aria-label="Select all" [checked]="isAllSelected()"
+            (change)="onToggleAll(toggleAll)" (keydown)="onKeydown($event)" />
+        }
+        @if (filter()) {
+          <div class="mc-select-search-box">
+            <input #searchField type="text" class="mc-input-text mc-select-search" role="combobox" aria-label="Search" aria-autocomplete="list"
+              aria-expanded="true" [attr.aria-controls]="listId" [attr.aria-activedescendant]="activeId()" autocomplete="off"
+              [value]="search()" (input)="onSearch(searchField.value)" (keydown)="onKeydown($event)" />
+            <svg class="mc-select-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M8.77 1.25a7.52 7.52 0 0 1 5.82 12.28l3.94 3.94a.75.75 0 0 1-1.06 1.06l-3.94-3.94A7.52 7.52 0 1 1 8.77 1.25Zm0 1.5a6.02 6.02 0 1 0 0 12.04 6.02 6.02 0 0 0 0-12.04Z" />
+            </svg>
+          </div>
+          <span class="mc-select-status" role="status">
+            @if (search()) {
+              @if (visibleOptions().length) {
+                {{ visibleOptions().length }} results available
+              } @else {
+                <ng-container [ngTemplateOutlet]="emptyTemplate() ?? noResults" />
+              }
+            }
+          </span>
+        }
+      </div>
+    }
+    <!-- A click in the list, or in its scrollbar, does not take the focus from the field. -->
+    <div #list class="mc-select-list" role="listbox" aria-label="Options" aria-multiselectable="true" tabindex="-1" [id]="listId"
+      (mousedown)="$event.preventDefault()">
+      @for (group of visibleGroups(); track $index) {
+        <div class="mc-multi-select-group" [attr.role]="group.label ? 'group' : 'presentation'" [attr.aria-label]="group.label">
+          @if (group.label) {
+            <div class="mc-multi-select-group-label" aria-hidden="true">{{ group.label }}</div>
+          }
+          @for (option of group.options; track $index) {
+            @let index = group.start + $index;
+            <div class="mc-select-option mc-multi-select-option" role="option" [id]="listId + '-' + index"
+              [class.mc-select-option-active]="index === activeIndex()" [attr.aria-label]="optionTemplate() ? option.label : null"
+              [attr.aria-selected]="selected()[index]" [attr.aria-disabled]="option.isDisabled || null"
+              (click)="choose(option)" (mouseenter)="activeIndex.set(option.isDisabled ? activeIndex() : index)">
+              <!-- It only shows what is selected: the clicks are for the option. -->
+              <input type="checkbox" class="mc-checkbox" inert [checked]="selected()[index]" [disabled]="option.isDisabled" />
+              @if (optionTemplate(); as template) {
+                <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: option.source }" />
+              } @else {
+                <span>{{ option.label }}</span>
+              }
+            </div>
+          }
+        </div>
+      } @empty {
+        <div class="mc-select-empty" role="option" aria-disabled="true" aria-selected="false">
+          <ng-container [ngTemplateOutlet]="emptyTemplate() ?? noResults" />
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<ng-template #noResults>No results found</ng-template>

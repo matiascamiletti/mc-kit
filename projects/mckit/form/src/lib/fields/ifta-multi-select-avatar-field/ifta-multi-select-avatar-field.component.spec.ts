@@ -107,12 +107,28 @@ describe('IftaMultiSelectAvatarFieldComponent', () => {
     expect(texts).toEqual(['Alice Smith', 'Bob', 'Charlie Brown']);
   });
 
-  it('should describe the field with the names of all the selected users, for screen readers', () => {
+  it('should say the names of all the selected users, for screen readers', () => {
     control.setValue([1, 2, 3]);
     fixture.detectChanges();
-    const id = fixture.nativeElement.querySelector('input[role="combobox"]').getAttribute('aria-describedby');
-    const avatars = Array.from(document.getElementById(id)!.querySelectorAll('[role="img"]'));
-    expect(avatars.map(avatar => avatar.getAttribute('aria-label'))).toEqual(['Alice Smith', 'Bob', 'Charlie Brown']);
+    const [avatars, names] = Array.from(fixture.nativeElement.querySelector('button[role="combobox"]').children as HTMLCollectionOf<HTMLElement>);
+    expect(avatars.getAttribute('aria-hidden')).toBe('true');
+    expect(names.textContent).toBe('Alice Smith, Bob, Charlie Brown');
+  });
+
+  it('should show the users in the list, and find them by their email', () => {
+    fixture.nativeElement.querySelector('button[role="combobox"]').click();
+    fixture.detectChanges();
+    const options = () => Array.from(document.querySelectorAll<HTMLElement>('.mc-select-panel [role="option"]'));
+    expect(options().map(option => [option.querySelector('.mc-option-name')?.textContent, option.querySelector('.mc-option-sub')?.textContent]))
+      .toEqual(mockUsers.map(({ name, email }) => [name, email]));
+
+    const search = document.querySelector<HTMLInputElement>('.mc-select-panel input[type="text"]')!;
+    search.value = 'bob@';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(options().length).toBe(1);
+    options()[0].click();
+    expect([control.value, group.get('count')?.value]).toEqual([[1, 2], 2]);
   });
 
   it('should trigger on_change and patch group values when control changes', () => {

@@ -40,4 +40,15 @@ describe('IftaMultiSelectObsFieldComponent', () => {
     expect(component.options().length).toBe(2);
     expect(component.isLoading()).toBeFalse();
   });
+
+  it('should show what is selected, and give the form what is chosen', () => {
+    const field: HTMLElement = fixture.nativeElement.querySelector('button[role="combobox"]');
+    expect(field.textContent?.trim()).toBe('Cat A');
+    field.click();
+    fixture.detectChanges();
+    document.querySelectorAll<HTMLElement>('.mc-select-panel [role="option"]')[1].click();
+    fixture.detectChanges();
+    expect(component.control()?.value).toEqual([10, 20]);
+    expect(field.textContent?.trim()).toBe('Cat A, Cat B');
+  });
 });

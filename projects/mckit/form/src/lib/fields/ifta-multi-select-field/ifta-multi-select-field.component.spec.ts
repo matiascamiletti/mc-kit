@@ -36,4 +36,15 @@ describe('IftaMultiSelectFieldComponent', () => {
     expect(component.field().config.optionLabel).toBe('label');
     expect(component.field().config.optionValue).toBe('id');
   });
+
+  it('should show what is selected, and give the form what is chosen', () => {
+    const field: HTMLElement = fixture.nativeElement.querySelector('button[role="combobox"]');
+    expect(field.textContent?.trim()).toBe('Option 1');
+    field.click();
+    fixture.detectChanges();
+    document.querySelectorAll<HTMLElement>('.mc-select-panel [role="option"]')[1].click();
+    fixture.detectChanges();
+    expect(component.control()?.value).toEqual([1, 2]);
+    expect(field.textContent?.trim()).toBe('Option 1, Option 2');
+  });
 });

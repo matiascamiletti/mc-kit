@@ -53,7 +53,7 @@ describe('Label of the Ifta fields', () => {
 
       const page: HTMLElement = fixture.nativeElement;
       const label = page.querySelector<HTMLLabelElement>('.mc-ifta-label > label')!;
-      const text = page.querySelector('.mc-select-label, .p-multiselect-label, .p-inputtext, .mc-input-text')!;
+      const text = page.querySelector('.mc-select-label, .p-inputtext, .mc-input-text')!;
       const { paddingTop, paddingBottom } = getComputedStyle(text);
 
       expect(page.querySelector('p-iftalabel, .p-iftalabel')).toBeNull();

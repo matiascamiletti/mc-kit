@@ -23,6 +23,8 @@ Similar to `MCOdataTableComponent`, but uses Angular signals for state managemen
 
 A multi-select component that interacts with OData services. It supports searching and selecting multiple items.
 
+`(onChange)` gives a `MCMultiSelectChangeEvent` of `@mckit/core`: `{ value, itemValue }`, with the selected values and the whole item that was picked.
+
 ## Entities
 
 ### MCOdata

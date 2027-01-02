@@ -1,0 +1,105 @@
+@import "../../styles/checkbox.css";
+
+/*
+ * What goes with `select.component.css`, which this component uses too. The theme of this one has its own variables: here each
+ * one takes the place of the one of the select. Without it, the select uses its general variable or its default value.
+ */
+:host,
+.mc-select-panel {
+  --p-select-transition-duration: var(--p-multiselect-transition-duration);
+  --p-select-border-color: var(--p-multiselect-border-color);
+  --p-select-border-radius: var(--p-multiselect-border-radius);
+  --p-select-background: var(--p-multiselect-background);
+  --p-select-shadow: var(--p-multiselect-shadow);
+  --p-select-hover-border-color: var(--p-multiselect-hover-border-color);
+  --p-select-invalid-border-color: var(--p-multiselect-invalid-border-color);
+  --p-select-focus-border-color: var(--p-multiselect-focus-border-color);
+  --p-select-focus-ring-width: var(--p-multiselect-focus-ring-width);
+  --p-select-focus-ring-style: var(--p-multiselect-focus-ring-style);
+  --p-select-focus-ring-color: var(--p-multiselect-focus-ring-color);
+  --p-select-focus-ring-offset: var(--p-multiselect-focus-ring-offset);
+  --p-select-focus-ring-shadow: var(--p-multiselect-focus-ring-shadow);
+  --p-select-disabled-background: var(--p-multiselect-disabled-background);
+  --p-select-padding-y: var(--p-multiselect-padding-y);
+  --p-select-padding-x: var(--p-multiselect-padding-x);
+  --p-select-color: var(--p-multiselect-color);
+  --p-select-font-size: var(--p-multiselect-font-size);
+  --p-select-font-weight: var(--p-multiselect-font-weight);
+  --p-select-placeholder-color: var(--p-multiselect-placeholder-color);
+  --p-select-invalid-placeholder-color: var(--p-multiselect-invalid-placeholder-color);
+  --p-select-disabled-color: var(--p-multiselect-disabled-color);
+  --p-select-dropdown-width: var(--p-multiselect-dropdown-width);
+  --p-select-dropdown-color: var(--p-multiselect-dropdown-color);
+  --p-select-overlay-border-color: var(--p-multiselect-overlay-border-color);
+  --p-select-overlay-border-radius: var(--p-multiselect-overlay-border-radius);
+  --p-select-overlay-background: var(--p-multiselect-overlay-background);
+  --p-select-overlay-shadow: var(--p-multiselect-overlay-shadow);
+  --p-select-overlay-color: var(--p-multiselect-overlay-color);
+  --p-select-list-header-padding: var(--p-multiselect-list-header-padding, 0.5rem 0.5rem 0.125rem 0.875rem);
+  --p-select-list-gap: var(--p-multiselect-list-gap);
+  --p-select-list-padding: var(--p-multiselect-list-padding);
+  --p-select-option-padding: var(--p-multiselect-option-padding);
+  --p-select-option-font-size: var(--p-multiselect-option-font-size);
+  --p-select-option-font-weight: var(--p-multiselect-option-font-weight);
+  --p-select-empty-message-padding: var(--p-multiselect-empty-message-padding);
+  --p-select-option-border-radius: var(--p-multiselect-option-border-radius);
+  --p-select-option-color: var(--p-multiselect-option-color);
+  --p-select-option-focus-background: var(--p-multiselect-option-focus-background);
+  --p-select-option-focus-color: var(--p-multiselect-option-focus-color, var(--p-list-option-color, var(--p-text-color, light-dark(#334155, #fff))));
+  --p-select-option-selected-background: var(--p-multiselect-option-selected-background, transparent);
+  --p-select-option-selected-color: var(--p-multiselect-option-selected-color, var(--p-list-option-color, var(--p-text-color, light-dark(#334155, #fff))));
+  --p-select-option-selected-font-weight: var(--p-multiselect-option-selected-font-weight);
+  --p-select-option-selected-focus-background: var(--p-multiselect-option-selected-focus-background, transparent);
+  --p-select-option-selected-focus-color: var(--p-multiselect-option-selected-focus-color, var(--p-list-option-color, var(--p-text-color, light-dark(#334155, #fff))));
+}
+
+.mc-multi-select-items {
+  display: contents;
+}
+
+.mc-multi-select-clear {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--p-multiselect-clear-icon-color, var(--p-form-field-icon-color, light-dark(#94a3b8, #a1a1aa)));
+}
+
+.mc-multi-select-clear svg {
+  width: var(--mc-select-icon-size);
+  height: var(--mc-select-icon-size);
+}
+
+.mc-multi-select-header {
+  display: flex;
+  align-items: center;
+}
+
+.mc-multi-select-header .mc-checkbox {
+  margin-inline-end: var(--p-multiselect-option-gap, 0.5rem);
+}
+
+.mc-multi-select-header .mc-select-search-box {
+  flex: 1 1 auto;
+}
+
+/* The groups are only for screen readers: it is the list that places their titles and options. */
+.mc-multi-select-group {
+  display: contents;
+}
+
+.mc-multi-select-group-label {
+  flex-shrink: 0;
+  padding: var(--p-multiselect-option-group-padding, var(--p-list-option-group-padding, 0.25rem 0.625rem));
+  background: var(--p-multiselect-option-group-background, var(--p-list-option-group-background, transparent));
+  color: var(--p-multiselect-option-group-color, var(--p-list-option-group-color, var(--p-text-muted-color, light-dark(#64748b, #a1a1aa))));
+  font-size: var(--p-multiselect-option-group-font-size, var(--p-list-option-group-font-size, var(--p-typography-font-size, 0.875rem)));
+  font-weight: var(--p-multiselect-option-group-font-weight, var(--p-list-option-group-font-weight, 600));
+  cursor: auto;
+}
+
+.mc-multi-select-option {
+  display: flex;
+  align-items: center;
+  gap: var(--p-multiselect-option-gap, 0.5rem);
+  overflow: hidden;
+}
