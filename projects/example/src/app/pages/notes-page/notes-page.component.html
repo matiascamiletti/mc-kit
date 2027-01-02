@@ -1,0 +1,115 @@
+<mc-page-title [pretitle]="'MC Kit'" [title]="'Notas'" [subtitle]="'Ideas, reuniones y pendientes en un solo lugar, con datos de ejemplo.'">
+  <button actions type="button" (click)="openForm()" class="notes-new notes-axis-button mc-button mc-button-primary">
+    <span class="mc-button-icon pi pi-plus" aria-hidden="true"></span>
+    Nueva nota
+  </button>
+</mc-page-title>
+
+<div class="flex flex-col lg:flex-row lg:items-center gap-4 mt-6">
+  <div class="mc-icon-field w-full lg:w-80">
+    <span class="mc-icon-field-icon pi pi-search" aria-hidden="true"></span>
+    <input #searchInput type="search" class="mc-input-text mc-input-text-icon w-full" placeholder="Buscar notas" aria-label="Buscar notas"
+      [value]="search()" (input)="search.set(searchInput.value)" />
+  </div>
+
+  <div class="notes-categories flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+    @for (option of [null, ...categories]; track option) {
+      @let isActive = category() === option;
+      <button type="button" (click)="category.set(option)" [attr.aria-pressed]="isActive"
+        class="px-3 py-1.5 rounded-full border text-sm font-semibold transition-colors cursor-pointer"
+        [class]="isActive
+          ? 'border-[#4A72A4] bg-[#4A72A4] text-white dark:border-blue-600 dark:bg-blue-600'
+          : 'border-slate-200 bg-white text-slate-600 hover:border-[#4A72A4] hover:text-[#4A72A4] dark:border-zinc-700 dark:bg-zinc-900 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:text-blue-400'">
+        {{ option ?? 'Todas' }}
+      </button>
+    }
+  </div>
+
+  <p class="notes-count lg:ml-auto text-sm text-slate-600 dark:text-slate-400" role="status">
+    {{ visibleNotes().length }} {{ visibleNotes().length === 1 ? 'nota' : 'notas' }}
+  </p>
+</div>
+
+@if (visibleNotes().length) {
+  <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6 mt-6">
+    @for (note of visibleNotes(); track note.id) {
+      <li class="note min-w-0">
+        <mc-card-rounded [title]="note.category" [customClass]="'h-full'">
+          <button card-header-right type="button" (click)="togglePin(note)" mcTooltip="{{ note.isPinned ? 'Dejar de fijar' : 'Fijar' }}" tooltipPosition="top"
+            [attr.aria-label]="'Fijar ' + note.title" [attr.aria-pressed]="note.isPinned"
+            class="note-pin -mr-2 mc-button mc-button-text-secondary mc-button-icon-only mc-button-round">
+            <span class="mc-button-icon pi" [class]="note.isPinned ? 'pi-bookmark-fill text-[#4A72A4] dark:text-blue-400' : 'pi-bookmark'" aria-hidden="true"></span>
+          </button>
+
+          <h2 class="text-lg font-bold leading-snug text-slate-900 dark:text-white wrap-anywhere">{{ note.title }}</h2>
+          @if (note.content) {
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 whitespace-pre-line wrap-anywhere">{{ note.content }}</p>
+          }
+
+          <div card-footer class="flex items-center justify-between gap-4 px-6 py-3 sm:px-8 border-t border-slate-100 dark:border-zinc-800">
+            <time class="text-xs text-slate-500 dark:text-zinc-400" [attr.datetime]="note.updatedAt | date:'yyyy-MM-ddTHH:mm'">
+              {{ note.updatedAt | date:'dd/MM/yyyy, HH:mm' }}
+            </time>
+            <div class="flex gap-1 -mr-2">
+              <button type="button" (click)="openForm(note)" mcTooltip="Editar" tooltipPosition="top" [attr.aria-label]="'Editar ' + note.title"
+                class="note-edit mc-button mc-button-text-secondary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span></button>
+              <button type="button" (click)="remove(note)" mcTooltip="Eliminar" tooltipPosition="top" [attr.aria-label]="'Eliminar ' + note.title"
+                class="note-remove mc-button mc-button-text-danger mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </mc-card-rounded>
+      </li>
+    }
+  </ul>
+} @else {
+  <mc-card-rounded class="notes-empty block mt-6">
+    <div class="flex flex-col items-center gap-3 py-8 text-center">
+      <i class="pi pi-file-edit text-4xl! text-slate-400 dark:text-zinc-500" aria-hidden="true"></i>
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ isFiltering() ? 'No encontramos notas' : 'Todavía no hay notas' }}</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        {{ isFiltering() ? 'Probá con otra búsqueda u otra categoría.' : 'Creá la primera para empezar.' }}
+      </p>
+      @if (isFiltering()) {
+        <button type="button" (click)="clearFilters()" class="mc-button mc-button-secondary">Limpiar filtros</button>
+      }
+    </div>
+  </mc-card-rounded>
+}
+
+<!-- Out of the dialog: the hydration cannot find them in there while it is closed. -->
+@let title = form.controls.title;
+@let isTitleInvalid = title.touched && title.invalid;
+<mc-dialog [(visible)]="isFormOpen" [header]="editing() ? 'Editar nota' : 'Nueva nota'" [width]="'min(32rem, calc(100vw - 2rem))'" [footer]="formButtons">
+  <form id="note-form" class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="save()">
+    <div>
+      <div class="mc-ifta-label">
+        <input type="text" id="note-title" formControlName="title" class="mc-input-text mc-input-text-ifta w-full" autocomplete="off" aria-required="true"
+          [attr.aria-invalid]="isTitleInvalid" [attr.aria-describedby]="isTitleInvalid ? 'note-title-error' : null" />
+        <label for="note-title">Título</label>
+      </div>
+      @if (isTitleInvalid) {
+        <p id="note-title-error" class="mt-1 text-xs text-red-600 dark:text-red-400" role="alert">
+          {{ title.hasError('maxlength') ? 'El título puede tener hasta ' + titleMaxLength + ' caracteres.' : 'Escribí un título.' }}
+        </p>
+      }
+    </div>
+
+    <div class="mc-ifta-label">
+      <mc-select inputId="note-category" formControlName="category" [options]="categories" class="w-full" />
+      <label for="note-category">Categoría</label>
+    </div>
+
+    <div class="mc-ifta-label">
+      <textarea id="note-content" formControlName="content" rows="6" class="mc-input-text mc-textarea mc-input-text-ifta block w-full resize-none"></textarea>
+      <label for="note-content">Contenido</label>
+    </div>
+  </form>
+</mc-dialog>
+
+<ng-template #formButtons>
+  <button type="button" (click)="isFormOpen.set(false)" class="mc-button mc-button-secondary">Cancelar</button>
+  <button type="submit" form="note-form" class="notes-axis-button mc-button mc-button-primary">Guardar</button>
+</ng-template>
+
+<mc-toast />
+<mc-confirm-dialog />
