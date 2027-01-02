@@ -4,7 +4,6 @@ import { provideHttpClient, withXhr } from '@angular/common/http';
 import { of } from 'rxjs';
 import { MCFile, MCUploadFileService } from '@mckit/core';
 import { GalleryField, GalleryFieldComponent } from './gallery-field.component';
-import { FileSelectEvent } from 'primeng/fileupload';
 
 describe('GalleryFieldComponent', () => {
   let component: GalleryFieldComponent;
@@ -53,7 +52,7 @@ describe('GalleryFieldComponent', () => {
 
   it('should upload files, add to formArray, and manage primary image', () => {
     const fakeFile = new File(['content'], 'photo.jpg', { type: 'image/jpeg' });
-    component.onUpload({ files: [fakeFile] } as unknown as FileSelectEvent);
+    component.onUpload({ files: [fakeFile] });
 
     expect(uploadServiceSpy.upload).toHaveBeenCalledWith(fakeFile);
     expect(component.isSending()).toBeFalse();
@@ -77,7 +76,7 @@ describe('GalleryFieldComponent', () => {
   it('should create FormArray on upload if control is not a FormArray', () => {
     group.setControl('gallery', new UntypedFormControl(null));
     const fakeFile = new File(['content'], 'photo.jpg', { type: 'image/jpeg' });
-    component.onUpload({ files: [fakeFile] } as unknown as FileSelectEvent);
+    component.onUpload({ files: [fakeFile] });
     expect(group.get('gallery') instanceof FormArray).toBeTrue();
     expect((group.get('gallery') as FormArray).length).toBe(1);
   });
@@ -96,9 +95,93 @@ describe('GalleryFieldComponent', () => {
     expect(component.formArray().at(0).get('alt_text')?.value).toBe('A red chair');
   });
 
+  describe('button that uploads images', () => {
+    const image = (name: string): File => new File(['content'], name, { type: 'image/png' });
+    const text = new File(['content'], 'notes.txt', { type: 'text/plain' });
+    const input = (): HTMLInputElement => fixture.nativeElement.querySelector('input[type="file"]');
+    const button = (): HTMLButtonElement => fixture.nativeElement.querySelector('button.mc-button-text-primary');
+    const errors = (): (string | undefined)[] => Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('mc-message')).map((message) => message.textContent?.trim());
+    const uploaded = (): string[] => uploadServiceSpy.upload.calls.allArgs().map(([file]) => file.name);
+
+    const choose = (...files: File[]): void => {
+      const transfer = new DataTransfer();
+      files.forEach((file) => transfer.items.add(file));
+      input().files = transfer.files;
+      input().dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+    };
+
+    it('should be plain HTML, with its text, and not send the form that contains it', () => {
+      expect(fixture.nativeElement.querySelector('p-fileupload')).toBeNull();
+      expect([button().type, button().textContent?.trim()]).toEqual(['button', 'Upload Photo']);
+      expect(button().querySelector('.pi-plus')?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('should say `Choose` without a text', () => {
+      fixture.componentRef.setInput('field', GalleryField.init('gallery', uploadServiceSpy));
+      fixture.detectChanges();
+
+      expect(button().textContent?.trim()).toBe('Choose');
+    });
+
+    it('should not be there when images can not be added', () => {
+      fixture.componentRef.setInput('field', GalleryField.init('gallery', uploadServiceSpy, { allow_add: false }));
+      fixture.detectChanges();
+
+      expect([button(), input()]).toEqual([null, null] as never);
+    });
+
+    it('should open the files of the device, only with images and with more than one', () => {
+      const open = spyOn(input(), 'click');
+      button().click();
+
+      expect(open).toHaveBeenCalledTimes(1);
+      expect([input().accept, input().multiple, getComputedStyle(input()).display]).toEqual(['image/*', true, 'none']);
+    });
+
+    it('should upload all the chosen images, in order', () => {
+      choose(image('one.png'), image('two.png'));
+
+      expect(uploaded()).toEqual(['one.png', 'two.png']);
+      expect(component.formArray().length).toBe(2);
+    });
+
+    it('should let the user choose the same image again', () => {
+      choose(image('one.png'));
+      expect([input().value, input().files?.length]).toEqual(['', 0]);
+
+      choose(image('one.png'));
+      expect(uploaded()).toEqual(['one.png', 'one.png']);
+    });
+
+    it('should not upload the files that are not images, and say which ones until the next choice', () => {
+      choose(text);
+      expect([uploaded(), errors(), component.isSending()]).toEqual([[], ['notes.txt: Invalid file type, allowed file types: image/*.'], false]);
+
+      choose(image('one.png'), text, image('two.png'));
+      expect([uploaded(), errors().length]).toEqual([['one.png', 'two.png'], 1]);
+
+      choose(image('three.png'));
+      expect(component.invalidFiles()).toEqual([]);
+    });
+
+    it('should be small, with its look without the theme and the Tailwind of the application', () => {
+      const { backgroundColor, color, fontSize, padding } = getComputedStyle(button());
+
+      expect([backgroundColor, color, fontSize, padding]).toEqual(['rgba(0, 0, 0, 0)', 'rgb(16, 185, 129)', '12px', '4px 8px']);
+      expect(getComputedStyle(button().querySelector('.pi')!).fontSize).toBe('14px');
+    });
+
+    it('should not cut its text when there is no room, also without the Tailwind of the application', () => {
+      button().parentElement!.style.cssText = 'display: flex; width: 10px';
+
+      expect(button().scrollWidth).toBe(button().clientWidth);
+      expect(button().clientWidth).toBeGreaterThan(10);
+    });
+  });
+
   describe('buttons of an image', () => {
-    /** The ones of MC Kit: the one that uploads images is still inside the component of PrimeNG. */
-    const buttons = (): HTMLButtonElement[] => Array.from(fixture.nativeElement.querySelectorAll('button.mc-button'));
+    const buttons = (): HTMLButtonElement[] => Array.from(fixture.nativeElement.querySelectorAll('button.mc-button-icon-only'));
     const names = (): (string | null)[] => buttons().map((button) => button.getAttribute('aria-label'));
     const icons = (): (string | undefined)[] => buttons().map((button) => button.querySelector('.pi')?.className.match(/pi-\S+/)?.[0]);
     const urls = (): string[] => component.formArray().controls.map((row) => row.get('url')?.value);
@@ -112,7 +195,7 @@ describe('GalleryFieldComponent', () => {
     it('should be plain HTML, each one with its name, and not send the form that contains them', () => {
       const ofTheOthers = ['Set as primary image', 'Remove image'];
 
-      expect(Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('p-button')).filter((button) => !button.closest('p-fileupload'))).toEqual([]);
+      expect(fixture.nativeElement.querySelector('p-button')).toBeNull();
       expect(names()).toEqual(['Primary image', 'Remove image', ...ofTheOthers, ...ofTheOthers]);
       expect(icons()).toEqual(['pi-star-fill', 'pi-trash', 'pi-star', 'pi-trash', 'pi-star', 'pi-trash']);
       expect(buttons().every((button) => button.type === 'button' && button.querySelector('.pi')?.getAttribute('aria-hidden') === 'true')).toBeTrue();
