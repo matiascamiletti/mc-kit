@@ -1,5 +1,6 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { MCDropdownMenuItem } from '../../entities/mc-dropdown-menu-item';
 import { MCDropdownMenuComponent } from './dropdown-menu.component';
@@ -43,6 +44,7 @@ describe('MCDropdownMenuComponent', () => {
 
   beforeEach(() => {
     chosen = [];
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(TestMenuHostComponent);
     fixture.componentInstance.items.set(['Apple', 'Banana', 'Blueberry', 'Cherry'].map(label => (
       { label, icon: 'pi pi-star', command: () => chosen.push(label) })));
@@ -187,11 +189,74 @@ describe('MCDropdownMenuComponent', () => {
   });
 
   it('should take the items of PrimeNG', () => {
-    const item: MenuItem = { label: 'Old', icon: 'pi pi-check', command: ({ item }) => chosen.push(item!.label!) };
+    const item: MenuItem = { label: 'Old', icon: 'pi pi-check', items: undefined, routerLink: undefined, queryParamsHandling: 'merge', command: ({ item }) => chosen.push(item!.label!) };
     fixture.componentInstance.items.set([item]);
     click(arrow);
     click(items()[0]);
     expect(chosen).toEqual(['Old']);
+  });
+
+  it('should have links, separators and groups, and not the items that are not visible', () => {
+    fixture.componentInstance.items.set([
+      { label: 'Hidden', visible: false },
+      { label: 'Account', items: [{ label: 'Profile', routerLink: '/profile', queryParams: { tab: 1 } }, { label: 'Secret', visible: false }] },
+      { separator: true },
+      { separator: true, visible: false },
+      { label: 'Help', url: 'https://example.com/help' },
+      { label: 'Here', url: '/here', target: '_self' },
+      { label: 'Closed', disabled: true, routerLink: '/closed' },
+      { label: 'Hidden group', visible: false, items: [{ label: 'Inside' }] },
+    ]);
+    click(arrow);
+    expect(Array.from(panel().children, item => `${item.getAttribute('role')} ${item.textContent!.trim()}`))
+      .toEqual(['none Account', 'none Profile', 'separator ', 'none Help', 'none Here', 'none Closed']);
+    expect(items().map(item => [item.tagName, item.getAttribute('href'), item.getAttribute('target'), item.tabIndex]))
+      .toEqual([['A', '/profile?tab=1', null, -1], ['A', 'https://example.com/help', '_blank', -1], ['A', '/here', '_self', -1], ['BUTTON', null, null, -1]]);
+    expect(items()[3].matches(':disabled')).toBeTrue();
+  });
+
+  it('should go to the page of a link, and call its command too', async () => {
+    const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+    const command = jasmine.createSpy();
+    fixture.componentInstance.items.set([{ label: 'Profile', routerLink: '/profile', command }]);
+    click(arrow);
+    click(items()[0]);
+    expect(panel()).toBeNull();
+    await fixture.whenStable();
+    click(arrow);
+    press('ArrowDown');
+    expect(press(' ').defaultPrevented).toBeTrue();
+    expect(panel()).toBeNull();
+    expect([navigate.calls.count(), command.calls.count()]).toEqual([2, 2]);
+    expect(String(navigate.calls.mostRecent().args[0])).toBe('/profile');
+  });
+
+  it('should skip with the keyboard what cannot be chosen, and do nothing when it is clicked', () => {
+    fixture.componentInstance.items.set([
+      { label: 'Zero', disabled: true, command: () => chosen.push('Zero') },
+      { label: 'Group', items: [{ label: 'One' }] },
+      { separator: true },
+      { label: 'Two', visible: false },
+      { label: 'Three', url: '#three' },
+      { label: 'Last', disabled: true },
+    ]);
+    click(arrow);
+    expect(['ArrowDown', 'ArrowDown', 'ArrowDown', 'Home', 'End', 'o', 'z'].map(key => { press(key); return active(); }))
+      .toEqual(['One', 'Three', 'Three', 'One', 'Three', 'One', 'One']);
+    click(items()[0]);
+    click(panel().querySelector<HTMLElement>('.mc-dropdown-menu-heading')!);
+    expect(panel()).not.toBeNull();
+    expect(chosen).toEqual([]);
+  });
+
+  it('should show the changes that the application made in its items while it was closed', () => {
+    const item: MCDropdownMenuItem = { label: 'Before' };
+    fixture.componentInstance.items.set([item, { label: 'Other' }]);
+    click(arrow);
+    click(arrow);
+    Object.assign(item, { label: 'After', disabled: true });
+    click(arrow);
+    expect([items()[0].textContent!.trim(), items()[0].matches(':disabled')]).toEqual(['After', true]);
   });
 
   it('should leave nothing in the page when its component goes away', () => {

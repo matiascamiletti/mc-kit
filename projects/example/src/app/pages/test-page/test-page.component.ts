@@ -1,10 +1,9 @@
 import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MCMiniResumeCard } from '../../../../../mckit/layout/src/public-api';
 import { MCSimplePage } from '../../../../../mckit/layout/src/lib/pages/simple-page/simple-page.component';
-import { MenuItem } from 'primeng/api';
 import { CurrencyPipe } from '@angular/common';
 import { MCTwoColumnItemComponent } from '../../../../../mckit/layout/src/lib/lists/two-column-item/two-column-item.component';
-import { MCContainerPageComponent, MCPageHeadingComponent, MCRightHeaderPageTemplateDirective, MCTopbarService } from '../../../../../mckit/layout-core/src/public-api';
+import { MCBreadcrumbItem, MCContainerPageComponent, MCPageHeadingComponent, MCRightHeaderPageTemplateDirective, MCTopbarService } from '../../../../../mckit/layout-core/src/public-api';
 import { MCFilterOdataConverterService, MCFilterButton, MCItemFilter } from '../../../../../mckit/filter/src/public-api';
 import { MCConfigFilter } from '../../../../../mckit/filter/src/lib/entities/config';
 import { MCFilter } from '../../../../../mckit/filter/src/lib/entities/filter';
@@ -29,7 +28,7 @@ export class TestPageComponent implements OnInit {
   odataConverter = inject(MCFilterOdataConverterService);
   messageService = inject(MCToastService);
 
-  breadcrumb: MenuItem[] = [
+  breadcrumb: MCBreadcrumbItem[] = [
     { label: 'Home', routerLink: '/' },
     { label: 'Test Page' }
   ];

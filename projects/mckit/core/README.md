@@ -312,13 +312,22 @@ imports: [MCDropdownMenuComponent],
 ```ts
 items: MCDropdownMenuItem[] = [
   { label: 'Edit', icon: 'pi pi-pencil', command: () => this.edit() },
-  { label: 'Delete', icon: 'pi pi-trash', command: () => this.delete() },
+  { label: 'History', icon: 'pi pi-history', routerLink: '/history' },
+  { separator: true },
+  { label: 'Delete', icon: 'pi pi-trash', disabled: true, command: () => this.delete() },
 ];
 ```
 
-- `items`: las acciones. `command` recibe `{ originalEvent, item }` y se llama con el menú ya cerrado.
+- `items`: las acciones. De cada una:
+  - `label` e `icon`: su texto y las clases de su ícono.
+  - `command`: recibe `{ originalEvent, item }` y se llama con el menú ya cerrado.
+  - `routerLink`: una página de la aplicación, con las opciones de `RouterLink` de Angular (`queryParams`, `fragment`, `state`, etc.).
+  - `url`: cualquier otra dirección. Se abre en otra pestaña, salvo que `target` diga otra cosa.
+  - `visible: false` la saca y `disabled: true` la deshabilita.
+  - `separator: true`: es una línea entre dos acciones.
+  - `items`: las acciones de un grupo. Su `label` es entonces el título del grupo, que no se puede elegir.
 - `ariaLabel`: nombre del menú para los lectores de pantalla.
-- `anchor`: elemento al lado del que va, y que le da el ancho mínimo. Por defecto, el botón que lo abre.
+- `anchor`: elemento al lado del que va, y que le da el ancho mínimo, si es más ancho que `12.5rem`. Por defecto, el botón que lo abre.
 - `toggle(event)`: abre el menú al lado del elemento del evento, o lo cierra si ya está ahí.
 - `hide()`: lo cierra.
 - `isOpen()` y `menuId`: si está abierto y su `id`, para `aria-expanded` y `aria-controls` del botón.

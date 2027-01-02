@@ -1,16 +1,14 @@
 import { afterNextRender, Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { AvatarComponent, MCComponent, MCCoreComponent } from '@mckit/core';
-import { MenuItem } from 'primeng/api';
+import { AvatarComponent, MCComponent, MCCoreComponent, MCDropdownMenuComponent, MCDropdownMenuItem } from '@mckit/core';
 import { MCAuthenticationService } from '../../services/authentication.service';
 import { tap } from 'rxjs';
 
-import { MenuModule } from 'primeng/menu';
 import { InitialNamePipe } from '../../pipes/initial-name.pipe';
 import { MCUser } from '../../entities/mc-user';
 
 @Component({
   selector: 'mc-avatar-with-menu',
-  imports: [MenuModule, AvatarComponent, InitialNamePipe],
+  imports: [MCDropdownMenuComponent, AvatarComponent, InitialNamePipe],
   templateUrl: './avatar-with-menu.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './avatar-with-menu.component.scss'
@@ -20,7 +18,7 @@ export class AvatarWithMenuComponent extends MCCoreComponent {
   authService = inject(MCAuthenticationService);
 
   user = signal<MCUser|undefined>(undefined);
-  items = signal<Array<MenuItem>>([]);
+  items = signal<Array<MCDropdownMenuItem>>([]);
 
   constructor() {
     super();
@@ -44,11 +42,17 @@ export class AvatarWithMenuComponent extends MCCoreComponent {
     .pipe(tap(user => this.user.set(user)))
     .subscribe(user => this.loadMenu());
   }
+
+  protected openWithKey(event: Event, menu: MCDropdownMenuComponent) {
+    // The page would scroll.
+    event.preventDefault();
+    menu.toggle(event);
+  }
 }
 
 export class MCAvatarWithMenu extends MCComponent {
   constructor(
-    items: Array<MenuItem>
+    items: Array<MCDropdownMenuItem>
   ) {
     super(AvatarWithMenuComponent);
 

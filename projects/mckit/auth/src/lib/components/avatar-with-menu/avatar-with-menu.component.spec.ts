@@ -1,7 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { Menu } from 'primeng/menu';
+import { MenuItem } from 'primeng/api';
 import { of } from 'rxjs';
 import { AvatarWithMenuComponent, MCAvatarWithMenu } from './avatar-with-menu.component';
 import { MCAuthenticationService } from '../../services/authentication.service';
@@ -18,6 +16,16 @@ describe('AvatarWithMenuComponent', () => {
     return fixture.nativeElement;
   };
 
+  const button = (): HTMLElement => fixture.nativeElement.querySelector('button');
+  const menu = () => document.querySelector<HTMLElement>('body > [role="menu"]:not(.mc-dropdown-menu-leave)');
+  const items = () => Array.from(menu()!.querySelectorAll('[role="menuitem"]'), item => item.textContent!.trim());
+  const press = (key: string) => {
+    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+    document.activeElement!.dispatchEvent(event);
+    fixture.detectChanges();
+    return event;
+  };
+
   beforeEach(async () => {
     authServiceSpy = jasmine.createSpyObj('MCAuthenticationService', ['getUser']);
     const mockUser = new MCUser();
@@ -28,7 +36,6 @@ describe('AvatarWithMenuComponent', () => {
     await TestBed.configureTestingModule({
       imports: [AvatarWithMenuComponent],
       providers: [
-        provideNoopAnimations(),
         { provide: MCAuthenticationService, useValue: authServiceSpy }
       ]
     }).compileComponents();
@@ -91,12 +98,46 @@ describe('AvatarWithMenuComponent', () => {
       });
 
       it('should open and close the menu when it is clicked', () => {
-        const toggle = spyOn(fixture.debugElement.query(By.directive(Menu)).componentInstance, 'toggle');
-        (avatarEl.firstElementChild as HTMLElement).click();
-        expect(toggle).toHaveBeenCalledTimes(1);
-        expect(toggle.calls.first().args[0]).toBeInstanceOf(MouseEvent);
+        const target = avatarEl.firstElementChild as HTMLElement;
+        target.click();
+        fixture.detectChanges();
+        expect(items()).toEqual(['Hi Jane', 'Logout']);
+        expect([button().getAttribute('aria-expanded'), button().getAttribute('aria-controls')]).toEqual(['true', menu()!.id]);
+        target.click();
+        fixture.detectChanges();
+        expect(menu()).toBeNull();
+        expect([button().getAttribute('aria-expanded'), button().getAttribute('aria-controls')]).toEqual(['false', null]);
       });
     });
+  });
+
+  it('should open with the keyboard from a button with a name, and give the focus back', () => {
+    render();
+    expect([button().getAttribute('aria-label'), button().getAttribute('aria-haspopup'), button().tabIndex]).toEqual(['User menu', 'menu', 0]);
+    for (const key of ['ArrowDown', 'ArrowUp']) {
+      button().focus();
+      const event = press(key);
+      expect(event.defaultPrevented).toBeTrue();
+      expect(document.activeElement).toBe(menu());
+      press('Escape');
+      expect(menu()).toBeNull();
+      expect(document.activeElement).toBe(button());
+    }
+  });
+
+  it('should take the items of PrimeNG and call the command of the one that is chosen', () => {
+    const command = jasmine.createSpy();
+    const primeItems: MenuItem[] = [{ label: 'Placeholder' }, { separator: true }, { label: 'Logout', icon: 'pi pi-sign-out', command }];
+    component.component = new MCAvatarWithMenu(primeItems);
+    component.loadMenu();
+    render();
+    button().click();
+    fixture.detectChanges();
+    expect(items()).toEqual(['Hi Jane', 'Logout']);
+    menu()!.querySelectorAll<HTMLElement>('[role="menuitem"]')[1].click();
+    fixture.detectChanges();
+    expect(command).toHaveBeenCalledOnceWith({ originalEvent: jasmine.any(MouseEvent), item: primeItems[2] });
+    expect(menu()).toBeNull();
   });
 
   it('should not render avatar when user is undefined', () => {
