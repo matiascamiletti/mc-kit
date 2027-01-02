@@ -12,6 +12,7 @@ Core de todo el paquete de librerias de MC Kit, incluye servicios, componentes y
   - [Color picker](#color-picker)
   - [Date picker](#date-picker)
   - [Dialog](#dialog)
+  - [Dialog service](#dialog-service)
   - [Input Number](#input-number)
   - [Loaded Object](#loaded-object)
   - [Message](#message)
@@ -237,9 +238,57 @@ imports: [MCDialogComponent],
 - `position`: `center` (por defecto), `top`, `bottom`, `left`, `right`, `topleft`, `topright`, `bottomleft` o `bottomright`.
 - `closable`: si se puede cerrar con la X y con Escape. Por defecto, `true`.
 - `dismissableMask`: si también se cierra con un click afuera. Por defecto, `false`.
+- `footer`: un `<ng-template>` que va debajo del contenido y no se mueve con su scroll, por ejemplo para los botones.
+- `panelClass` y `panelStyle`: clases y estilos de la ventana, que está en el `body`.
 - `close()`: la cierra.
 
 Las listas que el contenido abre en el `body`, como las de un select, se ven por encima. Por eso no es un `<dialog>` nativo: el navegador las dejaría detrás.
+
+### Dialog service
+
+Abre un componente en una ventana como la de [Dialog](#dialog), sin escribirla en el HTML. No hace falta agregarlo en `providers`.
+
+#### - Open
+
+```ts
+dialogService = inject(MCDialogService);
+
+edit(user: User) {
+  this.dialogService.open(EditUserComponent, { header: 'Edit user', data: user, closable: true })
+    .onClose.subscribe(saved => { if (saved) this.reload(); });
+}
+```
+
+- `data`: lo que necesita el componente.
+- `header`, `width`, `position` y `dismissableMask`: como en Dialog.
+- `closable`: si el usuario la puede cerrar. Acá, por defecto, `false`.
+- `style` y `styleClass`: estilos y clases de la ventana.
+- `templates: { footer: FooterComponent }`: componente para el pie.
+
+#### - The component inside
+
+```ts
+export class EditUserComponent {
+  dialogRef = inject(MCDialogRef);
+  user: User = inject(MCDialogConfig).data;
+
+  save() {
+    this.dialogRef.close(this.user);
+  }
+}
+```
+
+`open()` devuelve el mismo `MCDialogRef` que recibe el componente:
+
+- `close(result)`: cierra la ventana.
+- `onClose`: emite el resultado una vez, cuando empieza a cerrarse. Si la cierra el usuario, no hay resultado.
+- `onChildComponentLoaded`: da el componente de adentro, antes de su `ngOnInit`.
+
+`getInstance(dialogRef)?.data` también da los datos, mientras la ventana está abierta.
+
+Para que el componente de adentro pueda inyectar lo que provee el que lo abre, agregar `providers: [MCDialogService]` en ese componente.
+
+Para formularios que se guardan en un endpoint, extender `MCBaseHttpFormModal` o `MCBaseHttpModelFormModal`, que ya tienen `dialogService` y `dialogRef`.
 
 ### Input Number
 

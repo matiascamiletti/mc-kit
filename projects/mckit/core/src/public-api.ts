@@ -13,6 +13,8 @@ export * from './lib/entities/mc-file';
 export * from './lib/entities/mc-toast-message';
 export * from './lib/entities/tooltip-position';
 export * from './lib/entities/dialog-position';
+export * from './lib/entities/mc-dialog-config';
+export * from './lib/entities/mc-dialog-ref';
 export * from './lib/entities/mc-select';
 export * from './lib/entities/mc-multi-select';
 
@@ -26,6 +28,7 @@ export * from './lib/services/mc-upload-file.service';
 export * from './lib/services/api-rest-dto-http.service';
 export * from './lib/services/api-rest-dto-parent-http.service';
 export * from './lib/services/mc-toast.service';
+export * from './lib/services/mc-dialog.service';
 
 /**
  * Directives

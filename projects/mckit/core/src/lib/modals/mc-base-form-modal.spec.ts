@@ -1,7 +1,8 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MCDialogRef } from '../entities/mc-dialog-ref';
+import { MCDialogService } from '../services/mc-dialog.service';
 import { of } from 'rxjs';
 import { MCBaseFormModal } from './mc-base-form-modal';
 import { MCBaseHttpFormModal } from './mc-base-http-form-modal';
@@ -68,13 +69,13 @@ describe('Core Form Modals', () => {
   describe('MCBaseHttpFormModal', () => {
     let fixture: ComponentFixture<ConcreteHttpFormModal>;
     let component: ConcreteHttpFormModal;
-    let mockDialogService: jasmine.SpyObj<DialogService>;
-    let mockDialogRef: jasmine.SpyObj<DynamicDialogRef>;
+    let mockDialogService: jasmine.SpyObj<MCDialogService>;
+    let mockDialogRef: jasmine.SpyObj<MCDialogRef>;
     let mockHttpService: jasmine.SpyObj<MCApiRestHttpService<TestEntity>>;
 
     beforeEach(async () => {
-      mockDialogService = jasmine.createSpyObj<DialogService>('DialogService', ['getInstance']);
-      mockDialogRef = jasmine.createSpyObj<DynamicDialogRef>('DynamicDialogRef', ['close']);
+      mockDialogService = jasmine.createSpyObj<MCDialogService>('MCDialogService', ['getInstance']);
+      mockDialogRef = jasmine.createSpyObj<MCDialogRef>('MCDialogRef', ['close']);
       mockHttpService = jasmine.createSpyObj<MCApiRestHttpService<TestEntity>>('MCApiRestHttpService', ['create', 'update']);
 
       mockDialogService.getInstance.and.returnValue({ data: { id: 5, title: 'Existing' } } as any);
@@ -84,8 +85,8 @@ describe('Core Form Modals', () => {
       await TestBed.configureTestingModule({
         imports: [ConcreteHttpFormModal],
         providers: [
-          { provide: DialogService, useValue: mockDialogService },
-          { provide: DynamicDialogRef, useValue: mockDialogRef }
+          { provide: MCDialogService, useValue: mockDialogService },
+          { provide: MCDialogRef, useValue: mockDialogRef }
         ]
       }).compileComponents();
 
@@ -128,13 +129,13 @@ describe('Core Form Modals', () => {
   describe('MCBaseHttpModelFormModal', () => {
     let fixture: ComponentFixture<ConcreteHttpModelFormModal>;
     let component: ConcreteHttpModelFormModal;
-    let mockDialogService: jasmine.SpyObj<DialogService>;
-    let mockDialogRef: jasmine.SpyObj<DynamicDialogRef>;
+    let mockDialogService: jasmine.SpyObj<MCDialogService>;
+    let mockDialogRef: jasmine.SpyObj<MCDialogRef>;
     let mockHttpService: jasmine.SpyObj<MCApiRestHttpService<TestEntity>>;
 
     beforeEach(async () => {
-      mockDialogService = jasmine.createSpyObj<DialogService>('DialogService', ['getInstance']);
-      mockDialogRef = jasmine.createSpyObj<DynamicDialogRef>('DynamicDialogRef', ['close']);
+      mockDialogService = jasmine.createSpyObj<MCDialogService>('MCDialogService', ['getInstance']);
+      mockDialogRef = jasmine.createSpyObj<MCDialogRef>('MCDialogRef', ['close']);
       mockHttpService = jasmine.createSpyObj<MCApiRestHttpService<TestEntity>>('MCApiRestHttpService', ['create', 'update']);
 
       mockDialogService.getInstance.and.returnValue({ data: { title: 'Draft' } } as any);
@@ -144,8 +145,8 @@ describe('Core Form Modals', () => {
       await TestBed.configureTestingModule({
         imports: [ConcreteHttpModelFormModal],
         providers: [
-          { provide: DialogService, useValue: mockDialogService },
-          { provide: DynamicDialogRef, useValue: mockDialogRef }
+          { provide: MCDialogService, useValue: mockDialogService },
+          { provide: MCDialogRef, useValue: mockDialogRef }
         ]
       }).compileComponents();
 

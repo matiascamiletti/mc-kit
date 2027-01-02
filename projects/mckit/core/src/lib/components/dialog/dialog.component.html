@@ -1,7 +1,7 @@
 @if (visible()) {
   <div #mask class="mc-dialog-mask" [attr.data-position]="position()" (mousedown)="onMaskPress($event)" animate.leave="mc-dialog-leave">
     <span tabindex="0" aria-hidden="true" (focus)="onEdgeFocus($event, 'start')"></span>
-    <div #panel role="dialog" aria-modal="true" tabindex="-1" class="mc-dialog" [style.width]="width()"
+    <div #panel role="dialog" aria-modal="true" tabindex="-1" class="mc-dialog" [class]="panelClass()" [style]="panelStyle()" [style.width]="width()"
       [attr.aria-labelledby]="header() ? titleId : null" [attr.aria-label]="header() ? null : ariaLabel()">
       @if (header() || closable()) {
         <div class="mc-dialog-header">
@@ -17,6 +17,9 @@
         </div>
       }
       <div #content class="mc-dialog-content"><ng-content /></div>
+      @if (footer(); as footer) {
+        <div #footerBox class="mc-dialog-footer"><ng-container [ngTemplateOutlet]="footer" /></div>
+      }
     </div>
     <span tabindex="0" aria-hidden="true" (focus)="onEdgeFocus($event, 'end')"></span>
   </div>

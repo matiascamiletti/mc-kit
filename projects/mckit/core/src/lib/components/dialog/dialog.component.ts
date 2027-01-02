@@ -1,5 +1,7 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
-  afterRenderEffect, booleanAttribute, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, inject, input, model, viewChild,
+  afterRenderEffect, booleanAttribute, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, inject, input, model, TemplateRef,
+  viewChild,
 } from '@angular/core';
 import { MCDialogPosition } from '../../entities/dialog-position';
 import { lockPageScroll } from '../../helpers/scroll-lock.helper';
@@ -20,6 +22,7 @@ let lastId = 0;
  */
 @Component({
   selector: 'mc-dialog',
+  imports: [NgTemplateOutlet],
   templateUrl: './dialog.component.html',
   styleUrl: './dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,11 +40,18 @@ export class MCDialogComponent {
   readonly closable = input(true, { transform: booleanAttribute });
   /** If a click outside closes it too. */
   readonly dismissableMask = input(false, { transform: booleanAttribute });
+  /** What goes below the content and does not scroll with it, like its buttons. */
+  readonly footer = input<TemplateRef<unknown>>();
+  /** Classes of the dialog, which is in the body. */
+  readonly panelClass = input<string>();
+  /** Styles of the dialog. */
+  readonly panelStyle = input<Record<string, any> | null>();
 
   protected readonly titleId = `mc-dialog-title-${++lastId}`;
   private readonly mask = viewChild<ElementRef<HTMLElement>>('mask');
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly content = viewChild<ElementRef<HTMLElement>>('content');
+  private readonly footerBox = viewChild<ElementRef<HTMLElement>>('footerBox');
 
   constructor() {
     const changeDetector = inject(ChangeDetectorRef);
@@ -79,12 +89,11 @@ export class MCDialogComponent {
   private open(mask: HTMLElement, host: HTMLElement): () => void {
     const document = mask.ownerDocument;
     const opener = document.activeElement;
-    mask.style.zIndex = String(zIndexAbove(host, MIN_Z_INDEX));
+    mask.style.zIndex = String(Math.max(zIndexAbove(host, MIN_Z_INDEX), ...otherDialogs(mask).map(zIndexOf)));
     document.body.append(mask);
     const unlockScroll = lockPageScroll(document);
-    this.focusContent();
-
     const controller = new AbortController();
+    this.focusWhenStill(controller.signal);
     const onKeydown = (event: KeyboardEvent) => this.onKeydown(event, mask);
     // First in the dialog, so what is under it, like a dialog of PrimeNG, does not get the keys that it uses.
     mask.addEventListener('keydown', onKeydown, { signal: controller.signal });
@@ -114,10 +123,24 @@ export class MCDialogComponent {
     event.stopPropagation();
   }
 
+  /** A field can open its list as soon as it gets the focus, and while the dialog grows the list would be out of place. */
+  private focusWhenStill(signal: AbortSignal): void {
+    const panel = this.panel()?.nativeElement;
+    // The tests of an application may run without a real browser.
+    const animations = panel?.getAnimations?.() ?? [];
+    if (!panel || !animations.length) {
+      this.focusContent();
+      return;
+    }
+    panel.focus();
+    Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
+      if (!signal.aborted && panel.ownerDocument.activeElement === panel) this.focusContent();
+    });
+  }
+
   /** The close button only gets the focus first when there is nothing else. */
   private focusContent(): void {
-    const content = this.content()?.nativeElement;
-    const first = content && tabbableElements(content)[0];
+    const [first] = [this.content(), this.footerBox()].flatMap(part => part ? tabbableElements(part.nativeElement) : []);
     if (first) first.focus();
     else this.focusEdge('start');
   }
@@ -130,8 +153,15 @@ export class MCDialogComponent {
 
 /** If no other dialog or popover was opened after this one. The ones that are going away no longer count. */
 function isOnTop(mask: HTMLElement): boolean {
-  const others = Array.from(mask.ownerDocument.querySelectorAll('[role="dialog"], [role="alertdialog"]'));
-  return !others.some(other => !mask.contains(other)
-    && mask.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING
+  return !otherDialogs(mask).some(other => mask.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING
     && getComputedStyle(other).pointerEvents !== 'none');
+}
+
+function otherDialogs(mask: HTMLElement): Element[] {
+  return Array.from(mask.ownerDocument.querySelectorAll('[role="dialog"], [role="alertdialog"], [aria-modal="true"]')).filter(other => !mask.contains(other));
+}
+
+/** The `z-index` of a dialog in the page. With the same one, what was opened later goes above. */
+function zIndexOf(dialog: Element): number {
+  return zIndexAbove(dialog.firstElementChild ?? dialog, MIN_Z_INDEX) - 1;
 }
