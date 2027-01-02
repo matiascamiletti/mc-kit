@@ -1,3 +1,4 @@
+@import "./option-list.css";
 @import "../../styles/input-text.css";
 
 /* Here and below, each value is the one of the theme of the application (`--p-*`) or a default one. */
@@ -92,30 +93,6 @@
   height: var(--mc-select-icon-size);
 }
 
-/* It still turns with reduced motion: a still one says nothing. */
-.mc-select-spinner {
-  animation: select-spin 2s linear infinite;
-}
-
-/* The list goes in the body, so it does not get what the field inherits. */
-.mc-select-panel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  box-sizing: border-box;
-  width: max-content;
-  border: 1px solid var(--p-select-overlay-border-color, var(--p-overlay-select-border-color, light-dark(var(--p-surface-200, #e2e8f0), var(--p-surface-700, #3f3f46))));
-  border-radius: var(--p-select-overlay-border-radius, var(--p-overlay-select-border-radius, 6px));
-  background: var(--p-select-overlay-background, var(--p-overlay-select-background, light-dark(var(--p-surface-0, #fff), var(--p-surface-900, #18181b))));
-  box-shadow: var(--p-select-overlay-shadow, var(--p-overlay-select-shadow, 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)));
-  color: var(--p-select-overlay-color, var(--p-overlay-select-color, var(--p-text-color, light-dark(#334155, #fff))));
-  transform-origin: top;
-}
-
-.mc-select-panel[data-top] {
-  transform-origin: bottom;
-}
-
 .mc-select-header {
   padding: var(--p-select-list-header-padding, var(--p-list-header-padding, 0.5rem 0.875rem 0.125rem));
 }
@@ -139,114 +116,4 @@
   margin-top: calc(var(--p-icon-size, 0.875rem) / -2);
   color: var(--p-iconfield-icon-color, var(--p-form-field-icon-color, light-dark(#94a3b8, #a1a1aa)));
   pointer-events: none;
-}
-
-.mc-select-list {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--p-select-list-gap, var(--p-list-gap, 2px));
-  box-sizing: border-box;
-  max-height: 200px;
-  margin: 0;
-  padding: var(--p-select-list-padding, var(--p-list-padding, 0.25rem));
-  overflow: auto;
-  outline: 0;
-  list-style: none;
-}
-
-.mc-select-option,
-.mc-select-empty {
-  flex-shrink: 0;
-  padding: var(--p-select-option-padding, var(--p-list-option-padding, 0.25rem 0.625rem));
-  font-size: var(--p-select-option-font-size, var(--p-list-option-font-size, var(--p-typography-font-size, 0.875rem)));
-  font-weight: var(--p-select-option-font-weight, var(--p-list-option-font-weight, var(--p-typography-font-weight, 400)));
-}
-
-.mc-select-empty {
-  padding: var(--p-select-empty-message-padding, var(--p-list-option-padding, 0.25rem 0.625rem));
-}
-
-.mc-select-option {
-  border-radius: var(--p-select-option-border-radius, var(--p-list-option-border-radius, 4px));
-  color: var(--p-select-option-color, var(--p-list-option-color, var(--p-text-color, light-dark(#334155, #fff))));
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-}
-
-.mc-select-option-active {
-  background: var(--p-select-option-focus-background, var(--p-list-option-focus-background, light-dark(#f1f5f9, #27272a)));
-  color: var(--p-select-option-focus-color, var(--p-list-option-focus-color, var(--p-text-hover-color, light-dark(#1e293b, #fff))));
-}
-
-.mc-select-option[aria-selected="true"] {
-  background: var(--p-select-option-selected-background, var(--p-list-option-selected-background, var(--p-highlight-background, light-dark(#ecfdf5, rgb(52 211 153 / 16%)))));
-  color: var(--p-select-option-selected-color, var(--p-list-option-selected-color, var(--p-highlight-color, light-dark(#047857, rgb(255 255 255 / 87%)))));
-  font-weight: var(--p-select-option-selected-font-weight, var(--p-list-option-selected-font-weight, var(--p-typography-font-weight, 400)));
-}
-
-.mc-select-option-active[aria-selected="true"] {
-  background: var(--p-select-option-selected-focus-background, var(--p-list-option-selected-focus-background, var(--p-highlight-focus-background, light-dark(#d1fae5, rgb(52 211 153 / 24%)))));
-  color: var(--p-select-option-selected-focus-color, var(--p-list-option-selected-focus-color, var(--p-highlight-focus-color, light-dark(#065f46, rgb(255 255 255 / 87%)))));
-}
-
-.mc-select-option[aria-disabled="true"] {
-  opacity: var(--p-disabled-opacity, 0.6);
-  cursor: default;
-}
-
-/* Only for screen readers. */
-.mc-select-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* In the high contrast mode the backgrounds are not there. */
-@media (forced-colors: active) {
-  .mc-select-option-active {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
-  }
-
-  .mc-select-option[aria-selected="true"] {
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mc-select-panel {
-    animation: select-panel-enter 300ms cubic-bezier(0.19, 1, 0.22, 1);
-  }
-
-  .mc-select-panel-leave {
-    pointer-events: none;
-    animation: select-panel-leave 300ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  }
-}
-
-@keyframes select-panel-enter {
-  from {
-    opacity: 0;
-    scale: 0.93;
-  }
-}
-
-@keyframes select-panel-leave {
-  to {
-    opacity: 0;
-    scale: 0.93;
-  }
-}
-
-@keyframes select-spin {
-  to {
-    rotate: 360deg;
-  }
 }
