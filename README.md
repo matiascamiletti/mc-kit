@@ -139,7 +139,7 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your CSS changes the look of these icons: CSS for `p-iconfield`, `.p-iconfield`, `p-inputicon` or `.p-inputicon` no longer reaches them. Use `.mc-icon-field` and `.mc-icon-field-icon` instead, or the variables of the theme, for example `mc-auth-basic { --p-iconfield-icon-color: #0ea5e9; }`.
   - Only if your preset customizes the `iconfield` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these icons are not in that layer, so your CSS has to be stronger.
-- **Done:** the blocks before and after the number of the `IftaCurrencyField` field, of `@mckit/form`, are now plain HTML. The field looks the same, so no changes are needed when updating. The number is still the one of PrimeNG.
+- **Done:** the blocks before and after the number of the `IftaCurrencyField` field, of `@mckit/form`, are now plain HTML. The field looks the same, so no changes are needed when updating.
   - `IftaCurrencyField.init('price', 'Price', { prepended: '$', appended: 'USD' })` now shows those blocks. Before, `init` ignored both options: if you give them and do not want the blocks, remove them.
   - Only if your CSS changes the look of this field: CSS for `p-inputgroup`, `.p-inputgroup`, `p-inputgroup-addon` or `.p-inputgroupaddon` no longer reaches it. Use `.mc-input-group` and `.mc-input-group-addon` instead, or the variables of the theme, for example `mc-ifta-currency-field { --p-inputgroup-addon-background: #f1f5f9; }`.
   - Only if your preset customizes the `inputgroup` component: declare the variables you need in your CSS, as explained above.
@@ -157,6 +157,13 @@ Because of this change, I will start removing the PrimeNG dependency from MC Kit
   - Only if your preset customizes the `iftalabel` component: declare the variables you need in your CSS, as explained above.
   - Only if you use the `cssLayer` option of PrimeNG: these labels are not in that layer, so your CSS has to be stronger.
   - Only if you have your own HTML with just the `p-iftalabel` class, or CSS that uses the variables `--p-iftalabel-*`: use the `<p-iftalabel>` component, or give the variables a value. PrimeNG only adds those styles to pages that show one of its own labels, and those of MC Kit no longer count.
+- **Done:** the number of the `IftaCurrencyField` field, of `@mckit/form`, is now the `mcInputNumber` directive of `@mckit/core`, and any application can use it. The field has the same format and look, and the form still gets a number or `null`, so no changes are needed when updating. Update `@mckit/core` together with `@mckit/form`.
+  - To use it on your own, add `MCInputNumberDirective` to the `imports` of your component and write `<input type="text" mcInputNumber currency="USD" formControlName="price" />`. It also has `locale` (`en-US` by default) and `maxFractionDigits`. It does not have the other options of `p-inputnumber`, such as its buttons, `min`, `max`, `prefix` or `suffix`.
+  - Some details are better: with just a minus sign the form gets `null`, and no longer the text `-`; it can start with the point (`.5`); cutting a part of the number changes its value at once; and the `Delete` key works before the symbol of the currency.
+  - Only if your CSS or your tests use this field: `p-inputnumber`, `.p-inputnumber` and `.p-inputtext` are no longer there. Use `.mc-input-text` instead, or the variables of the theme, for example `mc-ifta-currency-field { --p-inputtext-background: #f8fafc; }`.
+  - Only if your preset customizes the `inputtext` component: declare the variables you need in your CSS, as explained above.
+  - Only if you use `inputVariant: 'filled'`: to keep that background, add this to your CSS: `mc-ifta-currency-field { --p-inputtext-background: var(--p-form-field-filled-background); }`.
+  - Only if you use the `cssLayer` option of PrimeNG: this field is not in that layer, so your CSS has to be stronger.
 - **Next releases:** PrimeNG components will be replaced, library by library, with components implemented in MC Kit.
 - **Goal:** MC Kit without any PrimeNG dependency.
 
@@ -168,7 +175,7 @@ The workspace is structured around a core library and multiple feature/utility s
 
 | Package                   | Description                             | Key Dependencies & Peer Dependencies                                                                   |
 | :------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, the `mcTooltip` directive, styling hooks, and PrimeUX themes preset helper. |
+| **`@mckit/core`**         | Core foundations of MC Kit              | Base services, utilities, `mc-toast`, `mc-popover`, `mc-card`, `mc-password`, the `mcTooltip` and `mcInputNumber` directives, styling hooks, and PrimeUX themes preset helper. |
 | **`@mckit/loader`**       | Global and local loading indicators     | Smooth loaders, spinners, interceptors, and loading overlay components.                                |
 | **`@mckit/auth`**         | Full authentication client scaffolding  | Login/register layouts (split, Sakai, half-screen), JWT interceptor, route guards, and state services. |
 | **`@mckit/filter`**       | Query and filter configuration engine   | Dynamic builders for filtering tables and API requests.                                                |
