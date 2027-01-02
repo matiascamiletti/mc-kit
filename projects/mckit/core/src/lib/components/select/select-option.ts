@@ -3,6 +3,12 @@ export interface SelectOption {
   readonly label: string;
   readonly value: unknown;
   readonly isDisabled: boolean;
+  /** The option as the application gave it. */
+  readonly source?: unknown;
+  /** Title of its group. */
+  readonly group?: string;
+  /** Texts to look for it, if they are not just its label. */
+  readonly searchTexts?: readonly string[];
 }
 
 export const NO_OPTION = -1;
@@ -25,7 +31,7 @@ export function optionLabel(option: unknown, label?: string): string {
 /** The options that have the text that the user is looking for. */
 export function searchOptions(options: readonly SelectOption[], text: string): readonly SelectOption[] {
   const wanted = simplify(text.trim());
-  return wanted ? options.filter(({ label }) => simplify(label).includes(wanted)) : options;
+  return wanted ? options.filter(({ label, searchTexts = [label] }) => searchTexts.some(text => simplify(text).includes(wanted))) : options;
 }
 
 /** First option that can be chosen, from `index` on or, with a `step` of `-1`, from `index` back. */
