@@ -51,34 +51,25 @@
       [placeholder]="truncatePlaceholder($safeNavigationMigration(result().filter?.data?.placeholder))" optionLabel="label" optionValue="value"
       [showClear]="true" [appendTo]="'body'" class="w-full truncate" inputStyleClass="w-full truncate" />
     } @case (eTypeFilter.MULTISELECT) {
-    <p-multiselect [(ngModel)]="result().value" [options]="getGroupedOptions($safeNavigationMigration(result().filter?.options), result().value)"
+    <mc-multi-select ariaLabel="Value" [(ngModel)]="result().value" [options]="getGroupedOptions($safeNavigationMigration(result().filter?.options), result().value)"
       optionLabel="label" optionValue="value" [placeholder]="truncatePlaceholder($safeNavigationMigration(result().filter?.data?.placeholder))"
-      [appendTo]="'body'" class="w-full truncate" [maxSelectedLabels]="result().filter?.maxSelectedLabels ?? 1"
-      [showToggleAll]="false" [filter]="true" [resetFilterOnHide]="true" [group]="true" optionGroupLabel="label"
-      optionGroupChildren="items" panelStyleClass="w-full max-w-xs truncate" emptyFilterMessage="No results found">
-      <ng-template #emptyfilter>
-        <div class="p-multiselect-empty-message">No results found</div>
-      </ng-template>
-    </p-multiselect>
+      [maxSelectedLabels]="result().filter?.maxSelectedLabels ?? 1" [group]="true" [showToggleAll]="false" [filter]="true"
+      [resetFilterOnHide]="true" class="w-full truncate" panelClass="mc-filter-options" />
     } @case (eTypeFilter.MULTISELECT_AUTOCOMPLETE) {
-    <p-multiselect [(ngModel)]="result().value" [options]="getGroupedOptions(filteredOptions, result().value)"
+    <mc-multi-select ariaLabel="Value" [(ngModel)]="result().value" [options]="getGroupedOptions(filteredOptions, result().value)"
       optionLabel="label" optionValue="value" [placeholder]="truncatePlaceholder($safeNavigationMigration(result().filter?.data?.placeholder))"
-      [appendTo]="'body'" class="w-full truncate" panelStyleClass="w-full max-w-xs truncate"
-      [showToggleAll]="false" [filter]="true" [resetFilterOnHide]="true"
-      [maxSelectedLabels]="result().filter?.maxSelectedLabels ?? 1" [group]="true" optionGroupLabel="label"
-      optionGroupChildren="items" emptyFilterMessage="No results found" (onFilter)="onFilterAutocomplete($event)"
-      (onChange)="onMultiselectChange($event)" (onShow)="onShowDropdown()">
-      <ng-template #emptyfilter>
+      [maxSelectedLabels]="result().filter?.maxSelectedLabels ?? 1" [group]="true" [showToggleAll]="false" [filter]="true"
+      [resetFilterOnHide]="true" class="w-full truncate" panelClass="mc-filter-options"
+      (onFilter)="onFilterAutocomplete($event)" (onChange)="onMultiselectChange($event)" (onShow)="onShowDropdown()">
+      <ng-template #empty>
         @if (isLoading) {
-        <div class="p-multiselect-loading-message">
-          <i class="pi pi-spin pi-spinner mr-2"></i>
-          <span>Loading results...</span>
-        </div>
+        <i class="pi pi-spin pi-spinner mr-2" aria-hidden="true"></i>
+        <span>Loading results...</span>
         } @else {
-        <div class="p-multiselect-empty-message">No results found</div>
+        No results found
         }
       </ng-template>
-    </p-multiselect>
+    </mc-multi-select>
     } @default {
     <mc-type-filter-text [result]="result()" />
     } }
