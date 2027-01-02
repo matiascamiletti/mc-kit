@@ -53,6 +53,7 @@ export * from './lib/components/dialog/dialog.component';
 export * from './lib/components/password/password.component';
 export * from './lib/components/select/select.component';
 export * from './lib/components/multi-select/multi-select.component';
+export * from './lib/components/autocomplete/autocomplete.component';
 
 /**
  * Modals
