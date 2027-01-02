@@ -1,6 +1,6 @@
 import { MCFilterProcessor } from './mc-filter-processor';
 import { MCOdata } from './mc-odata';
-import { TableFilterEvent } from 'primeng/table';
+import { MCTableFilterEvent } from '@mckit/table';
 
 describe('MCFilterProcessor & MCOdata', () => {
   let processor: MCFilterProcessor;
@@ -154,9 +154,9 @@ describe('MCFilterProcessor & MCOdata', () => {
     });
   });
 
-  describe('TableFilterEvent conversion with relationships', () => {
+  describe('MCTableFilterEvent conversion with relationships', () => {
     it('should convert shorthand dotted lambda filter (categories.any.name)', () => {
-      const event: TableFilterEvent = {
+      const event: MCTableFilterEvent = {
         filters: {
           'categories.any.name': [
             { value: 'Tech', matchMode: 'contains', operator: 'and' }
@@ -168,7 +168,7 @@ describe('MCFilterProcessor & MCOdata', () => {
     });
 
     it('should convert explicit lambda key (categories/any(c: c/name)) and {value} placeholder', () => {
-      const event: TableFilterEvent = {
+      const event: MCTableFilterEvent = {
         filters: {
           'categories/any(c: c/name)': [
             { value: 'Tech', matchMode: 'contains', operator: 'and' }
@@ -177,7 +177,7 @@ describe('MCFilterProcessor & MCOdata', () => {
       };
       expect(processor.convertTableFilterToOData(event)).toBe("categories/any(c: contains(c/name, 'Tech'))");
 
-      const placeholderEvent: TableFilterEvent = {
+      const placeholderEvent: MCTableFilterEvent = {
         filters: {
           'tags/any(x: x eq {value})': [
             { value: 'Tech', matchMode: 'equals', operator: 'and' }
@@ -188,7 +188,7 @@ describe('MCFilterProcessor & MCOdata', () => {
     });
 
     it('should convert standard key (category.name) using mapCondition', () => {
-      const event: TableFilterEvent = {
+      const event: MCTableFilterEvent = {
         filters: {
           'category.name': [
             { value: 'Tech', matchMode: 'equals', operator: 'and' }
@@ -200,7 +200,7 @@ describe('MCFilterProcessor & MCOdata', () => {
     });
 
     it('should convert key (tags.any) using mapCondition', () => {
-      const event: TableFilterEvent = {
+      const event: MCTableFilterEvent = {
         filters: {
           'tags.any': [
             { value: 'Tech', matchMode: 'contains', operator: 'and' }
@@ -212,7 +212,7 @@ describe('MCFilterProcessor & MCOdata', () => {
     });
 
     it('should support setTableFilters, addTableFilters, and all matchModes in mapCondition', () => {
-      const event: TableFilterEvent = {
+      const event: MCTableFilterEvent = {
         filters: {
           price: [
             { value: [10, 20], matchMode: 'between', operator: 'and' }

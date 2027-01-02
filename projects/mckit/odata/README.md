@@ -38,3 +38,5 @@ Represents the OData query parameters such as top, skip, orderBy, filters, and e
 ### MCFilterProcessor
 
 Handles the conversion of table filters to OData filter strings. It supports various filter operations like equals, notEquals, startsWith, contains, and endsWith.
+
+`setTableFilters(event)` and `addTableFilters(event)` take an `MCTableFilterEvent` of `@mckit/table`: `{ filters: { name: { value: 'Ana', matchMode: 'contains' } } }`. The filter event of PrimeNG works too.

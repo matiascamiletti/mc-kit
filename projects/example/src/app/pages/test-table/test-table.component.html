@@ -23,68 +23,55 @@
     </div>
   </div>
   <div class="card-body">
-    <p-table #dt [value]="items?.data ?? []" [paginator]="true" [rows]="10" [first]="data.skip"
-      [totalRecords]="items?.total ?? 0" [lazy]="true" [loading]="isLoading" (onPage)="pageChange($event)"
-      [rowsPerPageOptions]="[5, 10, 20]" [showCurrentPageReport]="true" (onFilter)="filter($event)"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
-      <ng-template #header>
-        <tr>
-          <th pSortableColumn="id">ID <p-sorticon field="id" /></th>
-          <th pSortableColumn="name">Name <p-sorticon field="name" /></th>
-          <th pSortableColumn="price">
-            <div class="flex justify-between">
-          <span>Price</span>
-          <div>
-            <p-sorticon field="price" />
+    <div class="relative" [attr.aria-busy]="isLoading">
+      <mc-table [columns]="columns" [response]="items" [paginator]="false" (onSort)="sort($event)">
+        <ng-template mcThTemplate="actions">
+          <div class="w-24"></div>
+        </ng-template>
+        <ng-template mcTdTemplate="name" let-product>
+          <div class="font-bold">{{product.name}}</div>
+          <div class="text-sm text-gray-500">{{product.description}}</div>
+        </ng-template>
+        <ng-template mcTdTemplate="price" let-product>{{product.price | currency}}</ng-template>
+        <ng-template mcTdTemplate="category" let-product>
+          <span class="inline-flex items-center justify-center rounded-[6px] px-1.5 py-0.5 text-[0.75rem] font-bold"
+            [ngClass]="getCategoryClass(product.category)">{{product.category}}</span>
+        </ng-template>
+        <ng-template mcTdTemplate="stock" let-product>
+          <span class="inline-flex items-center justify-center rounded-[6px] px-1.5 py-0.5 text-[0.75rem] font-bold"
+            [ngClass]="getStockClass(product.stock)">{{product.stock}}</span>
+        </ng-template>
+        <ng-template mcTdTemplate="rating" let-product>
+          <div class="flex align-items-center">
+            <i class="pi pi-star-fill text-yellow-500 mr-1"></i>
+            <span>{{product.rating}}</span>
           </div>
-        </div>
-        
+        </ng-template>
+        <ng-template mcTdTemplate="createdAt" let-product>{{product.createdAt | date:'mediumDate'}}</ng-template>
+        <ng-template mcTdTemplate="actions">
+          <div class="flex gap-1">
+            <button type="button" aria-label="Edit" mcTooltip="Edit" tooltipPosition="top"
+              class="mc-button mc-button-text-primary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span></button>
+            <button type="button" aria-label="Delete" mcTooltip="Delete" tooltipPosition="top"
+              class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
+          </div>
+        </ng-template>
+      </mc-table>
 
-          </th>
-          <th pSortableColumn="category">Category <p-sorticon field="category" /></th>
-          <th pSortableColumn="stock">Stock <p-sorticon field="stock" /></th>
-          <th pSortableColumn="rating">Rating <p-sorticon field="rating" /></th>
-          <th pSortableColumn="createdAt">Created <p-sorticon field="createdAt" /></th>
-          <th style="width: 8rem"></th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-product>
-        <tr>
-          <td>{{product.id}}</td>
-          <td>
-            <div class="font-bold">{{product.name}}</div>
-            <div class="text-sm text-gray-500">{{product.description}}</div>
-          </td>
-          <td>{{product.price | currency}}</td>
-          <td>
-            <p-tag [value]="product.category" [severity]="getCategorySeverity(product.category)"></p-tag>
-          </td>
-          <td>
-            <p-tag [value]="product.stock" [severity]="getStockSeverity(product.stock)"></p-tag>
-          </td>
-          <td>
-            <div class="flex align-items-center">
-              <i class="pi pi-star-fill text-yellow-500 mr-1"></i>
-              <span>{{product.rating}}</span>
-            </div>
-          </td>
-          <td>{{product.createdAt | date:'mediumDate'}}</td>
-          <td>
-            <div class="flex gap-1">
-              <button type="button" aria-label="Edit" mcTooltip="Edit" tooltipPosition="top"
-                class="mc-button mc-button-text-primary mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-pencil" aria-hidden="true"></span></button>
-              <button type="button" aria-label="Delete" mcTooltip="Delete" tooltipPosition="top"
-                class="mc-button mc-button-text-danger mc-button-icon-only mc-button-round"><span class="mc-button-icon pi pi-trash" aria-hidden="true"></span></button>
-            </div>
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template #emptymessage>
-        <tr>
-          <td colspan="8" class="text-center">No products found</td>
-        </tr>
-      </ng-template>
-    </p-table>
+      @if (!isLoading && !items?.data?.length) {
+      <p class="p-3 text-center">No products found</p>
+      }
+
+      <mc-paginator [first]="data.skip ?? 0" [rows]="data.top ?? 10" [totalRecords]="items?.total ?? 0"
+        [rowsPerPageOptions]="[5, 10, 20]" (onPageChange)="pageChange($event)" />
+      <p class="pt-2 text-center text-gray-500 dark:text-gray-400">{{pageReport()}}</p>
+
+      @if (isLoading) {
+      <div class="absolute inset-0 z-10 flex items-center justify-center bg-white/50 dark:bg-black/50">
+        <mc-spinner class="size-8" />
+      </div>
+      }
+    </div>
   </div>
 </div>
 

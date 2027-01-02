@@ -1,23 +1,33 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { TableModule } from 'primeng/table';
 import { TestTableService, Product } from './test-table.service';
 import { inject } from '@angular/core';
 
 import { MCConfirmDialogComponent, MCToastComponent, MCTooltipDirective } from '@mckit/core';
-import { TagModule } from 'primeng/tag';
+import { MCSpinnerComponent } from '@mckit/loader';
+import { MCPaginator, MCTable, MCTdTemplateDirective, MCThTemplateDirective } from '@mckit/table';
 import { MCConfigFilter, MCFilter, MCFilterButton, MCFilterOdataConverterService, MCResultFilter } from '../../../../../mckit/filter/src/public-api';
 import { MCOdataTableComponent } from '../../../../../mckit/odata/src/public-api';
+
+const TAG_CLASSES = {
+  info: 'bg-sky-100 text-sky-700 dark:bg-sky-500/16 dark:text-sky-300',
+  success: 'bg-green-100 text-green-700 dark:bg-green-500/16 dark:text-green-300',
+  warn: 'bg-orange-100 text-orange-700 dark:bg-orange-500/16 dark:text-orange-300',
+  danger: 'bg-red-100 text-red-700 dark:bg-red-500/16 dark:text-red-300',
+};
 
 @Component({
   selector: 'app-test-table',
   standalone: true,
   imports: [
     CommonModule,
-    TableModule,
+    MCTable,
+    MCThTemplateDirective,
+    MCTdTemplateDirective,
+    MCPaginator,
+    MCSpinnerComponent,
     MCFilterButton,
     MCToastComponent,
-    TagModule,
     MCTooltipDirective,
     MCConfirmDialogComponent,
   ],
@@ -37,13 +47,14 @@ export class TestTableComponent
   filterConfig = signal<MCConfigFilter>(new MCConfigFilter());
 
   override columns = [
-    { field: 'id', title: 'ID', isShow: true },
-    { field: 'name', title: 'Name', isShow: true },
-    { field: 'price', title: 'Price', isShow: true },
-    { field: 'category', title: 'Category', isShow: true },
-    { field: 'stock', title: 'Stock', isShow: true },
-    { field: 'rating', title: 'Rating', isShow: true },
-    { field: 'createdAt', title: 'Created', isShow: true },
+    { field: 'id', title: 'ID', isShow: true, isSortable: true },
+    { field: 'name', title: 'Name', isShow: true, isSortable: true },
+    { field: 'price', title: 'Price', isShow: true, isSortable: true },
+    { field: 'category', title: 'Category', isShow: true, isSortable: true },
+    { field: 'stock', title: 'Stock', isShow: true, isSortable: true },
+    { field: 'rating', title: 'Rating', isShow: true, isSortable: true },
+    { field: 'createdAt', title: 'Created', isShow: true, isSortable: true },
+    { field: 'actions', title: '', isShow: true },
   ];
 
   override searchFieldsKey: string[] = ['name', 'category', 'description'];
@@ -118,7 +129,6 @@ export class TestTableComponent
   }
 
   onFilter(filters: Array<MCResultFilter>) {
-    console.log('filters', filters);
     let filterOdata = this.odataConverter.convert(filters);
     this.data.filters.cleanPostpend();
     this.data.filters.setPostpend(filterOdata);
@@ -130,26 +140,29 @@ export class TestTableComponent
     return this.columns.filter((column) => column.isShow).length + 2;
   }
 
-  getCategorySeverity(
-    category: string
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast' {
+  getCategoryClass(category: string): string {
     switch (category) {
-      case 'Electronics':
-        return 'info';
       case 'Clothing':
-        return 'success';
+        return TAG_CLASSES.success;
       case 'Food':
-        return 'warn';
+        return TAG_CLASSES.warn;
       default:
-        return 'info';
+        return TAG_CLASSES.info;
     }
   }
 
-  getStockSeverity(
-    stock: number
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast' {
-    if (stock > 100) return 'success';
-    if (stock > 50) return 'warn';
-    return 'danger';
+  getStockClass(stock: number): string {
+    if (stock > 100) return TAG_CLASSES.success;
+    if (stock > 50) return TAG_CLASSES.warn;
+    return TAG_CLASSES.danger;
+  }
+
+  /** What the page shows, as in "Showing 1 to 10 of 30 entries". */
+  pageReport(): string {
+    const total = this.items?.total ?? 0;
+    const skip = this.data.skip ?? 0;
+    const first = total > 0 ? skip + 1 : 0;
+    const last = Math.min(skip + (this.data.top ?? 10), total);
+    return `Showing ${first} to ${last} of ${total} entries`;
   }
 }

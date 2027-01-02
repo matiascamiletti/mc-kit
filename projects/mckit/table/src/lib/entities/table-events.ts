@@ -21,4 +21,19 @@ export interface MCTableRowSelectEvent<T = any> {
 /** Emitted by `onRowUnselect`. */
 export interface MCTableRowUnselectEvent<T = any> extends MCTableRowSelectEvent<T> {}
 
+/** A condition of a filter: `matchMode` is how to compare with `value`, and `operator` (`and` or `or`) joins it to the previous one. */
+export interface MCTableFilterMetadata {
+  value?: any;
+  matchMode?: string;
+  operator?: string;
+}
+
+/** Filters of a table, by field. A field can have one condition or several. */
+export interface MCTableFilterEvent {
+  filters?: {
+    [field: string]: MCTableFilterMetadata | MCTableFilterMetadata[] | undefined;
+  };
+  filteredValue?: any;
+}
+
 export type MCTableSelectionMode = 'single' | 'multiple';
