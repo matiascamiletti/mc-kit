@@ -22,4 +22,10 @@ describe('overlayPlacement', () => {
   it('should go over the host when it does not fit on any side', () => {
     expect(place(50, 300, 500)).toEqual({ side: undefined, left: 50, top: 0 });
   });
+
+  it('should stay above when it was there, while it fits', () => {
+    const [size, viewport] = [{ width: 100, height: 200, gutter: 2 }, { width: 1000, height: 1000 }];
+    const sideAt = (top: number, isAbove: boolean) => overlayPlacement({ left: 0, top, width: 100, height: 30 }, size, viewport, isAbove).side;
+    expect([sideAt(300, false), sideAt(300, true), sideAt(100, true)]).toEqual(['bottom', 'top', 'bottom']);
+  });
 });

@@ -22,13 +22,13 @@ interface OverlayPlacement {
 
 /**
  * Places a panel below its host, or above it when there is no room. Both start at the same point, or end at the same one
- * when the panel does not fit on the right.
+ * when the panel does not fit on the right. With `isAbove` it stays above while it fits there.
  */
-export function overlayPlacement(host: Rect, overlay: OverlaySize, viewport: Size): OverlayPlacement {
+export function overlayPlacement(host: Rect, overlay: OverlaySize, viewport: Size, isAbove = false): OverlayPlacement {
   const { width, height, gutter } = overlay;
   const below = host.top + host.height + gutter;
   const above = host.top - gutter - height;
-  const fitsBelow = below + height <= viewport.height;
+  const fitsBelow = below + height <= viewport.height && !(isAbove && above >= 0);
   const fitsOnTheRight = host.left + width <= viewport.width;
   return {
     side: fitsBelow ? 'bottom' : above >= 0 ? 'top' : undefined,
