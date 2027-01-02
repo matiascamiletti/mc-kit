@@ -89,8 +89,8 @@ describe('MCFilterPanelComponent', () => {
     component.isMobile.set(false);
     component.filterStorage()?.addResult(new MCResultFilter());
     await click(button);
-    await click(popover()!.querySelector<HTMLElement>('.filter .p-select')!);
-    const option = document.querySelector<HTMLElement>('.p-select-option')!;
+    await click(popover()!.querySelector<HTMLElement>('.filter .mc-select')!);
+    const option = document.querySelector<HTMLElement>('.mc-select-option')!;
     expect(popover()!.contains(option)).toBeFalse();
     await click(option);
     expect(component.filterStorage()?.getResults()[0].filter?.key).toBe('name');

@@ -2,7 +2,7 @@ import { Component, computed, input, output, OnInit, signal, inject, DestroyRef,
 import { MCFilter, MCTypeFilter } from '../../entities/filter';
 import { MCConditionResult, MCResultFilter } from '../../entities/result';
 
-import { SelectModule } from 'primeng/select';
+import { MCSelectComponent } from '@mckit/core';
 import { FormsModule } from '@angular/forms';
 import {
   AutoCompleteCompleteEvent,
@@ -31,7 +31,7 @@ interface OptionGroup {
     TypeFilterTextComponent,
     AutoCompleteModule,
     MultiSelectModule,
-    SelectModule
+    MCSelectComponent
 ],
   templateUrl: './item-advanced-filter.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,

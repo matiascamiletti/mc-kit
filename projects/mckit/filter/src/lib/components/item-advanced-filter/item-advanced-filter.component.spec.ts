@@ -151,6 +151,37 @@ describe('ItemAdvancedFilterComponent', () => {
     expect(component.truncatePlaceholder('This is a very long placeholder string')).toBe('This is a very long ...');
   });
 
+  describe('selects', () => {
+    const fields = () => Array.from(fixture.nativeElement.querySelectorAll('button[role="combobox"]') as NodeListOf<HTMLButtonElement>);
+    const state = () => fields().map((field) => [field.getAttribute('aria-label'), field.textContent?.trim(), field.disabled]);
+
+    it('should have a name, and show the column and the condition', async () => {
+      fixture.autoDetectChanges();
+      await fixture.whenStable();
+      const condition = component.conditions.find(({ value }) => value === result.condition)!.label;
+      expect(state().slice(1)).toEqual([['Column', 'Name', false], ['Condition', condition, false]]);
+      expect(state()[0][2]).withContext('operator').toBeTrue();
+    });
+
+    it('should clear the value when another column is chosen, and show its options', async () => {
+      const status = MCFilter.select({ title: 'Status', key: 'status', options: [{ label: 'Active', value: 1 }] });
+      component.filters.set([result.filter!, status]);
+      result.value = 'abc';
+      fixture.autoDetectChanges();
+      await fixture.whenStable();
+      const choose = async (name: string, text: string) => {
+        fields().find((field) => field.getAttribute('aria-label') === name)!.click();
+        Array.from(document.querySelectorAll<HTMLElement>('.mc-select-option')).find((option) => option.textContent === text)!.click();
+        await fixture.whenStable();
+      };
+
+      await choose('Column', 'Status');
+      expect([result.filter, result.value]).toEqual([status, undefined]);
+      await choose('Value', 'Active');
+      expect(result.value).toBe(1);
+    });
+  });
+
   describe('buttons', () => {
     const element = (): HTMLElement => fixture.nativeElement;
     const removeIcon = (): HTMLButtonElement | null => element().querySelector('button[aria-label="Remove filter"]');
