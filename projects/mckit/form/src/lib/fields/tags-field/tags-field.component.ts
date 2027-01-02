@@ -2,12 +2,12 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MCFieldComponent } from '../mc-field.component';
 
 import { ReactiveFormsModule } from '@angular/forms';
-import { AutoCompleteModule } from 'primeng/autocomplete';
+import { MCTagsComponent } from '@mckit/core';
 import { MCField } from '../../entities/mc-field';
 
 @Component({
   selector: 'mc-tags-field',
-  imports: [ReactiveFormsModule, AutoCompleteModule],
+  imports: [ReactiveFormsModule, MCTagsComponent],
   templateUrl: './tags-field.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tags-field.component.css'
